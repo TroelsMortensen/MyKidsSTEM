@@ -45,7 +45,7 @@ The home page lists games from one place, `GameCatalog`. A tile shows an **emoji
 | Nature | Natur | 13 |
 | Music | Musik | 10 |
 
-More ideas, and which of them are covered, are at the bottom of [GameIdeas.md](GameIdeas.md).
+More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, those partly covered, and those already covered.
 
 ## Tech stack
 
@@ -236,7 +236,7 @@ Go through the collected ideas in [GameIdeas.md](GameIdeas.md), find out which a
 
 Not designed yet. Revisit when ready, and promote into a numbered task when we start:
 
-- More games: unbuilt ideas are at the bottom of [GameIdeas.md](GameIdeas.md)
+- More games: ideas still open, or only partly covered, are in [GameIdeas.md](GameIdeas.md)
 - Recorded voice in place of the browser voice
 - Letter sounds (phonics) in addition to letter names
 - Difficulty that adapts to the child (today each game simply gets harder round by round)
