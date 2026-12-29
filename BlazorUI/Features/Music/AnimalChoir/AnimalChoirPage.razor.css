@@ -1,0 +1,13 @@
+.turn { font-size: 3.4rem; line-height: 1; animation: bob 1.2s ease-in-out infinite; }
+.choir { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.8rem, 3vmin, 2rem); }
+
+.singer { position: relative; display: grid; place-items: center; width: clamp(7.4rem, 26vmin, 12.5rem); height: clamp(7.4rem, 26vmin, 12.5rem); border-radius: 50%; border: 7px solid #fff; background: var(--singer); font-size: clamp(4.4rem, 16vmin, 8rem); line-height: 1; transition: scale .12s; }
+.singing { scale: 1.14; background: radial-gradient(circle, #fff, var(--singer) 75%); }
+.note { position: absolute; top: -.6rem; right: 0; color: var(--c3); font-size: 3rem; opacity: 0; }
+.singing .note { animation: rise .5s ease-out; }
+
+.steps { display: flex; gap: .7rem; }
+.step { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; border: 4px solid var(--c1); }
+.step.sung { background: var(--good); border-color: var(--good); }
+
+@keyframes rise { 0% { opacity: 1; transform: translateY(1rem); } 100% { opacity: 0; transform: translateY(-2.4rem) rotate(15deg); } }

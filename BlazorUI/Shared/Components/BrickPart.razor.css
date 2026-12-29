@@ -1,0 +1,31 @@
+.part { display: grid; justify-items: center; gap: .5rem; }
+
+.plate {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 6.2rem;
+    min-height: clamp(14rem, 44vh, 25rem);
+    padding: .6rem .6rem .5rem;
+    border-radius: 1.4rem;
+    background: rgb(255 255 255 / .7);
+    border-bottom: .7rem solid #6fbf5c;
+}
+
+.build { background: #fff; outline: 4px dashed var(--good); outline-offset: -4px; }
+
+.outline {
+    position: absolute;
+    left: 50%;
+    bottom: .5rem;
+    translate: -50% 0;
+    width: 5.2rem;
+    height: calc(var(--outline) * clamp(1.4rem, 4.2vh, 2.3rem));
+    border: 4px solid var(--glow);
+    border-radius: .5rem;
+    background: repeating-linear-gradient(to top, #fff6c2 0 calc(clamp(1.4rem, 4.2vh, 2.3rem) - 2px), var(--glow) calc(clamp(1.4rem, 4.2vh, 2.3rem) - 2px) clamp(1.4rem, 4.2vh, 2.3rem));
+}
+
+.build ::deep .tower { position: relative; }
+.number { display: grid; place-items: center; min-width: 3.4rem; height: 3.4rem; border-radius: 1rem; background: #fff; font-size: 2.4rem; font-weight: 700; line-height: 1; }

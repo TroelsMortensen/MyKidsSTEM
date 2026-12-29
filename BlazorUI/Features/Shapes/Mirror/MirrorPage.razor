@@ -1,0 +1,25 @@
+@page "/shapes/mirror"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="butterfly @(Locked ? "flying" : "") @StateClass("wing", false)" style="--paint:@_colour">
+            <div class="wing left" role="img" aria-label="Mønster">
+                @foreach (var cell in Cells)
+                {
+                    <span class="@(_pattern.Contains(cell) ? "spot on" : "spot")"></span>
+                }
+            </div>
+            <div class="body" aria-hidden="true"><span class="head"></span></div>
+            <div class="wing right">
+                @foreach (var cell in Cells)
+                {
+                    <button type="button" aria-label="Plet" @onclick="() => ToggleAsync(cell)"
+                            class="spot tap @(_painted.Contains(cell) ? "on" : "") @(ShowHint && _painted.Contains(cell) != _pattern.Contains(Mirrored(cell)) ? "hint-glow" : "")"></button>
+                }
+            </div>
+        </div>
+
+        <button type="button" class="check" disabled="@(_painted.Count == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+    </div>
+</GameFrame>

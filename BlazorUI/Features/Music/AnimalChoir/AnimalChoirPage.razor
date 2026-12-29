@@ -1,0 +1,28 @@
+@page "/music/animal-choir"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="turn" aria-hidden="true">@(_listening ? "👂" : "👆")</div>
+
+    <div class="choir">
+        @for (var i = 0; i < Singers.Length; i++)
+        {
+            var index = i;
+            <button type="button" style="--singer:@Singers[index].Colour" aria-label="@Singers[index].Name"
+                    class="singer @(_singing == index ? "singing" : "") @(WobbleKey == index.ToString() ? "wobble" : "") @(ShowHint && !_listening && index == Expected ? "hint-glow" : "")"
+                    @onclick="() => TapAsync(index)">
+                <span class="face">@Singers[index].Glyph</span>
+                <span class="note">♪</span>
+            </button>
+        }
+    </div>
+
+    <div class="steps" aria-hidden="true">
+        @for (var i = 0; i < _melody.Length; i++)
+        {
+            <span class="@(i < _position ? "step sung" : "step")"></span>
+        }
+    </div>
+
+    <button type="button" class="choice" @onclick="PlayMelodyAsync" disabled="@(_listening || Locked)" aria-label="Hør melodien igen">🎵</button>
+</GameFrame>

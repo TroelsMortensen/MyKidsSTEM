@@ -1,0 +1,20 @@
+@page "/music/instruments"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <SoundNeeded/>
+
+        <button type="button" class="@(_playing ? "stage-box playing" : "stage-box")" @onclick="() => PlayAsync(_answer)" aria-label="Hør instrumentet igen">
+            <span class="@(Locked ? "star pop-in" : "star")" @key="Locked">@(Locked ? _answer.Glyph : "❓")</span>
+            <span class="notes">🎶</span>
+        </button>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice instrument @StateClass(option.Id, option == _answer)" @onclick="() => PickAsync(option)" aria-label="@option.Name">@option.Glyph</button>
+        }
+    </div>
+</GameFrame>

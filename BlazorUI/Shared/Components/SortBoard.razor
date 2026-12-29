@@ -1,0 +1,26 @@
+<DragArea OnDrop="SortAsync">
+    <div class="bins" style="--columns:@Bins.Count">
+        @foreach (var bin in Bins)
+        {
+            <button type="button" data-drop="@bin.Id" aria-label="@bin.Name" style="background:@bin.Background"
+                    class="bin @Game.StateClass(bin.Id, Waiting?.BinId == bin.Id)">
+                <span class="sign">@bin.Glyph</span>
+                <span class="contents">
+                    @foreach (var item in _sorted.Where(item => item.BinId == bin.Id))
+                    {
+                        <span class="pop-in" @key="item">@item.Glyph</span>
+                    }
+                </span>
+            </button>
+        }
+    </div>
+
+    <div class="waiting">
+        @foreach (var item in Items)
+        {
+            <button type="button" @key="item" data-drag="@item.Glyph" aria-label="@item.Name"
+                    class="item @(Game.ShowHint && item == Waiting ? "hint-glow" : "")"
+                    style="visibility:@(_sorted.Contains(item) ? "hidden" : "visible")">@item.Glyph</button>
+        }
+    </div>
+</DragArea>

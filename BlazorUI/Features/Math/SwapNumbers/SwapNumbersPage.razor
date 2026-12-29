@@ -1,0 +1,6 @@
+@page "/math/swap-numbers"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SwapBoard @key="_play" Items="_numbers" Solved="Locked" OnComplete="() => CorrectAsync()"/>
+</GameFrame>

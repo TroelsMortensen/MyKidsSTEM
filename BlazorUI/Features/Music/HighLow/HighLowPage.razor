@@ -1,0 +1,19 @@
+@page "/music/high-low"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <SoundNeeded/>
+
+        <button type="button" class="@(_playing ? "bell ringing" : "bell")" @onclick="PlayAsync" aria-label="Hør tonen igen">🎵</button>
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice singer @StateClass("low", !_high)" @onclick="() => PickAsync(false)" aria-label="Lav tone">
+            <span class="bear">🐻</span>
+        </button>
+        <button type="button" class="choice singer @StateClass("high", _high)" @onclick="() => PickAsync(true)" aria-label="Høj tone">
+            <span class="mouse">🐭</span>
+        </button>
+    </div>
+</GameFrame>

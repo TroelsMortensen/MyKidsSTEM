@@ -1,0 +1,28 @@
+@page "/logic/what-disappeared"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="table" @key="_play">
+        @foreach (var thing in _table)
+        {
+            <span class="thing" @key="thing">@(_guessing && !Locked && thing == _missing ? "❓" : thing)</span>
+        }
+        <div class="@(_covered ? "curtain closed" : "curtain")" aria-hidden="true"></div>
+    </div>
+
+    <div class="answer">
+        @if (_guessing)
+        {
+            <div class="choices">
+                @foreach (var option in _options)
+                {
+                    <button type="button" class="choice @StateClass(option, option == _missing)" @onclick="() => PickAsync(option)">@option</button>
+                }
+            </div>
+        }
+        else
+        {
+            <button type="button" class="check" disabled="@_covered" @onclick="HideAsync" aria-label="Jeg er klar">👀</button>
+        }
+    </div>
+</GameFrame>

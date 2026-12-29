@@ -1,0 +1,56 @@
+@page "/logic/robot-path"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="board @StateClass("board", false)" style="--columns:@_level.Columns;--rows:@_level.Rows">
+            @for (var row = 0; row < _level.Rows; row++)
+            {
+                @for (var column = 0; column < _level.Columns; column++)
+                {
+                    var cell = new Cell(row, column);
+                    <span class="cell">
+                        @if (_level.IsRock(cell))
+                        {
+                            <span>🌵</span>
+                        }
+                        else if (cell == _level.Goal)
+                        {
+                            <span class="goal">⭐</span>
+                        }
+                        else if (ShowHint && _hintPath.Contains(cell))
+                        {
+                            <span class="trail"></span>
+                        }
+                    </span>
+                }
+            }
+            <span class="robot" style="--row:@_robot.Row;--column:@_robot.Column">@(_crashed ? "😵" : "🤖")</span>
+        </div>
+
+        <div class="controls">
+            <div class="program" aria-label="Robottens plan">
+                @if (_program.Count == 0)
+                {
+                    <span class="chip blank"></span>
+                }
+                @for (var i = 0; i < _program.Count; i++)
+                {
+                    var index = i;
+                    <button type="button" class="chip @(index == _step ? "active" : "")" @onclick="() => RemoveAsync(index)"
+                            aria-label="@($"{_program[index].Name}. Tryk for at fjerne")"><ArrowArt Degrees="_program[index].Degrees"/></button>
+                }
+            </div>
+
+            <div class="pad">
+                @foreach (var move in Move.All)
+                {
+                    <button type="button" class="arrow" style="grid-area:@move.Id" @onclick="() => AddAsync(move)"
+                            aria-label="@move.Name"><ArrowArt Degrees="move.Degrees"/></button>
+                }
+                <button type="button" class="check go" style="grid-area:go" disabled="@(_program.Count == 0 || _running)"
+                        @onclick="RunAsync" aria-label="Kør">▶</button>
+            </div>
+        </div>
+    </div>
+</GameFrame>

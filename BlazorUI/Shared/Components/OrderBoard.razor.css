@@ -1,0 +1,19 @@
+.slots, .tray { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.5rem, 1.8vmin, 1.1rem); }
+
+.slot, .piece {
+    display: grid;
+    place-items: center;
+    width: clamp(4.4rem, 16vh, 8.4rem);
+    height: clamp(4.4rem, 16vh, 8.4rem);
+    border-radius: 1.5rem;
+    font-size: clamp(2.4rem, 9.4vh, 5rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.slot { border: 5px dashed var(--c2); background: rgb(255 255 255 / .55); }
+.slot.filled { border-style: solid; border-color: var(--good); background: #d9ffe3; }
+.ghost { opacity: .28; }
+
+.tray { padding: 1.1rem 1.4rem; border-radius: 2.2rem; background: rgb(255 255 255 / .6); }
+.piece { color: #fff; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 .45rem 0 var(--c3); text-shadow: 0 3px 0 var(--c3); }

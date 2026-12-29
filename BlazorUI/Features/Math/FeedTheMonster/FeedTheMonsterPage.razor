@@ -1,0 +1,31 @@
+@page "/math/feed-the-monster"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="FeedAsync">
+        <div class="scene">
+            <div class="wish"><span>@_answer</span><span class="wish-treat">@_treat</span></div>
+
+            <div class="mouth-zone @StateClass("monster", false)" data-drop="mouth">
+                <Monster Happy="Locked" Bites="_eaten"/>
+            </div>
+
+            <button type="button" class="tummy" @onclick="GiveBackAsync" aria-label="@($"Spist: {_eaten}. Tryk for at tage en tilbage")">
+                @for (var i = 0; i < int.Max(_eaten, ShowHint ? _answer : 0); i++)
+                {
+                    <span class="@(i < _eaten ? "eaten pop-in" : "eaten missing")">@_treat</span>
+                }
+            </button>
+        </div>
+
+        <div class="tools">
+            <div class="table">
+                @for (var i = 0; i < Supply - _eaten; i++)
+                {
+                    <button type="button" class="treat" data-drag="treat" data-tap-drop="mouth" aria-label="Giv mad">@_treat</button>
+                }
+            </div>
+            <button type="button" class="check" disabled="@(_eaten == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

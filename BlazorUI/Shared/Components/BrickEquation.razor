@@ -1,0 +1,20 @@
+@* left (operator) middle = result, where exactly one part is null and gets built by the child. *@
+<DragArea OnDrop="AddAsync">
+    <div class="layout">
+        <div class="equation">
+            @Part(Left, "#ff5d5d", Operator == "−" && Hint ? Middle ?? 0 : 0)
+            <span class="sign">@Operator</span>
+            @Part(Middle, "#2f98ea", 0)
+            <span class="sign">=</span>
+            @Part(Result, "#8a63f0", 0)
+        </div>
+
+        <div class="tools">
+            <button type="button" class="pile" data-drag="brick" data-tap-drop="build" aria-label="Tag en klods">
+                <BrickTower Count="1" Colour="@BuildColour"/>
+                <span class="plus">+</span>
+            </button>
+            <button type="button" class="check" disabled="@(_built == 0)" @onclick="AnswerAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</DragArea>

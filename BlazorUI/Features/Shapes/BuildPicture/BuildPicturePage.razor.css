@@ -1,0 +1,7 @@
+.layout { --unit: min(.5vw, .62vh); display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.4rem); width: 100%; }
+
+.canvas { position: relative; flex: none; width: calc(100 * var(--unit) + 14px); height: calc(80 * var(--unit) + 14px); border: 7px solid #fff; border-radius: 2rem; background: linear-gradient(#dff3ff 72%, #c9efae 72%); }
+.slot { position: absolute; }
+
+.tray { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1.2rem; width: min(36vw, 30rem); min-height: 9rem; padding: 1.1rem; border-radius: 2.2rem; background: rgb(255 255 255 / .65); }
+.piece { min-width: 3rem; min-height: 3rem; }

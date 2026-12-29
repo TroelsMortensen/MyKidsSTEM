@@ -1,0 +1,8 @@
+.table { position: relative; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: clamp(.6rem, 3vmin, 2rem); width: min(56vw, 46rem); min-height: clamp(13rem, 60vh, 32rem); padding: 1.2rem; border-radius: 2.4rem; background: #fff6df; border: 8px solid #fff; border-bottom: 1.6rem solid #b97c43; overflow: hidden; }
+.thing { font-size: clamp(3.6rem, min(19vh, 9.5vw), 10rem); line-height: 1.1; }
+
+/* As wide as the answers, so that the table stays put when they replace the button. */
+.answer { display: grid; place-items: center; flex: none; width: calc(2 * (var(--choice) + 1.6rem)); }
+
+.curtain { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #d94b6a 0 1.4rem, #b93554 1.4rem 2.8rem); transform: translateY(-102%); transition: transform .4s ease-in-out; }
+.curtain.closed { transform: none; }

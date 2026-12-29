@@ -1,0 +1,14 @@
+.jumps { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .5rem 1.6rem; border-radius: 2rem; background: #fff; }
+.amount { font-size: clamp(2.8rem, 10vmin, 4.6rem); font-weight: 700; line-height: 1; }
+.arrow { color: var(--c2); font-size: 2.4rem; line-height: 1; }
+.arrow.back { rotate: 180deg; }
+
+.line { display: flex; flex-wrap: wrap; justify-content: center; gap: 5.4rem .5rem; width: 100%; padding-top: 6.4rem; }
+
+.stone { position: relative; display: grid; place-items: center; width: clamp(3.4rem, 7.6vw, 5.8rem); height: clamp(3.4rem, 7.6vw, 5.8rem); border-radius: 45% 50% 48% 52%; background: #fff6df; border: 5px solid var(--c1); box-shadow: 0 .5rem 0 var(--c3); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1; }
+.stone.passed { background: #ffe58a; }
+
+.kangaroo { position: absolute; left: 50%; bottom: calc(100% + .1rem); translate: -50% 0; font-size: clamp(3.6rem, 7.6vw, 5.4rem); line-height: 1; animation: hop .36s ease-out; }
+.kangaroo.right { scale: -1 1; }
+
+@keyframes hop { 0% { transform: translateY(0); } 45% { transform: translateY(-2.2rem); } 100% { transform: translateY(0); } }

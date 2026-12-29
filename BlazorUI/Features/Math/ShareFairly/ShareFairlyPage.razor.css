@@ -1,0 +1,12 @@
+.friends { display: flex; justify-content: center; gap: clamp(.8rem, 4vw, 3rem); width: 100%; }
+.friend { display: grid; justify-items: center; width: min(30%, 16rem); }
+.face { margin-bottom: -.8rem; font-size: clamp(3.8rem, 15vmin, 7rem); line-height: 1.1; }
+
+.plate { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem; width: 100%; min-height: clamp(7.5rem, 24vh, 11rem); padding: .8rem; border-radius: 45%; background: radial-gradient(#fff 55%, #e6eef7 56%); border: 6px solid #fff; box-shadow: 0 .5rem 0 #b8cfe2; }
+.plate.fair { background: radial-gradient(#d9ffe3 55%, #b7f0c7 56%); }
+
+.tools { display: flex; align-items: center; justify-content: center; gap: 1.6rem; }
+.tray { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem .8rem; width: min(66vw, 36rem); min-height: 5.6rem; padding: .7rem 1rem; border-radius: 2rem; background: #e8b27a; box-shadow: 0 .6rem 0 #b97c43; }
+
+.treat { font-size: clamp(2.5rem, 8vmin, 3.8rem); line-height: 1.1; }
+.ghost { filter: grayscale(1); opacity: .3; }

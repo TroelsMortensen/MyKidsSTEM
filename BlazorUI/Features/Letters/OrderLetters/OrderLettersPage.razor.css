@@ -1,0 +1,7 @@
+.train { position: relative; width: min(90%, 44rem); }
+.engine { display: inline-block; font-size: clamp(4rem, 13vmin, 6.5rem); line-height: 1; animation: puff .7s ease-in-out infinite; }
+.engine.away { animation: leave 1.5s ease-in forwards; }
+.rail { display: block; height: .8rem; border-radius: .4rem; background: repeating-linear-gradient(90deg, #9b6b43 0 1.2rem, #d9b48f 1.2rem 1.8rem); }
+
+@keyframes puff { 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes leave { to { transform: translateX(-60vw); } }

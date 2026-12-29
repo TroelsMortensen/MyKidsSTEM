@@ -1,0 +1,7 @@
+.shelf, .meadow { --unit: min(1vh, .55vw); display: flex; align-items: flex-end; justify-content: center; }
+.shelf { gap: clamp(.4rem, 1.5vw, 1.2rem); padding: 1rem 1.4rem .3rem; border-bottom: 1.1rem solid #b97c43; border-radius: 1.4rem 1.4rem .6rem .6rem; background: rgb(255 255 255 / .6); }
+.place { display: grid; place-items: center; width: calc(var(--glyph) * 1.15); height: calc(var(--glyph) * 1.15); border-radius: 1.2rem; border: 4px dashed var(--c1); font-size: var(--glyph); line-height: 1; }
+
+.meadow { flex-wrap: wrap; gap: clamp(.6rem, 2vw, 1.6rem); }
+.animal { display: grid; place-items: center; min-width: 4.4rem; min-height: 4.4rem; padding: .4rem; border-radius: 1.8rem; font-size: var(--glyph); line-height: 1.1; }
+.animal:active { scale: .94; }

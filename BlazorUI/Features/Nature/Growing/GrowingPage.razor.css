@@ -1,0 +1,3 @@
+/* Pictures rather than symbols: larger, and on white, since green plants vanish on this subject's green. */
+.stages ::deep .slot, .stages ::deep .piece { width: clamp(6rem, 24vh, 13rem); height: clamp(6rem, 24vh, 13rem); font-size: clamp(3.8rem, 16vh, 8.6rem); }
+.stages ::deep .piece { background: #fff; text-shadow: none; }

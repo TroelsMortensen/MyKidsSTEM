@@ -1,0 +1,7 @@
+@page "/math/brick-subtraction"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <BrickEquation @key="_play" Operator="−" Left="_whole" Middle="_taken" Answer="_whole - _taken"
+                   Hint="ShowHint" Disabled="Locked" BuildClass="@StateClass("build", true)" OnAnswer="AnswerAsync"/>
+</GameFrame>

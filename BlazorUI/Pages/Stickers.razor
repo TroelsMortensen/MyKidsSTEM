@@ -1,0 +1,21 @@
+@page "/stickers"
+
+<PageTitle>Klistermærker</PageTitle>
+
+<div class="book">
+    <h1><span aria-hidden="true">📒</span> @Progress.StickerCount / @StickerBook.All.Count</h1>
+    <div class="sheet">
+        @for (var i = 0; i < StickerBook.All.Count; i++)
+        {
+            var sticker = StickerBook.All[i];
+            if (i < Progress.StickerCount)
+            {
+                <button type="button" class="slot won" @onclick="PopAsync" aria-label="Klistermærke">@sticker</button>
+            }
+            else
+            {
+                <span class="slot" aria-hidden="true">?</span>
+            }
+        }
+    </div>
+</div>

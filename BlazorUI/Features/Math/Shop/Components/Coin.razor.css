@@ -1,0 +1,4 @@
+.coin { --size: clamp(4.4rem, 14vmin, 6.4rem); display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cdd3dd 60%, #a9b1bf); border: .35rem double #7d8696; box-shadow: 0 .3rem 0 #7d8696; font-size: calc(var(--size) * .5); font-weight: 700; line-height: 1; }
+.coin.small { --size: clamp(3.2rem, 10vmin, 4.6rem); }
+.value-2 { scale: 1.08; }
+.value-5 { scale: 1.18; }

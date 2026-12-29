@@ -1,0 +1,21 @@
+@if (Building)
+{
+    <div class="part">
+        <button type="button" class="plate build @StateClass" data-drop="build" style="--outline:@Outline"
+                @onclick="OnRemove" aria-label="@($"Du har bygget {Value}. Tryk for at fjerne en klods")">
+            @if (Outline > 0)
+            {
+                <span class="outline"></span>
+            }
+            <BrickTower Count="Value" Colour="@Colour"/>
+        </button>
+        <span class="number">@(Value == 0 ? "?" : Value)</span>
+    </div>
+}
+else
+{
+    <div class="part">
+        <div class="plate"><BrickTower Count="Value" Colour="@Colour" FadeTop="FadeTop"/></div>
+        <span class="number">@Value</span>
+    </div>
+}

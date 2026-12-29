@@ -1,0 +1,10 @@
+<a class="tile" href="@Game.Id">
+    <span class="glyph" aria-hidden="true">@Game.Glyph</span>
+    <span class="name">@Game.Title</span>
+    <span class="stars" role="img" aria-label="@($"{Stars} af {ProgressStore.MaxStars} stjerner")">
+        @for (var i = 0; i < ProgressStore.MaxStars; i++)
+        {
+            <span class="@(i < Stars ? "star won" : "star")">★</span>
+        }
+    </span>
+</a>

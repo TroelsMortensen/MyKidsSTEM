@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+# Started by hand from the Actions tab, so nothing goes public by accident.
+# To publish on every push instead, add:  push: { branches: [master] }
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Publish
+        run: dotnet publish BlazorUI/BlazorUI.csproj -c Release -o publish
+
+      # Pages serves the app from /<repository>/ and knows nothing about client-side routes.
+      - name: Adapt to GitHub Pages
+        working-directory: publish/wwwroot
+        run: |
+          sed -i 's|<base href="/" />|<base href="${{ steps.pages.outputs.base_path }}/" />|' index.html
+          grep -q '<base href="${{ steps.pages.outputs.base_path }}/" />' index.html
+          cp index.html 404.html
+          touch .nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+<DragArea OnDrop="PlaceAsync">
+    <div class="slots">
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var slot = i;
+            var filled = _placed[slot];
+            <button type="button" data-drop="@slot"
+                    class="slot @(filled ? "filled" : "") @(WobbleKey == slot.ToString() ? "wobble" : "") @(Hint && slot == NextSlot ? "hint-glow" : "")"
+                    aria-label="@(filled ? Items[slot] : "Tom plads")">
+                @if (filled)
+                {
+                    <span class="pop-in">@Items[slot]</span>
+                }
+                else if (Hint)
+                {
+                    <span class="ghost">@Items[slot]</span>
+                }
+            </button>
+        }
+    </div>
+
+    <div class="tray">
+        @foreach (var item in _tray)
+        {
+            <button type="button" @key="item" data-drag="@item" class="piece" aria-label="@Items[item]"
+                    style="visibility:@(_placed[item] ? "hidden" : "visible")">@Items[item]</button>
+        }
+    </div>
+</DragArea>

@@ -1,0 +1,87 @@
+.game { min-height: calc(100dvh - var(--bar-height)); display: flex; flex-direction: column; padding: .4rem clamp(.6rem, 2vw, 1.6rem) 1.2rem; }
+
+.game-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: clamp(4.6rem, 11vh, 6.4rem); }
+
+.say {
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--c1);
+    box-shadow: 0 .35rem 0 var(--c2);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.say:active { transform: translateY(.25rem); box-shadow: 0 .1rem 0 var(--c2); }
+
+.dots { display: flex; gap: .6rem; padding: .5rem .9rem; border-radius: 2rem; background: rgb(255 255 255 / .65); }
+.dot { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 3px solid var(--c1); font-size: 1.15rem; line-height: 1; }
+.dot.now { background: var(--c1); scale: 1.15; }
+.dot.done { border-color: transparent; background: transparent; font-size: 1.6rem; animation: pop-in .35s; }
+
+.buddy { height: 100%; padding: .4rem 0; margin-left: auto; }
+.dots + .buddy { margin-left: 0; }
+
+.caption { align-self: center; margin: .2rem 0; padding: .4rem 1.1rem; border-radius: 1.4rem; background: #fff; font-size: 1.2rem; text-align: center; }
+
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1rem, 3.5vmin, 2.4rem); }
+
+.side-by-side { --choice: clamp(6rem, min(24vh, 14vw), 13rem); flex-direction: row; gap: clamp(2rem, 6vw, 6rem); }
+.side-by-side ::deep .choices { flex: none; max-width: calc(var(--per-row, 2) * (var(--choice) + 1.6rem)); }
+.side-by-side ::deep .choices:has(> :nth-child(5)) { --per-row: 3; }
+.side-by-side ::deep .drag-area { width: auto; }
+
+/* Games are made for a tablet on its side. The round is kept while the tablet is turned. */
+.turn-tablet { display: none; }
+
+@media (orientation: portrait) {
+    .turn-tablet { position: fixed; inset: var(--bar-height) 0 0 0; z-index: 70; display: grid; place-content: center; justify-items: center; gap: 5rem; background: linear-gradient(#7cd3ff, #fff6d6); font-size: 2.4rem; font-weight: 700; text-align: center; }
+}
+
+.tablet { display: grid; place-items: center; width: 13rem; height: 19rem; padding: 2.4rem 1.6rem; border: 1.1rem solid var(--ink); border-radius: 2rem; background: #fff; animation: turn 3s ease-in-out infinite; }
+
+@keyframes turn { 0%, 20% { rotate: 0deg; } 55%, 100% { rotate: -90deg; } }
+
+.reward { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; background: rgb(58 42 99 / .45); }
+
+.reward-card {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.6rem 2.6rem 2rem;
+    border-radius: 3rem;
+    background: #fffaf0;
+    border: 8px solid var(--c1);
+}
+
+.reward-buddy { height: 7rem; }
+
+.sticker {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 45%, var(--glow));
+    font-size: 6rem;
+    line-height: 1;
+    animation: bob 1.4s ease-in-out infinite;
+}
+
+.actions { display: flex; gap: 1.6rem; }
+
+.again, .leave {
+    display: grid;
+    place-items: center;
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 1.8rem;
+    font-size: 2.8rem;
+    line-height: 1;
+    background: var(--c1);
+    box-shadow: 0 .45rem 0 var(--c3);
+}
+
+.leave { background: #7cd3ff; box-shadow: 0 .45rem 0 #2f7fae; }
+.again:active, .leave:active { transform: translateY(.3rem); box-shadow: none; }

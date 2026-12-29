@@ -1,0 +1,6 @@
+.monster { display: block; height: 100%; width: auto; }
+.mouth { transform-box: fill-box; transform-origin: center; animation: chomp .4s ease-out; }
+.happy { animation: dance .4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+
+@keyframes chomp { 0% { transform: scaleY(1); } 40% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+@keyframes dance { from { transform: rotate(-5deg); } to { transform: rotate(5deg) translateY(-6%); } }

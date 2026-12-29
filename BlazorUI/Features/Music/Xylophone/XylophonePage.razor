@@ -1,0 +1,32 @@
+@page "/music/xylophone"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="songs">
+        @foreach (var song in Songs)
+        {
+            <button type="button" class="song @(song == _song ? "chosen" : "")" @onclick="() => ChooseSong(song)" aria-label="@song.Name">@song.Glyph</button>
+        }
+    </div>
+
+    <div class="xylophone">
+        @for (var i = 0; i < Bars.Length; i++)
+        {
+            var index = i;
+            <button type="button" class="bar @(index == NextBar ? "next" : "")" style="--bar:@Bars[index].Colour;height:@(100 - index * 6)%"
+                    @onpointerdown="() => StrikeAsync(index)" aria-label="@($"Tone {index + 1}")">
+                <span class="peg"></span>
+                @if (index == NextBar)
+                {
+                    <span class="hand">👆</span>
+                }
+                <span class="peg"></span>
+            </button>
+        }
+    </div>
+
+    @if (_song is not null)
+    {
+        <div class="track" aria-hidden="true"><span style="width:@(100 * _position / _song.Notes.Length)%"></span></div>
+    }
+</GameFrame>

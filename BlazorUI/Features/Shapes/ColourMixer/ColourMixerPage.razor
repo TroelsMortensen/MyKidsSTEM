@@ -1,0 +1,36 @@
+@page "/shapes/colour-mixer"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="PourAsync">
+        <div class="scene">
+            <svg class="blob" viewBox="0 0 120 120" role="img" aria-label="@_target.Name">
+                <path d="M60 6 Q84 2 92 24 Q118 32 110 58 Q122 84 96 94 Q84 120 60 110 Q34 120 24 96 Q0 84 10 58 Q2 30 28 24 Q38 2 60 6 Z" fill="@_target.Colour" stroke="#fff" stroke-width="5"/>
+                <circle cx="45" cy="54" r="7" fill="#3a2a63"/>
+                <circle cx="75" cy="54" r="7" fill="#3a2a63"/>
+                <path d="M46 70 Q60 84 74 70" fill="none" stroke="#3a2a63" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+
+            <span class="equals" aria-hidden="true">=</span>
+
+            <div class="pot @StateClass("pot", false)" data-drop="pot">
+                <div class="liquid" style="background:@PotColour;height:@(_poured.Count * 42)%"></div>
+                <div class="drops">
+                    @for (var i = 0; i < 2; i++)
+                    {
+                        <span class="@(i < _poured.Count ? "drop pop-in" : "drop empty")"
+                              style="@(i < _poured.Count ? $"background:{_poured[i].Colour}" : "")"></span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="paints">
+            @foreach (var paint in Paints)
+            {
+                <button type="button" data-drag="@paint.Id" data-tap-drop="pot" aria-label="@paint.Name" style="--paint:@paint.Colour"
+                        class="paint @(ShowHint && _target.Uses(paint.Id) ? "hint-glow" : "")"><span></span></button>
+            }
+        </div>
+    </DragArea>
+</GameFrame>

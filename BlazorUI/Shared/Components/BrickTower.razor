@@ -1,0 +1,6 @@
+<div class="tower" role="img" aria-label="@Count">
+    @for (var i = 0; i < Count; i++)
+    {
+        <span class="@(i >= Count - FadeTop ? "brick faded" : "brick")" style="--brick:@Colour"></span>
+    }
+</div>

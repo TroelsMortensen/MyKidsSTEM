@@ -1,0 +1,7 @@
+.bell { display: grid; place-items: center; width: clamp(9rem, 38vh, 19rem); height: clamp(9rem, 38vh, 19rem); border-radius: 50%; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 .5rem 0 var(--c3); font-size: clamp(4.4rem, 19vh, 9.5rem); line-height: 1; }
+.bell:active { transform: translateY(.3rem); }
+.ringing { animation: wobble .5s ease-in-out infinite; }
+
+.choices { --choice: clamp(9rem, 38vh, 19rem); }
+.bear { align-self: end; font-size: calc(var(--choice) * .74); line-height: 1; }
+.mouse { align-self: start; padding-top: .6rem; font-size: calc(var(--choice) * .37); line-height: 1; }

@@ -1,0 +1,19 @@
+.caterpillar { display: flex; flex-wrap: wrap; justify-content: center; row-gap: .6rem; padding: 0 .6rem; }
+
+.bead {
+    display: grid;
+    place-items: center;
+    width: clamp(4.2rem, 15vmin, 7.2rem);
+    height: clamp(4.2rem, 15vmin, 7.2rem);
+    margin: 0 -.25rem;
+    border-radius: 50%;
+    background: #c9f2b4;
+    border: 5px solid #7ccb5b;
+    font-size: clamp(2.2rem, 8vmin, 4rem);
+    line-height: 1;
+}
+
+.bead:nth-child(even) { translate: 0 .7rem; }
+.head { background: #ffe45c; border-color: #f0b429; }
+.group { background: #fff3a8; border-color: var(--glow); }
+.missing { background: #fff; border-style: dashed; border-color: var(--c2); color: var(--c2); font-weight: 700; }

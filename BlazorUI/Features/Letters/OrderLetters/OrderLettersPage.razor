@@ -1,0 +1,8 @@
+@page "/letters/order-letters"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="train" aria-hidden="true"><span class="@(Locked ? "engine away" : "engine")">🚂</span><span class="rail"></span></div>
+    <OrderBoard @key="_play" Items="_letters" Speak="Danish.Letter"
+                Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="() => CorrectAsync()"/>
+</GameFrame>

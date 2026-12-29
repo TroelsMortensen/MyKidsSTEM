@@ -1,0 +1,81 @@
+using BlazorUI.Shared.Models;
+
+namespace BlazorUI.Shared.Services;
+
+/// <summary>The one list of subjects and games. The home page is built from it.</summary>
+public static class GameCatalog
+{
+    public static IReadOnlyList<SubjectInfo> Subjects { get; } =
+    [
+        new("math", "Tal", "🔢",
+        [
+            new("math/number-tiles", "Talfliser", "7️⃣"),
+            new("math/count-the-things", "Tæl med", "🐞"),
+            new("math/hear-the-number", "Lyt efter tallet", "👂"),
+            new("math/feed-the-monster", "Fodr monsteret", "🍪"),
+            new("math/order-numbers", "Tal på plads", "🧩"),
+            new("math/swap-numbers", "Byt tallene", "🔀"),
+            new("math/brick-compare", "Hvem er størst?", "⚖️"),
+            new("math/brick-addition", "Byg plus", "➕"),
+            new("math/brick-subtraction", "Byg minus", "➖"),
+            new("math/brick-missing-addend", "Hvad mangler?", "🧱"),
+            new("math/brick-missing-subtrahend", "Hvad forsvandt?", "🎩"),
+            new("math/dice-match", "Terninger", "🎲"),
+            new("math/kangaroo-jump", "Kænguruhop", "🦘"),
+            new("math/share-fairly", "Del lige", "🍰"),
+            new("math/ten-friends", "Tiervenner", "🔟"),
+            new("math/shop", "Butikken", "🛒")
+        ]),
+        new("letters", "Bogstaver", "🔤",
+        [
+            new("letters/letter-tiles", "Bogstavfliser", "🅰️"),
+            new("letters/hear-the-letter", "Lyt efter bogstavet", "🎧"),
+            new("letters/first-letter", "Første bogstav", "🐱"),
+            new("letters/match-cases", "Store og små", "🐘"),
+            new("letters/order-letters", "Bogstavtoget", "🚂"),
+            new("letters/swap-letters", "Byt bogstaverne", "🔁"),
+            new("letters/trace-letter", "Skriv bogstaver", "✏️"),
+            new("letters/rhymes", "Rim", "🎤"),
+            new("letters/build-word", "Byg ordet", "📝")
+        ]),
+        new("shapes", "Former og farver", "🎨",
+        [
+            new("shapes/shape-sorter", "Form i hul", "🔷"),
+            new("shapes/colour-mixer", "Bland farver", "🖌️"),
+            new("shapes/sort-colours", "Sorter farver", "🌈"),
+            new("shapes/mirror", "Spejlbillede", "🦋"),
+            new("shapes/build-picture", "Byg et billede", "🏡")
+        ]),
+        new("logic", "Tænk", "💡",
+        [
+            new("logic/memory", "Vendespil", "🃏"),
+            new("logic/patterns", "Hvad kommer nu?", "🚦"),
+            new("logic/shadow-match", "Find skyggen", "🌘"),
+            new("logic/robot-path", "Hjælp robotten", "🤖"),
+            new("logic/maze", "Labyrint", "🧀"),
+            new("logic/odd-one-out", "Hvem passer ikke?", "🙃"),
+            new("logic/by-size", "Lille til stor", "🐻"),
+            new("logic/what-disappeared", "Hvad er væk?", "🙈")
+        ]),
+        new("nature", "Natur", "🌱",
+        [
+            new("nature/animal-homes", "Hvor bor dyret?", "🦊"),
+            new("nature/sink-or-float", "Flyder det?", "⛵"),
+            new("nature/growing", "Se det vokse", "🌻"),
+            new("nature/weather", "Vejret", "☔"),
+            new("nature/day-night", "Dag eller nat?", "🌙"),
+            new("nature/magnet", "Magneten", "🧲")
+        ]),
+        new("music", "Musik", "🎵",
+        [
+            new("music/animal-choir", "Dyrekoret", "🐸"),
+            new("music/xylophone", "Xylofon", "🎶"),
+            new("music/drum-beat", "Slå takten", "🥁"),
+            new("music/high-low", "Høj eller lav?", "🐭"),
+            new("music/instruments", "Hvilket instrument?", "🎺")
+        ])
+    ];
+
+    public static GameInfo Get(string gameId) =>
+        Subjects.SelectMany(subject => subject.Games).First(game => game.Id == gameId);
+}

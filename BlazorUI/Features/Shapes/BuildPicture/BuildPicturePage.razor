@@ -1,0 +1,29 @@
+@page "/shapes/build-picture"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="PlaceAsync">
+        <div class="layout">
+            <div class="canvas">
+                @foreach (var part in _picture.Parts)
+                {
+                    var placed = _placed.Contains(part.Id);
+                    <button type="button" data-drop="@part.Id" aria-label="@(placed ? "Færdig" : "Tom plads")" style="@Place(part)"
+                            class="slot @StateClass(part.Id, false) @(ShowHint && part.Id == NextPart ? "hint-glow" : "")">
+                        <PartArt Path="@part.Path" Colour="@(placed ? part.Colour : null)"/>
+                    </button>
+                }
+            </div>
+
+            <div class="tray">
+                @foreach (var part in _pieces)
+                {
+                    <button type="button" @key="part.Id" data-drag="@part.Id" aria-label="Brik" style="@Size(part);visibility:@(_placed.Contains(part.Id) ? "hidden" : "visible")"
+                            class="piece @(ShowHint && part.Id == NextPart ? "hint-glow" : "")">
+                        <PartArt Path="@part.Path" Colour="@part.Colour"/>
+                    </button>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

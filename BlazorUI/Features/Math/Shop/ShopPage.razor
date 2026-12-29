@@ -1,0 +1,35 @@
+@page "/math/shop"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="PayAsync">
+        <div class="counter">
+            <div class="goods">
+                <span class="thing pop-in">@_thing</span>
+                <span class="price">@_price kr.</span>
+            </div>
+
+            <button type="button" class="till @StateClass("till", false)" data-drop="till" @onclick="TakeBackAsync"
+                    aria-label="@($"Du har lagt {_paid.Sum()} kroner. Tryk for at tage en mønt tilbage")">
+                <span class="coins">
+                    @foreach (var coin in _paid)
+                    {
+                        <span class="pop-in"><Coin Value="coin" Small="true"/></span>
+                    }
+                </span>
+                @if (ShowHint || Locked)
+                {
+                    <span class="total">@_paid.Sum()</span>
+                }
+            </button>
+        </div>
+
+        <div class="purse">
+            @foreach (var coin in _coins)
+            {
+                <button type="button" class="coin" data-drag="@coin" data-tap-drop="till" aria-label="@($"{coin} kroner")"><Coin Value="coin"/></button>
+            }
+            <button type="button" class="check" disabled="@(_paid.Count == 0)" @onclick="CheckAsync" aria-label="Betal">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

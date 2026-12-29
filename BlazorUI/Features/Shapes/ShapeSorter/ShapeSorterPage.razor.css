@@ -1,0 +1,5 @@
+.board, .tray { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.8rem, 3vmin, 1.8rem); }
+.board { padding: clamp(1rem, 3vmin, 1.8rem); border-radius: 2.6rem; background: linear-gradient(160deg, #e3c096, #cf9f68); box-shadow: 0 .7rem 0 #a67840; }
+.hole, .piece { width: clamp(5.6rem, 20vmin, 9.5rem); height: clamp(5.6rem, 20vmin, 9.5rem); padding: .5rem; border-radius: 1.6rem; }
+.hole { background: rgb(255 255 255 / .28); }
+.piece { filter: drop-shadow(0 .45rem 0 rgb(58 42 99 / .22)); }

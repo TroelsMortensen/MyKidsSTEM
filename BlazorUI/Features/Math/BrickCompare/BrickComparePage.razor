@@ -1,0 +1,24 @@
+@page "/math/brick-compare"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="duel" @key="_play">
+        <button type="button" class="side @StateClass("left", _left > _right)" @onclick="@(() => PickAsync("left", _left > _right))" aria-label="Den her er størst">
+            <BrickTower Count="_left" Colour="#ff5d5d"/>
+            @if (ShowHint || Locked)
+            {
+                <span class="count pop-in">@_left</span>
+            }
+        </button>
+
+        <button type="button" class="choice same @StateClass("same", _left == _right)" @onclick="@(() => PickAsync("same", _left == _right))" aria-label="Lige mange">=</button>
+
+        <button type="button" class="side @StateClass("right", _right > _left)" @onclick="@(() => PickAsync("right", _right > _left))" aria-label="Den her er størst">
+            <BrickTower Count="_right" Colour="#2f98ea"/>
+            @if (ShowHint || Locked)
+            {
+                <span class="count pop-in">@_right</span>
+            }
+        </button>
+    </div>
+</GameFrame>

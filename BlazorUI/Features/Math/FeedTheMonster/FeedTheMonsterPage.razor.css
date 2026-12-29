@@ -1,0 +1,28 @@
+.scene { display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 3vw, 2.4rem); width: 100%; }
+
+.wish { position: relative; display: flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: 2rem; background: #fff; font-size: clamp(2.8rem, 9vmin, 4.6rem); font-weight: 700; line-height: 1; }
+.wish::after { content: ''; position: absolute; right: -1.1rem; top: 50%; translate: 0 -50%; border: 1rem solid transparent; border-right: 0; border-left-color: #fff; }
+.wish-treat { font-size: .75em; }
+
+.mouth-zone { height: clamp(12rem, 38vh, 20rem); border-radius: 3rem; }
+
+.tummy {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: .2rem;
+    width: clamp(8rem, 24vw, 15rem);
+    min-height: 9rem;
+    padding: .8rem;
+    border-radius: 2rem;
+    border: 5px dashed #35a287;
+    background: rgb(255 255 255 / .75);
+}
+
+.eaten { font-size: clamp(1.7rem, 5vmin, 2.6rem); line-height: 1.1; }
+.eaten.missing { filter: grayscale(1); opacity: .3; }
+
+.tools { display: flex; align-items: center; justify-content: center; gap: 1.6rem; }
+.table { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem .8rem; width: min(68vw, 40rem); min-height: 5.6rem; padding: .7rem 1rem; border-radius: 2rem; background: #e8b27a; box-shadow: 0 .6rem 0 #b97c43; }
+.treat { font-size: clamp(2.6rem, 8vmin, 3.8rem); line-height: 1.1; }

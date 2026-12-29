@@ -1,0 +1,2 @@
+.picture { display: grid; place-items: center; flex: none; width: clamp(9rem, 46vh, 23rem); height: clamp(9rem, 46vh, 23rem); border-radius: 2.4rem; background: #fff; border: 6px solid var(--c1); font-size: clamp(6rem, 31vh, 15.5rem); line-height: 1; }
+.picture:active { scale: .96; }

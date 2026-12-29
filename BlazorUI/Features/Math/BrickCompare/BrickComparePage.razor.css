@@ -1,0 +1,21 @@
+.duel { display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 5vw, 4rem); }
+
+.side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .6rem;
+    width: clamp(7rem, 24vw, 13rem);
+    min-height: clamp(18rem, 58vh, 32rem);
+    padding: 1rem;
+    border-radius: 2.4rem;
+    border: 6px solid var(--c1);
+    background: #fff;
+    box-shadow: 0 .6rem 0 var(--c2);
+}
+
+.side:active { transform: translateY(.35rem); box-shadow: 0 .2rem 0 var(--c2); }
+.side.is-right { background: #d9ffe3; }
+.count { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.same { align-self: center; font-weight: 700; }

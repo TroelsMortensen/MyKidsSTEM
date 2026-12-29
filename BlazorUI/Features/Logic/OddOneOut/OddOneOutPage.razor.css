@@ -1,0 +1,2 @@
+.group { display: grid; grid-template-columns: repeat(4, auto); gap: clamp(1rem, 4vmin, 2.2rem); }
+.thing { width: clamp(8rem, min(38vh, 21vw), 19rem); height: clamp(8rem, min(38vh, 21vw), 19rem); font-size: clamp(5rem, min(26vh, 14vw), 13rem); }

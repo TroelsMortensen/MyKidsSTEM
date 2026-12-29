@@ -1,0 +1,20 @@
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.6rem, 2vmin, 1.3rem); }
+
+.card {
+    display: grid;
+    place-items: center;
+    width: clamp(4.8rem, min(24vh, 16vw), 13rem);
+    height: clamp(5.8rem, min(30vh, 20vw), 16rem);
+    border-radius: 1.6rem;
+    border: 5px solid #fff;
+    color: #fff;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+    box-shadow: 0 .5rem 0 var(--c3);
+    font-size: clamp(2.8rem, min(15vh, 10vw), 8rem);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 3px 0 var(--c3);
+}
+
+.card.placed { background: linear-gradient(160deg, #7be39c, var(--good)); box-shadow: 0 .5rem 0 #218a47; text-shadow: 0 3px 0 #218a47; }
+.arrow { font-size: 3rem; line-height: 1; color: var(--c3); scale: 3 1; opacity: .5; }

@@ -1,0 +1,9 @@
+@page "/nature/growing"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="stages">
+        <OrderBoard @key="_play" Items="_stages" Speak="Name"
+                    Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="() => CorrectAsync(_story.Ending)"/>
+    </div>
+</GameFrame>

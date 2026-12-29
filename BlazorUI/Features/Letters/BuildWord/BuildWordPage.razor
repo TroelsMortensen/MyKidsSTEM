@@ -1,0 +1,11 @@
+@page "/letters/build-word"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="picture" @onclick="() => Audio.SpeakAsync(_word)" aria-label="@_word">
+        <span class="pop-in" @key="_word">@_glyph</span>
+    </button>
+
+    <OrderBoard @key="_play" Items="_letters" Speak="Danish.Letter"
+                Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="SpellAsync"/>
+</GameFrame>

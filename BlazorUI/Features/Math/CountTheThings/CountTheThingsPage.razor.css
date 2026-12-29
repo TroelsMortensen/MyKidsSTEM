@@ -1,0 +1,32 @@
+.meadow {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: .6rem 1.2rem;
+    width: min(56vw, 48rem);
+    min-height: clamp(13rem, 60vh, 32rem);
+    padding: 1.2rem;
+    border-radius: 3rem;
+    background: linear-gradient(#e9ffd9, #bdf0a0);
+    border: 6px solid #fff;
+}
+
+.critter { position: relative; font-size: clamp(3.4rem, min(14vh, 7.5vw), 7rem); line-height: 1.1; }
+.critter:active { scale: 1.15; }
+
+.badge {
+    position: absolute;
+    right: -.5rem;
+    top: -.4rem;
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--c2);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+}

@@ -1,0 +1,4 @@
+.spotlight { display: grid; place-items: center; flex: none; width: clamp(12rem, min(60vh, 36vw), 30rem); height: clamp(12rem, min(60vh, 36vw), 30rem); border-radius: 50%; background: radial-gradient(circle, #fffbe0 40%, #ffe98a); border: 8px solid #fff; }
+.thing { font-size: clamp(7rem, min(37vh, 22vw), 18.5rem); line-height: 1; filter: brightness(0); transition: filter .5s; }
+.thing.dim { filter: brightness(.35); }
+.thing.revealed { filter: none; }

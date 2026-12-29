@@ -1,0 +1,17 @@
+@page "/logic/memory"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="cards" style="--columns:@Columns" @key="_play">
+        @foreach (var card in _cards)
+        {
+            <button type="button" class="card @(card.FaceUp || card.Matched ? "up" : "") @(card.Matched ? "matched" : "")"
+                    @onclick="() => FlipAsync(card)" aria-label="@(card.FaceUp || card.Matched ? card.Glyph : "Kort")">
+                <span class="inner">
+                    <span class="back">★</span>
+                    <span class="front">@card.Glyph</span>
+                </span>
+            </button>
+        }
+    </div>
+</GameFrame>

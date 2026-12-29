@@ -1,0 +1,4 @@
+.singer { position: relative; display: grid; place-items: center; width: clamp(11rem, 52vh, 26rem); height: clamp(11rem, 52vh, 26rem); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffe0ee); border: 8px solid #fff; box-shadow: 0 .6rem 0 var(--c1); font-size: clamp(6.6rem, 32vh, 16rem); line-height: 1; }
+.singer:active { scale: .96; }
+.note { position: absolute; top: -.4rem; right: -.4rem; font-size: 3rem; animation: bob 1.1s ease-in-out infinite; }
+.picture { font-size: calc(var(--choice) * .62); line-height: 1; }

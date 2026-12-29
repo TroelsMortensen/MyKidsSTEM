@@ -1,0 +1,13 @@
+.home { max-width: 82rem; margin: 0 auto; padding: 1rem clamp(.8rem, 3vw, 2rem) 6rem; }
+
+.hello { display: flex; align-items: center; gap: 1.6rem; padding: .4rem 0 1rem; }
+.buddy { height: 8rem; }
+
+.bubble { position: relative; padding: 1rem 1.6rem; border-radius: 2rem; background: #fff; font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 700; }
+.bubble::before { content: ''; position: absolute; left: -.9rem; top: 50%; translate: 0 -50%; border: .8rem solid transparent; border-left: 0; border-right-color: #fff; }
+
+.subject { margin-bottom: 1.8rem; padding: 1rem 1.2rem 1.7rem; border-radius: 2.6rem; background: rgb(255 255 255 / .55); }
+
+h2 { display: inline-block; margin-bottom: .9rem; padding: .3rem 1.2rem .4rem .8rem; border-radius: 2rem; background: #fff; color: var(--c3); font-size: 1.6rem; font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1.4rem 1.2rem; }

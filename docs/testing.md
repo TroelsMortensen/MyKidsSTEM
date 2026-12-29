@@ -1,0 +1,201 @@
+# MyKidsSTEM — Testing guide
+
+How to check the app by hand, and what to look for. Start with the quick check. Use the rest before a release, or for the parts you changed.
+
+| Situation | Do |
+|-----------|----|
+| Any small change | [Quick check](#2-quick-check) |
+| Changed or added a game | [Every game](#3-every-game) and that game's row in [Game by game](#4-game-by-game) |
+| Changed sound, dragging, progress or layout | The matching part of [Shared features](#5-shared-features) |
+| Before publishing | Everything, on the real tablet, then [After publishing](#6-after-publishing) |
+
+## 1. Setup
+
+**On this computer**
+
+```powershell
+dotnet run --project BlazorUI
+```
+
+Open <http://localhost:5285>.
+
+**On the tablet, over your home Wi-Fi**
+
+```powershell
+dotnet run --project BlazorUI --no-launch-profile --urls http://0.0.0.0:5285
+```
+
+1. Find the computer's IPv4 address with `ipconfig`.
+2. On the tablet, open `http://<that address>:5285` in Chrome. Both devices must be on the same network.
+3. If it does not load, allow `dotnet` through Windows Firewall for private networks.
+
+**Danish voice on Android:** the app uses the tablet's own voice. If it is silent or sounds foreign, open the Android settings, search for "text-to-speech", and install Danish voice data for the speech engine.
+
+**Start fresh:** in Chrome on the computer, press F12, open the Console, and run the line below. On the tablet, clear the site's data in Chrome's site settings instead.
+
+```js
+localStorage.removeItem('mykidsstem.progress.v1'); location.reload();
+```
+
+## 2. Quick check
+
+About five minutes, with sound on:
+
+- [ ] `dotnet build` finishes with 0 warnings and 0 errors.
+- [ ] The home page shows six subjects and 49 tiles.
+- [ ] *Tæl med*: you hear a Danish question, and the right answer gives confetti and the next round.
+- [ ] *Tal på plads*: a number can be dragged into place with a finger.
+- [ ] *Byg plus*: drag one brick, then **immediately** tap ✓. The tap must register.
+- [ ] Finish one game: a sticker appears, and 🏠 leads home, where the tile has a gold star.
+- [ ] Reload: the star is still there.
+
+## 3. Every game
+
+Play the game to the end, then again while making mistakes on purpose.
+
+**Playing it right**
+- [ ] The instruction is spoken at the start and makes sense in Danish.
+- [ ] 🔊 repeats it.
+- [ ] Each round fills a star at the top, and later rounds are harder.
+- [ ] The last round ends with a sticker, 🔄 and 🏠. 🔄 starts from round one.
+
+**Playing it wrong**
+- [ ] A wrong answer wobbles and nothing is lost.
+- [ ] After two misses the hint appears and actually helps.
+- [ ] The hint is gone in the next round.
+- [ ] The right answer still works after many wrong ones.
+
+**Playing it like a four-year-old**
+- [ ] Tap quickly and repeatedly on the right answer: only one round is completed.
+- [ ] Tap with several fingers or a whole palm: nothing gets stuck.
+- [ ] Tap during the confetti: nothing happens.
+- [ ] Go home in the middle of a sentence or a melody: the sound stops.
+
+**Layout**
+- [ ] With the tablet on its side, everything is visible without scrolling.
+- [ ] With the tablet upright, the game is covered by *Vend din tablet!*, and 🏠 still works. Turning it back continues the same round.
+
+Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, the swap games, the free-play tiles, *Xylofon*, *Skriv bogstaver*, *Labyrint* and *Slå takten*. See below.
+
+## 4. Game by game
+
+### Math
+
+| Game | Check in particular |
+|------|---------------------|
+| Talfliser | Font changes on every tap. Each heard tile gets a star. Round 2 shows 11–20. |
+| Tæl med | Tapping things counts 1, 2, 3… in any order, and never the same thing twice. |
+| Lyt efter tallet | The number repeats until answered. All fonts are readable, especially 1, 6, 7 and 9. |
+| Fodr monsteret | Feed by dragging and by tapping. Tapping the box takes one treat back. Too many treats wobbles. The hint shows how many are needed. |
+| Tal på plads | The first number is already placed. A number dropped outside the slots returns to the tray. |
+| Byt tallene | Swap by dragging, and by tapping one and then the other. Cards in the right place turn green after a few swaps. |
+| Hvem er størst? | Exactly one of the six rounds is a tie where `=` is right. The hint shows the numbers. |
+| Byg plus / Byg minus | Tapping the built tower removes a brick. The hint outlines the right height. For minus, it also fades the bricks taken away. |
+| Hvad mangler? / Hvad forsvandt? | The green tower is in the middle, and the finished sum is correct when read aloud. |
+| Terninger | The dots are easy to count, and with two dice the answer is the total. |
+| Kænguruhop | The kangaroo hops one stone at a time and lands on the tapped number. Rounds 4 and 5 go backward, and the arrows point left. |
+| Del lige | Treats can be moved between plates and back to the tray. ✓ works only when the tray is empty. An unfair split wobbles and keeps the treats where they are. |
+| Tiervenner | Eggs plus the answer make ten. The hint numbers the empty places. |
+| Butikken | Pay by dragging and by tapping. Tapping the counter takes the last coin back. Different coins adding up to the price are accepted. The hint shows how much has been paid. |
+
+### Letters
+
+| Game | Check in particular |
+|------|---------------------|
+| Bogstavfliser | All 29 letters are there, including Æ, Ø and Å. Letter names sound right, and case changes on every tap. |
+| Lyt efter bogstavet | Letters that sound alike (B/P/D, M/N) can be told apart on **your** tablet's voice. |
+| Første bogstav | The picture clearly shows the spoken word. Tapping it repeats the word. |
+| Store og små | Pairs work by dragging and by tapping. |
+| Bogstavtoget | The train drives off when the letters are in place. |
+| Byt bogstaverne | As *Byt tallene*. Try a round that includes Æ, Ø and Å. |
+| Skriv bogstaver | The sun follows the finger. Straying stops it, and lifting the finger keeps what is done. The strokes run the way letters are taught in Danish schools. |
+| Rim | The right pair really rhymes **when your tablet says it**, and the others do not. |
+| Byg ordet | The word fits the picture. Tapping the picture repeats the word. |
+
+### Shapes, logic, nature and music
+
+| Game | Check in particular |
+|------|---------------------|
+| Form i hul | A shape dropped slightly beside its hole still lands. |
+| Bland farver | The mixed colour is visible before a wrong mix is emptied. The same colour twice does not crash. |
+| Sorter farver | Every thing clearly has the colour of one basket on **your** tablet, since emoji colours differ between systems. |
+| Spejlbillede | The pattern must be mirrored, not copied. The hint marks the spots that are wrong. |
+| Byg et billede | A piece dropped slightly beside its place still lands. The finished picture looks like what the voice says. |
+| Vendespil | A third card cannot be turned while two are showing. |
+| Hvad kommer nu? | Only one answer continues the pattern. |
+| Find skyggen | The shadow has a recognisable outline on **your** tablet, since emoji are drawn differently on each system. |
+| Hjælp robotten | Driving into a cactus or off the board resets the robot but keeps the plan. Tapping an arrow in the plan removes it. |
+| Labyrint | The mouse follows the finger, never through a hedge. Going back rolls up the trail. After lifting the finger four times without arriving, dots show the way. |
+| Hvem passer ikke? | Only one thing can be the odd one out, and the reason given is true. |
+| Lille til stor | The sizes are easy to tell apart, also in the last round. |
+| Hvad er væk? | Nothing is hidden until 👀 is tapped. The vanished thing is among the choices, and the other choices were never on the table. |
+| Hvor bor dyret? | The spoken sentence matches the animal and the place. |
+| Flyder det? | The thing floats or sinks as the answer says. |
+| Se det vokse | The stages are recognisable, and the first one is already placed. |
+| Vejret | Rain, snow and sun look different at a glance, and only one choice fits. |
+| Dag eller nat? / Magneten | The spoken sentence matches the picture and the place it was dropped. |
+| Dyrekoret | Taps are ignored while the animals sing. A mistake replays the melody. 🎵 replays it too. |
+| Xylofon | Notes sound at once when touched. ⭐ and 🔔 each lead through a whole song, and wrong notes do no harm. |
+| Slå takten | The drum sounds the moment it is touched. A hit on the beat fills a note; hitting off the beat costs nothing. **Check on the tablet**, since sound delay varies, and Bluetooth speakers add a lot. |
+| Høj eller lav? | The low tone is loud enough on the tablet's own speaker. The two tones are easy to tell apart, also in the last round. |
+| Hvilket instrument? | The sounds are generated, not recorded. Check that you can recognise all five yourself before your child tries. |
+
+*Høj eller lav?* and *Hvilket instrument?* need sound. With sound off, they show a button that turns it on, also when you turn sound off in the middle of a round.
+
+## 5. Shared features
+
+### Sound
+- [ ] 🔔 turns all sound off and 🔇 turns it on again. The choice survives a reload.
+- [ ] With sound off, the instruction appears as text at the top of the game.
+- [ ] Open a game address directly: it is silent until the first touch, then the instruction is spoken. Browsers require this.
+- [ ] Lock the tablet during a game and unlock it: sound works again.
+
+### Dragging
+- [ ] The dragged item follows the finger and the page does not scroll with it.
+- [ ] A tap directly after a drag always registers, on any button.
+- [ ] Tapping an item and then its target works everywhere dragging does.
+- [ ] On a computer, both the mouse and the keyboard (Tab and Enter) work.
+
+### Progress
+- [ ] A game shows one star per completion and stops at three.
+- [ ] Every finished game adds one sticker until the book has 60. After that, the reward is a 🏆.
+- [ ] Broken data does not stop the app: run `localStorage.setItem('mykidsstem.progress.v1', '{oops')`, then reload. The app starts from zero.
+
+### Screens
+Use the device toolbar in Chrome (F12, then Ctrl+Shift+M):
+
+| Size | Stands for |
+|------|------------|
+| 1280 × 640 | Tablet on its side, with browser bars |
+| 1024 × 700 | Tablet with a squarer screen, on its side |
+| 800 × 1180 | Tablet upright: games ask to be turned; the home page and sticker book work |
+| 390 × 760 | Phone upright: as the upright tablet. Phones on their side are too low for some games; scrolling down is fine there. |
+
+## 6. After publishing
+
+The published build is trimmed and runs from a sub-path, so it can fail where the local one works.
+
+1. In the GitHub repository settings, under **Pages**, set the source to **GitHub Actions**. This is only needed once.
+2. Run **Deploy to GitHub Pages** from the **Actions** tab.
+3. Check the public address:
+   - [ ] The home page loads with colours, fonts and the mascot.
+   - [ ] Open a game and reload the page: the same game comes back. The browser tools show status 404 for that address, which is normal on GitHub Pages.
+   - [ ] Finish a game and reload: the star is saved.
+   - [ ] Speech and dragging work on the tablet.
+4. If an old version appears, reload once more or clear the site's cached files.
+
+## 7. Watching your child play
+
+The checks above find faults. Only this one shows whether the games are any good. Sit beside your child, say as little as possible, and note:
+
+- Which tile do they choose first, and which do they return to?
+- Do they know what to do without your help?
+- Do they get answers right by thinking, or by tapping everything?
+- Where do they get stuck, bored or annoyed?
+- Are the last rounds too hard?
+
+One or two games per sitting is plenty. Adjust the levels at the top of each game's `.razor.cs` file.
+
+## 8. Reporting a problem
+
+Write down the game and round, what you did, what you expected, what happened, the device and its orientation, and whether sound was on. Red text in the browser console (F12) is worth copying too.

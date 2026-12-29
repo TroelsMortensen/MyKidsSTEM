@@ -1,0 +1,7 @@
+@page "/math/order-numbers"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <OrderBoard @key="_play" Items="_numbers" Speak="symbol => Danish.Number(int.Parse(symbol))"
+                Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="() => CorrectAsync()"/>
+</GameFrame>

@@ -1,0 +1,24 @@
+@page "/logic/by-size"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="shelf">
+        @for (var size = 0; size < _count; size++)
+        {
+            <span class="place" style="--glyph:@Glyph(size)">
+                @if (size < _placed)
+                {
+                    <span class="pop-in">@_animal</span>
+                }
+            </span>
+        }
+    </div>
+
+    <div class="meadow" @key="_play">
+        @foreach (var size in _sizes)
+        {
+            <button type="button" @key="size" class="animal @StateClass(size.ToString(), size == _placed)" aria-label="@($"Størrelse {size + 1}")"
+                    style="--glyph:@Glyph(size);visibility:@(size < _placed ? "hidden" : "visible")" @onclick="() => PickAsync(size)">@_animal</button>
+        }
+    </div>
+</GameFrame>

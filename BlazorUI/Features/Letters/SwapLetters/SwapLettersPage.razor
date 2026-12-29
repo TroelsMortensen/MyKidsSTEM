@@ -1,0 +1,6 @@
+@page "/letters/swap-letters"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SwapBoard @key="_play" Items="_letters" Solved="Locked" OnComplete="() => CorrectAsync()"/>
+</GameFrame>

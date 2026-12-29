@@ -1,0 +1,36 @@
+@page "/math/ten-friends"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <div class="tray" @key="_play">
+            @for (var i = 0; i < 10; i++)
+            {
+                <span class="nest">
+                    @if (i < _filled)
+                    {
+                        <span class="egg pop-in" style="animation-delay:@(i * 60)ms"></span>
+                    }
+                    else if (Locked)
+                    {
+                        <span class="egg new pop-in" style="animation-delay:@((i - _filled) * 90)ms"></span>
+                    }
+                    else if (ShowHint)
+                    {
+                        <span class="count">@(i - _filled + 1)</span>
+                    }
+                </span>
+            }
+        </div>
+
+        <div class="sum" aria-hidden="true"><span>@_filled</span> + <span class="blank">@(Locked ? 10 - _filled : "?")</span> = <span>10</span></div>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == 10 - _filled)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

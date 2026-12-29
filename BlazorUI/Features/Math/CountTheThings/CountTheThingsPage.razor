@@ -1,0 +1,26 @@
+@page "/math/count-the-things"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="meadow" @key="Round">
+        @for (var i = 0; i < _answer; i++)
+        {
+            var index = i;
+            <button type="button" class="critter pop-in" style="@_poses[index]" @onclick="() => CountAsync(index)" aria-label="Tæl">
+                @_glyph
+                @if (_counted.IndexOf(index) is var order and >= 0)
+                {
+                    <span class="badge pop-in">@(order + 1)</span>
+                }
+            </button>
+        }
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == _answer)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

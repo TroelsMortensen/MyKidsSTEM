@@ -1,0 +1,22 @@
+@page "/math/dice-match"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="table" @key="_play">
+        @for (var i = 0; i < _dice.Length; i++)
+        {
+            var index = i;
+            <span class="throw pop-in" style="rotate:@(_tilts[index])deg;animation-delay:@(index * 150)ms">
+                <Die Dots="_dice[index]"/>
+            </span>
+        }
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == _dice.Sum())"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

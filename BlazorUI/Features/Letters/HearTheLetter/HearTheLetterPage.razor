@@ -1,0 +1,6 @@
+@page "/letters/hear-the-letter"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <ListenTiles @key="_play" Game="this" Options="_options" Answer="@_answer"/>
+</GameFrame>

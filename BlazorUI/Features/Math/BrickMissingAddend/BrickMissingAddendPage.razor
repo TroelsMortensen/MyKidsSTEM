@@ -1,0 +1,7 @@
+@page "/math/brick-missing-addend"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <BrickEquation @key="_play" Operator="+" Left="_known" Result="_sum" Answer="_sum - _known"
+                   Hint="ShowHint" Disabled="Locked" BuildClass="@StateClass("build", true)" OnAnswer="AnswerAsync"/>
+</GameFrame>

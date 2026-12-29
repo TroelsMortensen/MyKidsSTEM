@@ -1,0 +1,23 @@
+.tile {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .35rem;
+    min-height: 11rem;
+    padding: 1rem .6rem .8rem;
+    border-radius: 2.2rem;
+    color: #fff;
+    text-align: center;
+    background: radial-gradient(circle at 30% 15%, rgb(255 255 255 / .45), transparent 45%), linear-gradient(160deg, var(--c1), var(--c2));
+    box-shadow: 0 .55rem 0 var(--c3), 0 1rem 1.2rem rgb(58 42 99 / .18);
+    transition: transform .12s, box-shadow .12s;
+}
+
+.tile:active { transform: translateY(.4rem); box-shadow: 0 .15rem 0 var(--c3); }
+
+.glyph { font-size: 4.2rem; line-height: 1.1; filter: drop-shadow(0 .25rem 0 rgb(58 42 99 / .18)); }
+.tile:hover .glyph { animation: bob .8s ease-in-out infinite; }
+.name { font-size: 1.1rem; font-weight: 700; line-height: 1.15; text-shadow: 0 2px 0 var(--c3); }
+.stars { font-size: 1.35rem; line-height: 1; letter-spacing: .12rem; }
+.star { color: rgb(255 255 255 / .4); }
+.star.won { color: #fff04d; text-shadow: 0 2px 0 var(--c3); }

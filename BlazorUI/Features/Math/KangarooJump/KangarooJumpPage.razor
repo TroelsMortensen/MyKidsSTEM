@@ -1,0 +1,27 @@
+@page "/math/kangaroo-jump"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="jumps" aria-hidden="true">
+        <span class="amount">@int.Abs(_jump)</span>
+        @for (var i = 0; i < int.Abs(_jump); i++)
+        {
+            <span class="@(_jump < 0 ? "arrow back" : "arrow")">➜</span>
+        }
+    </div>
+
+    <div class="line">
+        @for (var i = 0; i <= Last; i++)
+        {
+            var number = i;
+            <button type="button" class="stone @(ShowHint && IsPassed(number) ? "passed" : "") @StateClass(number.ToString(), number == Target)"
+                    @onclick="() => PickAsync(number)">
+                @if (number == _at)
+                {
+                    <span class="@(_jump < 0 ? "kangaroo" : "kangaroo right")" @key="_at">🦘</span>
+                }
+                @number
+            </button>
+        }
+    </div>
+</GameFrame>

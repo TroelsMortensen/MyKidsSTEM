@@ -1,0 +1,12 @@
+.window { position: relative; width: min(52vw, 46rem); height: clamp(14rem, 62vh, 34rem); border: 1rem solid #fff; border-radius: 1.8rem; overflow: hidden; }
+.rain { background: linear-gradient(#8fa4bd, #c4d2df 70%, #7dae6e 70%); }
+.snow { background: linear-gradient(#a9c3dc, #e3edf6 70%, #fff 70%); }
+.sun { background: linear-gradient(#58c1ff, #bdeaff 70%, #8edb74 70%); }
+
+.shine, .cloud { position: absolute; top: .3rem; left: 50%; translate: -50% 0; font-size: clamp(4.5rem, 20vh, 11rem); line-height: 1.1; z-index: 1; }
+.shine { animation: bob 2s ease-in-out infinite; }
+.drop { position: absolute; top: -2.5rem; font-size: 1.7rem; line-height: 1; animation: fall linear infinite; }
+.child { position: absolute; bottom: 6%; left: 50%; translate: -50% 0; font-size: clamp(5rem, 25vh, 13rem); line-height: 1; z-index: 1; }
+.gear { position: absolute; bottom: 14%; left: calc(50% + 10vh); font-size: clamp(3.6rem, 18vh, 9rem); line-height: 1; z-index: 2; }
+
+@keyframes fall { to { transform: translateY(40rem); } }

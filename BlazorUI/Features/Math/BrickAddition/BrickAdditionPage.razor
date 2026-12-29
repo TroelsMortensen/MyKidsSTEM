@@ -1,0 +1,7 @@
+@page "/math/brick-addition"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <BrickEquation @key="_play" Operator="+" Left="_left" Middle="_right" Answer="_left + _right"
+                   Hint="ShowHint" Disabled="Locked" BuildClass="@StateClass("build", true)" OnAnswer="AnswerAsync"/>
+</GameFrame>

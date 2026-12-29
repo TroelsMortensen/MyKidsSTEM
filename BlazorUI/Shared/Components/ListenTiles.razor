@@ -1,0 +1,13 @@
+<button type="button" class="speaker" @onclick="Game.SayPromptAsync" aria-label="Hør igen">
+    <span class="wave"></span>
+    <span class="wave late"></span>
+    <span class="ear">🔊</span>
+</button>
+
+<div class="choices">
+    @foreach (var option in Options)
+    {
+        <button type="button" @key="option" class="choice font-@_fonts[option] @Game.StateClass(option, option == Answer)"
+                @onclick="() => PickAsync(option)">@option</button>
+    }
+</div>

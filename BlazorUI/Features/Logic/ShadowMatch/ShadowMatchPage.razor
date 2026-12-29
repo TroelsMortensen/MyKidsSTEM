@@ -1,0 +1,16 @@
+@page "/logic/shadow-match"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="spotlight" @key="_answer">
+        <span class="@(Locked ? "thing revealed" : ShowHint ? "thing dim" : "thing")" role="img" aria-label="Skygge">@_answer</span>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option, option == _answer)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

@@ -1,0 +1,18 @@
+@page "/letters/rhymes"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="singer" @onclick="() => Audio.SpeakAsync(_word.Name)" aria-label="@_word.Name">
+        <span class="pop-in" @key="_word">@_word.Glyph</span>
+        <span class="note">🎵</span>
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice rhyme @StateClass(option.Name, option == _answer)" @onclick="() => PickAsync(option)" aria-label="@option.Name">
+                <span class="picture">@option.Glyph</span>
+            </button>
+        }
+    </div>
+</GameFrame>

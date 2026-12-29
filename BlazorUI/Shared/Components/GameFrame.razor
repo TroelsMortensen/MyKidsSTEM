@@ -1,0 +1,53 @@
+<PageTitle>@Game.Info.Title</PageTitle>
+
+<section class="game subject-@Game.Info.SubjectId">
+    <h1 class="sr-only">@Game.Info.Title</h1>
+
+    <header class="game-bar">
+        <button type="button" class="say" @onclick="Game.SayPromptAsync" aria-label="Hør opgaven igen">🔊</button>
+
+        @if (Game.TotalRounds > 1)
+        {
+            <div class="dots" role="img" aria-label="@($"Runde {Game.Round + 1} af {Game.TotalRounds}")">
+                @for (var i = 0; i < Game.TotalRounds; i++)
+                {
+                    <span class="@DotClass(i)">@(IsDone(i) ? "⭐" : "")</span>
+                }
+            </div>
+        }
+
+        <div class="buddy"><Mascot Mood="Game.Mood"/></div>
+    </header>
+
+    @if (Audio.NeedsCaptions)
+    {
+        <p class="caption">💬 @Game.Prompt</p>
+    }
+
+    <div class="@(SideBySide ? "stage side-by-side" : "stage")">@ChildContent</div>
+
+    <div class="turn-tablet">
+        <span class="tablet" aria-hidden="true"><Mascot Mood="Mood.Happy"/></span>
+        <p>Vend din tablet!</p>
+    </div>
+
+    @if (Game.Locked && !Game.Finished)
+    {
+        <Confetti/>
+    }
+
+    @if (Game.Finished)
+    {
+        <Confetti/>
+        <div class="reward" role="dialog" aria-label="Du klarede det">
+            <div class="reward-card pop-in">
+                <div class="reward-buddy"><Mascot Mood="Mood.Cheer"/></div>
+                <div class="sticker">@(Game.Reward ?? "🏆")</div>
+                <div class="actions">
+                    <button type="button" class="again" @onclick="Game.Restart" aria-label="Spil igen">🔄</button>
+                    <a class="leave" href="" aria-label="Hjem">🏠</a>
+                </div>
+            </div>
+        </div>
+    }
+</section>

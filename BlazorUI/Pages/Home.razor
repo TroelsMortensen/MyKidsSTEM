@@ -1,7 +1,23 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>MyKidsSTEM</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="home">
+    <header class="hello">
+        <div class="buddy"><Mascot/></div>
+        <h1 class="bubble">Hej! Hvad vil du lege?</h1>
+    </header>
 
-Welcome to your new app.
+    @foreach (var subject in GameCatalog.Subjects)
+    {
+        <section class="subject subject-@subject.Id">
+            <h2><span aria-hidden="true">@subject.Glyph</span> @subject.Title</h2>
+            <div class="grid">
+                @foreach (var game in subject.Games)
+                {
+                    <GameTile Game="game" Stars="Progress.StarsFor(game.Id)"/>
+                }
+            </div>
+        </section>
+    }
+</div>

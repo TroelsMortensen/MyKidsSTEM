@@ -1,0 +1,21 @@
+@page "/logic/patterns"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="caterpillar" @key="_play">
+        <span class="bead head" aria-hidden="true">😀</span>
+        @for (var i = 0; i < _sequence.Length; i++)
+        {
+            <span class="bead pop-in @(ShowHint && _group[i] ? "group" : "")" style="animation-delay:@(i * 90)ms">@_sequence[i]</span>
+        }
+        <span class="bead missing">@(Locked ? _answer : "?")</span>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option, option == _answer)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

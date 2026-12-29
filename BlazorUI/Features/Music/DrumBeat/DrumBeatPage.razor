@@ -1,0 +1,16 @@
+@page "/music/drum-beat"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <button type="button" class="@(_justHit ? "drum hit" : "drum")" @onpointerdown="HitAsync" aria-label="Tromme">
+        <span class="pulse" @key="_beat"></span>
+        <span class="bouncer" @key="@($"drum{_beat}")" style="animation-duration:@(Interval / 2)ms">🥁</span>
+    </button>
+
+    <div class="marks" role="img" aria-label="@($"{_hits} af {Goal}")">
+        @for (var i = 0; i < Goal; i++)
+        {
+            <span class="@(i < _hits ? "mark done" : "mark")">♪</span>
+        }
+    </div>
+</GameFrame>

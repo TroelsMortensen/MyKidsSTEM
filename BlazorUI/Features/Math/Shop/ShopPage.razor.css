@@ -1,0 +1,12 @@
+.counter { display: flex; align-items: stretch; justify-content: center; gap: clamp(.8rem, 3vw, 2.4rem); width: min(100%, 52rem); }
+
+.goods { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1rem 1.8rem; border-radius: 2.2rem; background: repeating-linear-gradient(90deg, #ff7f7f 0 2rem, #fff 2rem 4rem) top / 100% 1.6rem no-repeat, #fff; }
+.thing { padding-top: 1rem; font-size: clamp(5rem, 21vmin, 10rem); line-height: 1; }
+.price { padding: .3rem 1.2rem; border-radius: 1rem; background: #ffe45c; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+
+.till { position: relative; flex: 1; min-height: clamp(11rem, 36vh, 18rem); padding: 1rem; border-radius: 2.2rem; background: #e8b27a; border: 6px dashed #a86c34; }
+.coins { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .6rem; }
+.total { position: absolute; top: -1rem; right: -.6rem; display: grid; place-items: center; min-width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #fff; border: 4px solid var(--c2); font-size: 2rem; font-weight: 700; line-height: 1; }
+
+.purse { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vmin, 2.2rem); padding: .8rem 1.8rem; border-radius: 2.4rem; background: rgb(255 255 255 / .75); }
+.coin { border-radius: 50%; }

@@ -1,0 +1,23 @@
+.family, .babies { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.7rem, 2.4vmin, 1.5rem); }
+
+.parent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: clamp(8rem, 25vmin, 11rem);
+    height: clamp(7rem, 22vmin, 10rem);
+    padding: .6rem 1rem;
+    border-radius: 2rem;
+    background: #fff;
+    border: 5px solid var(--c1);
+    font-size: clamp(3.6rem, 12vmin, 5.6rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nest { display: grid; place-items: center; width: 1em; height: 1em; border-radius: 1.1rem; border: 4px dashed var(--c1); font-size: .72em; }
+.parent.matched { background: #d9ffe3; border-color: var(--good); }
+.matched .nest { border-color: transparent; }
+
+.baby { display: grid; place-items: center; width: clamp(5rem, 15vmin, 7rem); height: clamp(5rem, 15vmin, 7rem); padding-bottom: .4rem; border-radius: 50%; color: #fff; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 .45rem 0 var(--c3); font-size: clamp(2.8rem, 9vmin, 4.2rem); font-weight: 700; line-height: 1; }

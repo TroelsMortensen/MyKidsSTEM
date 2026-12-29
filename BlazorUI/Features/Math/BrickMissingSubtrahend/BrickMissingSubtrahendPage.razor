@@ -1,0 +1,7 @@
+@page "/math/brick-missing-subtrahend"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <BrickEquation @key="_play" Operator="−" Left="_whole" Result="_rest" Answer="_whole - _rest"
+                   Hint="ShowHint" Disabled="Locked" BuildClass="@StateClass("build", true)" OnAnswer="AnswerAsync"/>
+</GameFrame>

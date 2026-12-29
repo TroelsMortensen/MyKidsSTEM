@@ -1,0 +1,13 @@
+.drum { position: relative; display: grid; place-items: center; width: clamp(14rem, 50vmin, 24rem); height: clamp(14rem, 50vmin, 24rem); border-radius: 50%; background: radial-gradient(circle, #fff, #ffd9d2); border: 9px solid #fff; box-shadow: 0 .7rem 0 var(--c2); font-size: clamp(8rem, 30vmin, 14rem); line-height: 1; touch-action: none; }
+.drum.hit { background: radial-gradient(circle, #fff, #b7f0c7); }
+.drum:active { transform: translateY(.3rem); box-shadow: 0 .4rem 0 var(--c2); }
+
+.bouncer { position: relative; animation: bounce ease-out; }
+.pulse { position: absolute; inset: 0; border-radius: 50%; border: 9px solid var(--c1); animation: spread .6s ease-out forwards; }
+
+.marks { display: flex; gap: clamp(.4rem, 1.6vw, .9rem); }
+.mark { display: grid; place-items: center; width: clamp(2.2rem, 8vw, 3.4rem); height: clamp(2.2rem, 8vw, 3.4rem); border-radius: 50%; background: #fff; border: 4px solid var(--c1); color: transparent; font-size: 1.7rem; line-height: 1; }
+.mark.done { background: var(--good); border-color: var(--good); color: #fff; animation: pop-in .3s; }
+
+@keyframes bounce { 0% { transform: translateY(-1.6rem) scale(1.1); } 100% { transform: none; } }
+@keyframes spread { to { scale: 1.35; opacity: 0; } }

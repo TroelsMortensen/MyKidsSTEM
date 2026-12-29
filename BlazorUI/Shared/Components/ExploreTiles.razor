@@ -1,0 +1,9 @@
+<div class="tiles">
+    @foreach (var tile in _tiles)
+    {
+        <button type="button" class="explore font-@tile.Font @(tile.Heard ? "heard" : "")"
+                style="background:@tile.Background" @onclick="() => TapAsync(tile)" aria-label="@tile.Symbol">
+            <span @key="tile.Taps" class="pop-in">@tile.Shown</span>
+        </button>
+    }
+</div>

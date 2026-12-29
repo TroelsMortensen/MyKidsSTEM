@@ -1,0 +1,3 @@
+.paper { display: flex; align-items: center; justify-content: space-evenly; width: min(88vw, 125vh); padding: .6rem 2.6rem; border-radius: 2.4rem; background: repeating-linear-gradient(#fff 0 2.6rem, #dcefff 2.6rem 2.75rem); border: 8px solid #fff; box-shadow: 0 .6rem 0 var(--c1); }
+.paper ::deep .trace { height: 60vh; width: auto; overflow: visible; }
+.model { min-width: 40vh; color: var(--c2); font-size: 50vh; font-weight: 700; line-height: 1; text-align: center; }

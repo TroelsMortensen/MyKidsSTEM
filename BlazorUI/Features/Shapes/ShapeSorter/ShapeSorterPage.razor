@@ -1,0 +1,28 @@
+@page "/shapes/shape-sorter"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="FitAsync">
+        <div class="board">
+            @foreach (var shape in _holes)
+            {
+                var fitted = _fitted.Contains(shape.Id);
+                <button type="button" data-drop="@shape.Id" aria-label="@($"Hul: {shape.Name}")"
+                        class="hole @(WobbleKey == shape.Id ? "wobble" : "") @(ShowHint && shape.Id == HintShape ? "hint-glow" : "")">
+                    <ShapeArt Path="@shape.Path" Colour="@(fitted ? shape.Colour : "#5d3bbd")" Face="fitted"/>
+                </button>
+            }
+        </div>
+
+        <div class="tray">
+            @foreach (var shape in _pieces)
+            {
+                <button type="button" @key="shape.Id" data-drag="@shape.Id" aria-label="@shape.Name"
+                        class="piece @(ShowHint && shape.Id == HintShape ? "hint-glow" : "")"
+                        style="visibility:@(_fitted.Contains(shape.Id) ? "hidden" : "visible")">
+                    <ShapeArt Path="@shape.Path" Colour="@shape.Colour" Face="true"/>
+                </button>
+            }
+        </div>
+    </DragArea>
+</GameFrame>

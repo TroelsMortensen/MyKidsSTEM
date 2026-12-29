@@ -1,0 +1,10 @@
+.mascot { display: block; height: 100%; width: auto; overflow: visible; animation: breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.stalk { fill: none; stroke: #6a45cc; stroke-width: 5; stroke-linecap: round; }
+.limb { fill: none; stroke: #6a45cc; stroke-width: 9; stroke-linecap: round; }
+.smile { fill: none; stroke: #3a2a63; stroke-width: 5; stroke-linecap: round; }
+.arm-right { transform-origin: 100px 78px; animation: wave 1.3s ease-in-out infinite; }
+.cheer { animation: jump .5s ease-in-out infinite; }
+
+@keyframes breathe { 50% { transform: scale(1.03, .97); } }
+@keyframes wave { 50% { transform: rotate(16deg); } }
+@keyframes jump { 50% { transform: translateY(-14%) scale(.97, 1.05); } }

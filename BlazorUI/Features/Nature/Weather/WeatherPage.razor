@@ -1,0 +1,31 @@
+@page "/nature/weather"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="window @_weather.Id" @key="_play">
+        @if (_weather.Falling is null)
+        {
+            <span class="shine">☀️</span>
+        }
+        else
+        {
+            <span class="cloud">☁️</span>
+            @foreach (var style in _drops)
+            {
+                <span class="drop" style="@style">@_weather.Falling</span>
+            }
+        }
+        <span class="child">@(Locked ? "😃" : "🙂")</span>
+        @if (Locked)
+        {
+            <span class="gear pop-in">@_answer</span>
+        }
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option, option == _answer)" @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

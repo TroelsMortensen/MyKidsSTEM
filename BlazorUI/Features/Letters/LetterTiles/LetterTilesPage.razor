@@ -1,0 +1,7 @@
+@page "/letters/letter-tiles"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <ExploreTiles @key="_play" Symbols="Danish.Alphabet" Speak="Danish.Letter" VaryCase="true"
+                  OnAllHeard="() => CorrectAsync()"/>
+</GameFrame>

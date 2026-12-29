@@ -1,0 +1,12 @@
+<DragArea OnDrop="SwapAsync">
+    <div class="row">
+        @for (var i = 0; i < _order.Length; i++)
+        {
+            var position = i;
+            var item = _order[position];
+            <button type="button" @key="item" data-drag="@position" data-drop="@position" aria-label="@Items[item]"
+                    class="card @(ShowPlaced && item == position ? "placed" : "")">@Items[item]</button>
+        }
+    </div>
+    <div class="arrow" aria-hidden="true">➜</div>
+</DragArea>

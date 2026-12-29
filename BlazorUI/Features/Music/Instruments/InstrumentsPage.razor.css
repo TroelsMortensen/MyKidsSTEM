@@ -1,0 +1,6 @@
+.stage-box { position: relative; display: grid; place-items: center; width: clamp(12rem, 66vh, 33rem); height: clamp(9rem, 48vh, 24rem); border-radius: 2rem; background: repeating-linear-gradient(90deg, #c9384c 0 1.5rem, #a82a3d 1.5rem 3rem); border: 9px solid #ffd257; }
+.star { font-size: clamp(5rem, 28vh, 14rem); line-height: 1; }
+.notes { position: absolute; top: -1.4rem; right: -1.2rem; font-size: 3.4rem; line-height: 1; opacity: 0; }
+.playing .notes { opacity: 1; animation: bob .6s ease-in-out infinite; }
+.playing { animation: wobble .6s ease-in-out infinite; }
+.instrument { font-size: calc(var(--choice) * .64); }

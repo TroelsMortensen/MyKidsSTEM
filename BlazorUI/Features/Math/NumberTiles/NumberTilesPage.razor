@@ -1,0 +1,7 @@
+@page "/math/number-tiles"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <ExploreTiles @key="_play" Symbols="_numbers" Speak="symbol => Danish.Number(int.Parse(symbol))"
+                  OnAllHeard="() => CorrectAsync()"/>
+</GameFrame>

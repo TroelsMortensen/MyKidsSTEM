@@ -1,0 +1,11 @@
+@page "/logic/odd-one-out"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="group" @key="_play">
+        @foreach (var item in _items)
+        {
+            <button type="button" class="choice thing @StateClass(item, item == _odd)" @onclick="() => PickAsync(item)">@item</button>
+        }
+    </div>
+</GameFrame>

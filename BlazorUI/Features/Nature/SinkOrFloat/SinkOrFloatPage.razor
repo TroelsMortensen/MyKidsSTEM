@@ -1,0 +1,21 @@
+@page "/nature/sink-or-float"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="tank" @key="_item">
+            <div class="water"></div>
+            <span class="item @(Locked ? _item.Floats ? "floats" : "sinks" : "")" role="img" aria-label="@_item.Name">@_item.Glyph</span>
+            <div class="sand"></div>
+        </div>
+
+        <div class="choices guesses">
+            <button type="button" class="choice guess @StateClass("floats", _item.Floats)" @onclick="() => GuessAsync(true)" aria-label="Flyder">
+                <span class="mini"><i class="top"></i></span>
+            </button>
+            <button type="button" class="choice guess @StateClass("sinks", !_item.Floats)" @onclick="() => GuessAsync(false)" aria-label="Synker">
+                <span class="mini"><i class="bottom"></i></span>
+            </button>
+        </div>
+    </div>
+</GameFrame>

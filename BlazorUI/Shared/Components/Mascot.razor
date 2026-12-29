@@ -1,0 +1,33 @@
+@* Plip, the app's own little space friend. *@
+<svg class="mascot @Mood.ToString().ToLowerInvariant()" viewBox="0 0 120 130" aria-hidden="true">
+    <path d="M44 34 Q36 14 26 12" class="stalk"/>
+    <path d="M76 34 Q84 14 94 12" class="stalk"/>
+    <circle cx="25" cy="12" r="8" fill="#ffd93b"/>
+    <circle cx="95" cy="12" r="8" fill="#ff7eb6"/>
+    <g class="arms">
+        <path d="M20 78 Q4 70 6 54" class="limb arm-left"/>
+        <path d="M100 78 Q116 70 114 54" class="limb arm-right"/>
+    </g>
+    <path d="M42 112 V122 M78 112 V122" class="limb"/>
+    <ellipse cx="60" cy="72" rx="44" ry="43" fill="#8a63f0"/>
+    <ellipse cx="60" cy="88" rx="27" ry="22" fill="#c9b5ff"/>
+    <circle cx="43" cy="60" r="13" fill="#fff"/>
+    <circle cx="77" cy="60" r="13" fill="#fff"/>
+    <circle cx="@(Mood == Mood.Think ? 47 : 44)" cy="@(Mood == Mood.Think ? 55 : 61)" r="6.5" fill="#3a2a63"/>
+    <circle cx="@(Mood == Mood.Think ? 81 : 76)" cy="@(Mood == Mood.Think ? 55 : 61)" r="6.5" fill="#3a2a63"/>
+    <circle cx="28" cy="76" r="6" fill="#ff9ac6" opacity=".8"/>
+    <circle cx="92" cy="76" r="6" fill="#ff9ac6" opacity=".8"/>
+    @switch (Mood)
+    {
+        case Mood.Cheer:
+            <path d="M44 79 H76 Q74 99 60 99 Q46 99 44 79 Z" fill="#3a2a63"/>
+            <path d="M50 93 Q60 86 70 93 Q66 99 60 99 Q54 99 50 93 Z" fill="#ff7eb6"/>
+            break;
+        case Mood.Think:
+            <circle cx="60" cy="84" r="5" fill="#3a2a63"/>
+            break;
+        default:
+            <path d="M48 81 Q60 92 72 81" class="smile"/>
+            break;
+    }
+</svg>

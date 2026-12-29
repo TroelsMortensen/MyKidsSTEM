@@ -1,0 +1,42 @@
+@page "/math/share-fairly"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="MoveAsync">
+        <div class="friends @StateClass("friends", false)">
+            @for (var i = 0; i < _friends.Length; i++)
+            {
+                var friend = i;
+                <div class="friend">
+                    <span class="face">@_friends[friend]</span>
+                    <div class="plate @(Locked ? "fair" : "")" data-drop="@friend">
+                        @for (var piece = 0; piece < _treats.Length; piece++)
+                        {
+                            if (_treats[piece] == friend)
+                            {
+                                <button type="button" @key="piece" class="treat pop-in" data-drag="@piece" aria-label="Flyt">@_treat</button>
+                            }
+                        }
+                        @for (var missing = CountFor(friend); ShowHint && missing < _each; missing++)
+                        {
+                            <span class="treat ghost">@_treat</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="tools">
+            <div class="tray" data-drop="@Tray">
+                @for (var piece = 0; piece < _treats.Length; piece++)
+                {
+                    if (_treats[piece] == Tray)
+                    {
+                        <button type="button" @key="piece" class="treat" data-drag="@piece" aria-label="Del ud">@_treat</button>
+                    }
+                }
+            </div>
+            <button type="button" class="check" disabled="@(CountFor(Tray) > 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

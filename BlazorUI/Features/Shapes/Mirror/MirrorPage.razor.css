@@ -1,0 +1,19 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 6vw, 5rem); }
+
+.butterfly { --spot: clamp(3.4rem, min(14vh, 12vw), 6.5rem); display: flex; align-items: center; justify-content: center; }
+.wing { display: grid; grid-template-columns: repeat(3, var(--spot)); gap: .4rem; padding: 1rem; background: #fff3d6; border: 7px solid var(--paint); }
+.left { border-radius: 5rem 1.4rem 1.4rem 4rem; transform-origin: 100% 50%; }
+.right { border-radius: 1.4rem 5rem 4rem 1.4rem; transform-origin: 0 50%; }
+
+.spot { width: var(--spot); height: var(--spot); border-radius: 50%; border: 4px dashed #ecd9ad; transition: background .15s; }
+.spot.tap { background: #fff; border-color: #d9c18a; }
+.spot.on { background: var(--paint); border-style: solid; border-color: #fff; }
+
+.body { position: relative; width: 1.7rem; height: 82%; min-height: 15rem; margin: 0 -.3rem; border-radius: 1rem; background: #5b4636; z-index: 1; }
+.head { position: absolute; left: 50%; top: -1.4rem; translate: -50% 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #5b4636; }
+
+.flying .left { animation: flap-left .35s ease-in-out infinite alternate; }
+.flying .right { animation: flap-right .35s ease-in-out infinite alternate; }
+
+@keyframes flap-left { to { transform: scaleX(.65); } }
+@keyframes flap-right { to { transform: scaleX(.65); } }

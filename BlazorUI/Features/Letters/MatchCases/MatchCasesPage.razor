@@ -1,0 +1,32 @@
+@page "/letters/match-cases"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="MatchAsync">
+        <div class="family">
+            @foreach (var letter in _letters)
+            {
+                var matched = _matched.Contains(letter);
+                <button type="button" data-drop="@letter" aria-label="@letter"
+                        class="parent @(matched ? "matched" : "") @(WobbleKey == letter ? "wobble" : "") @(ShowHint && letter == HintLetter ? "hint-glow" : "")">
+                    <span>@letter</span>
+                    <span class="nest">
+                        @if (matched)
+                        {
+                            <span class="pop-in">@letter.ToLowerInvariant()</span>
+                        }
+                    </span>
+                </button>
+            }
+        </div>
+
+        <div class="babies">
+            @foreach (var letter in _babies)
+            {
+                <button type="button" @key="letter" data-drag="@letter" aria-label="@($"lille {letter}")"
+                        class="baby @(ShowHint && letter == HintLetter ? "hint-glow" : "")"
+                        style="visibility:@(_matched.Contains(letter) ? "hidden" : "visible")">@letter.ToLowerInvariant()</button>
+            }
+        </div>
+    </DragArea>
+</GameFrame>

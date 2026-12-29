@@ -1,0 +1,2 @@
+.table { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 4vw, 4rem); width: min(56vw, 46rem); min-height: clamp(13rem, 58vh, 30rem); border-radius: 3rem; background: radial-gradient(circle at 50% 30%, #57c78a, #2f9a62); border: 9px solid #a8703c; }
+.throw { width: clamp(7rem, 34vh, 17rem); }
