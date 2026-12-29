@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 # Started by hand from the Actions tab, so nothing goes public by accident.
 # To publish on every push instead, add:  push: { branches: [master] }
 on:
+  push:
+    branches: [master] # change to [main] if your default branch is main
   workflow_dispatch:
 
 permissions:
