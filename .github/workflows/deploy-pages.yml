@@ -33,12 +33,20 @@ jobs:
       - name: Publish
         run: dotnet publish BlazorUI/BlazorUI.csproj -c Release -o publish
 
-      # Pages serves the app from /<repository>/ and knows nothing about client-side routes.
+      # Pages serves project sites from /<repository>/ and knows nothing about client-side routes.
       - name: Adapt to GitHub Pages
         working-directory: publish/wwwroot
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          sed -i 's|<base href="/" />|<base href="${{ steps.pages.outputs.base_path }}/" />|' index.html
-          grep -q '<base href="${{ steps.pages.outputs.base_path }}/" />' index.html
+          if [ -z "$BASE_PATH" ]; then
+            NORMALIZED_BASE="/"
+          else
+            NORMALIZED_BASE="${BASE_PATH%/}/"
+          fi
+
+          sed -i "s|<base href=\"/\" />|<base href=\"${NORMALIZED_BASE}\" />|" index.html
+          grep -q "<base href=\"${NORMALIZED_BASE}\" />" index.html
           cp index.html 404.html
           touch .nojekyll
 
