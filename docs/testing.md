@@ -42,7 +42,7 @@ localStorage.removeItem('mykidsstem.progress.v1'); location.reload();
 About five minutes, with sound on:
 
 - [ ] `dotnet build` finishes with 0 warnings and 0 errors.
-- [ ] The home page shows six subjects and 49 tiles.
+- [ ] The home page shows six subjects and 64 tiles.
 - [ ] *Tæl med*: you hear a Danish question, and the right answer gives confetti and the next round.
 - [ ] *Tal på plads*: a number can be dragged into place with a finger.
 - [ ] *Byg plus*: drag one brick, then **immediately** tap ✓. The tap must register.
@@ -75,7 +75,7 @@ Play the game to the end, then again while making mistakes on purpose.
 - [ ] With the tablet on its side, everything is visible without scrolling.
 - [ ] With the tablet upright, the game is covered by *Vend din tablet!*, and 🏠 still works. Turning it back continues the same round.
 
-Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, the swap games, the free-play tiles, *Xylofon*, *Skriv bogstaver*, *Labyrint* and *Slå takten*. See below.
+Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, the swap games, the free-play tiles, *Xylofon*, *Skriv bogstaver*, *Labyrint*, *Slå takten*, *Tegn selv* and *Lav en sang*. See below.
 
 ## 4. Game by game
 
@@ -97,6 +97,8 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Del lige | Treats can be moved between plates and back to the tray. ✓ works only when the tray is empty. An unfair split wobbles and keeps the treats where they are. |
 | Tiervenner | Eggs plus the answer make ten. The hint numbers the empty places. |
 | Butikken | Pay by dragging and by tapping. Tapping the counter takes the last coin back. Different coins adding up to the price are accepted. The hint shows how much has been paid. |
+| Prik til prik | Works by tapping and by pulling one long line. Only a touch on a later number counts as a miss, not a finger passing over it. |
+| Vippen | The seesaw tilts towards the heavier side. When it is too heavy, tapping the weights takes the last one off. |
 
 ### Letters
 
@@ -111,6 +113,8 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Skriv bogstaver | The sun follows the finger. Straying stops it, and lifting the finger keeps what is done. The strokes run the way letters are taught in Danish schools. |
 | Rim | The right pair really rhymes **when your tablet says it**, and the others do not. |
 | Byg ordet | The word fits the picture. Tapping the picture repeats the word. |
+| Bogstavjagt | The letter is recognisable in every font, also in lower case in rounds 4 and 5. |
+| Klap ordet | The pauses between syllables sound right **on your tablet's voice** when the picture is tapped. Tapping the claps takes one back. |
 
 ### Shapes, logic, nature and music
 
@@ -121,6 +125,9 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Sorter farver | Every thing clearly has the colour of one basket on **your** tablet, since emoji colours differ between systems. |
 | Spejlbillede | The pattern must be mirrored, not copied. The hint marks the spots that are wrong. |
 | Byg et billede | A piece dropped slightly beside its place still lands. The finished picture looks like what the voice says. |
+| Puslespil | Every piece shows something that tells where it belongs. The last round has 12 pieces. |
+| Perleplade | Tapping a bead with the same colour takes it off. The hint marks the pegs that are wrong. |
+| Tegn selv | The line follows the finger without lagging, also in a drawing with many strokes. ↩️ removes the last stroke. |
 | Vendespil | A third card cannot be turned while two are showing. |
 | Hvad kommer nu? | Only one answer continues the pattern. |
 | Find skyggen | The shadow has a recognisable outline on **your** tablet, since emoji are drawn differently on each system. |
@@ -129,18 +136,26 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Hvem passer ikke? | Only one thing can be the odd one out, and the reason given is true. |
 | Lille til stor | The sizes are easy to tell apart, also in the last round. |
 | Hvad er væk? | Nothing is hidden until 👀 is tapped. The vanished thing is among the choices, and the other choices were never on the table. |
+| Frugtsudoku | The fruits are easy to tell apart. The hint marks both a place and the fruit that belongs there. |
+| Find forskellen | A difference can be tapped in either picture. |
 | Hvor bor dyret? | The spoken sentence matches the animal and the place. |
 | Flyder det? | The thing floats or sinks as the answer says. |
 | Se det vokse | The stages are recognisable, and the first one is already placed. |
 | Vejret | Rain, snow and sun look different at a glance, and only one choice fits. |
 | Dag eller nat? / Magneten | The spoken sentence matches the picture and the place it was dropped. |
+| Hvem spiser hvad? | No food fits two of the animals. |
+| Min krop | Small places such as the nose and the knee are easy to hit. A wrong tap says what was tapped. |
+| Sorter skrald | The bins match what your child knows from home, since sorting differs a little between municipalities. |
 | Dyrekoret | Taps are ignored while the animals sing. A mistake replays the melody. 🎵 replays it too. |
 | Xylofon | Notes sound at once when touched. ⭐ and 🔔 each lead through a whole song, and wrong notes do no harm. |
 | Slå takten | The drum sounds the moment it is touched. A hit on the beat fills a note; hitting off the beat costs nothing. **Check on the tablet**, since sound delay varies, and Bluetooth speakers add a lot. |
 | Høj eller lav? | The low tone is loud enough on the tablet's own speaker. The two tones are easy to tell apart, also in the last round. |
 | Hvilket instrument? | The sounds are generated, not recorded. Check that you can recognise all five yourself before your child tries. |
+| Lav en sang | The notes play in an even rhythm. ✓ becomes active once the song has been played to the end. |
+| Bank, bank! | The door shakes once per knock, and the knocks are easy to count in the last round. |
+| Hurtig eller langsom? | The two speeds are easy to tell apart, also in the last round. The feet move the same way for both. |
 
-*Høj eller lav?* and *Hvilket instrument?* need sound. With sound off, they show a button that turns it on, also when you turn sound off in the middle of a round.
+*Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?* and *Lav en sang* need sound. With sound off, they show a button that turns it on, also when you turn sound off in the middle of a round.
 
 ## 5. Shared features
 

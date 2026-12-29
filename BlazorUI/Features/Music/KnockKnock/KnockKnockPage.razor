@@ -1,0 +1,25 @@
+@page "/music/knock-knock"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="door" @onclick="KnockAsync" aria-label="Hør det banke igen">
+        <span class="visitor">@_visitor.Glyph</span>
+        <span class="leaf @(Locked ? "open" : _knock > 0 ? "knocked" : "")" @key="@($"{_play}-{_knock}")"><span class="knob"></span></span>
+        @if (ShowHint)
+        {
+            <span class="marks" aria-hidden="true">
+                @for (var i = 0; i < _knock; i++)
+                {
+                    <span class="mark">✊</span>
+                }
+            </span>
+        }
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == _answer)" @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

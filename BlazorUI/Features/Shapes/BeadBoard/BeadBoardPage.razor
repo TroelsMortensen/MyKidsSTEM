@@ -1,0 +1,36 @@
+@page "/shapes/bead-board"
+@inherits GamePageBase
+@using BlazorUI.Features.Shapes.BeadBoard.Models
+
+<GameFrame Game="this">
+    <div class="layout" style="--columns:@_pattern.Columns" @key="_play">
+        <div class="board model" role="img" aria-label="@($"Mønster: {_pattern.Name}")">
+            @foreach (var bead in _goal)
+            {
+                <span class="@PegClass(bead)" style="@BeadStyle(bead)"></span>
+            }
+        </div>
+
+        <span class="arrow" aria-hidden="true">➜</span>
+
+        <div class="board @StateClass("board", false)">
+            @for (var i = 0; i < _beads.Length; i++)
+            {
+                var peg = i;
+                <button type="button" class="@PegClass(_beads[peg]) @(ShowHint && _beads[peg] != _goal[peg] ? "hint-glow" : "")" style="@BeadStyle(_beads[peg])"
+                        @onclick="() => PlaceAsync(peg)" aria-label="@(_beads[peg] == BeadPattern.Empty ? "Tom" : BeadPattern.Colours[_beads[peg]].Name)"></button>
+            }
+        </div>
+
+        <div class="tools">
+            <div class="palette">
+                @foreach (var colour in _palette)
+                {
+                    <button type="button" class="@(colour == _chosen ? "jar chosen" : "jar")" style="@BeadStyle(colour)" @onclick="() => ChooseAsync(colour)"
+                            aria-label="@BeadPattern.Colours[colour].Name" aria-pressed="@(colour == _chosen ? "true" : "false")"></button>
+                }
+            </div>
+            <button type="button" class="check" disabled="@_beads.All(bead => bead == BeadPattern.Empty)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

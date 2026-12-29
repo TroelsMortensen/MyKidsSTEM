@@ -1,0 +1,22 @@
+@page "/music/fast-slow"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <SoundNeeded/>
+
+        <button type="button" class="path" @onclick="WalkAsync" aria-label="Hør trinnene igen">
+            <span class="bush">🌳</span>
+            <span class="@(_walking ? "steps walking" : "steps")">👣</span>
+            @if (Locked)
+            {
+                <span class="@(_fast ? "runner fast" : "runner")">@(_fast ? "🐇" : "🐢")</span>
+            }
+        </button>
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice @StateClass("slow", !_fast)" @onclick="() => PickAsync(false)" aria-label="Skildpadden, langsom">🐢</button>
+        <button type="button" class="choice @StateClass("fast", _fast)" @onclick="() => PickAsync(true)" aria-label="Haren, hurtig">🐇</button>
+    </div>
+</GameFrame>

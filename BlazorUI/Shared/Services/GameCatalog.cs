@@ -24,7 +24,9 @@ public static class GameCatalog
             new("math/kangaroo-jump", "Kænguruhop", "🦘"),
             new("math/share-fairly", "Del lige", "🍰"),
             new("math/ten-friends", "Tiervenner", "🔟"),
-            new("math/shop", "Butikken", "🛒")
+            new("math/shop", "Butikken", "🛒"),
+            new("math/dot-to-dot", "Prik til prik", "✨"),
+            new("math/balance", "Vippen", "🤸")
         ]),
         new("letters", "Bogstaver", "🔤",
         [
@@ -36,7 +38,9 @@ public static class GameCatalog
             new("letters/swap-letters", "Byt bogstaverne", "🔁"),
             new("letters/trace-letter", "Skriv bogstaver", "✏️"),
             new("letters/rhymes", "Rim", "🎤"),
-            new("letters/build-word", "Byg ordet", "📝")
+            new("letters/build-word", "Byg ordet", "📝"),
+            new("letters/letter-hunt", "Bogstavjagt", "🔠"),
+            new("letters/syllables", "Klap ordet", "👏")
         ]),
         new("shapes", "Former og farver", "🎨",
         [
@@ -44,7 +48,10 @@ public static class GameCatalog
             new("shapes/colour-mixer", "Bland farver", "🖌️"),
             new("shapes/sort-colours", "Sorter farver", "🌈"),
             new("shapes/mirror", "Spejlbillede", "🦋"),
-            new("shapes/build-picture", "Byg et billede", "🏡")
+            new("shapes/build-picture", "Byg et billede", "🏡"),
+            new("shapes/jigsaw", "Puslespil", "🖼️"),
+            new("shapes/bead-board", "Perleplade", "📿"),
+            new("shapes/free-drawing", "Tegn selv", "🖍️")
         ]),
         new("logic", "Tænk", "💡",
         [
@@ -55,7 +62,9 @@ public static class GameCatalog
             new("logic/maze", "Labyrint", "🧀"),
             new("logic/odd-one-out", "Hvem passer ikke?", "🙃"),
             new("logic/by-size", "Lille til stor", "🐻"),
-            new("logic/what-disappeared", "Hvad er væk?", "🙈")
+            new("logic/what-disappeared", "Hvad er væk?", "🙈"),
+            new("logic/picture-sudoku", "Frugtsudoku", "🍇"),
+            new("logic/spot-difference", "Find forskellen", "🔎")
         ]),
         new("nature", "Natur", "🌱",
         [
@@ -64,7 +73,10 @@ public static class GameCatalog
             new("nature/growing", "Se det vokse", "🌻"),
             new("nature/weather", "Vejret", "☔"),
             new("nature/day-night", "Dag eller nat?", "🌙"),
-            new("nature/magnet", "Magneten", "🧲")
+            new("nature/magnet", "Magneten", "🧲"),
+            new("nature/who-eats", "Hvem spiser hvad?", "🐰"),
+            new("nature/body", "Min krop", "👃"),
+            new("nature/recycling", "Sorter skrald", "♻️")
         ]),
         new("music", "Musik", "🎵",
         [
@@ -72,7 +84,10 @@ public static class GameCatalog
             new("music/xylophone", "Xylofon", "🎶"),
             new("music/drum-beat", "Slå takten", "🥁"),
             new("music/high-low", "Høj eller lav?", "🐭"),
-            new("music/instruments", "Hvilket instrument?", "🎺")
+            new("music/instruments", "Hvilket instrument?", "🎺"),
+            new("music/song-maker", "Lav en sang", "🎼"),
+            new("music/knock-knock", "Bank, bank!", "🚪"),
+            new("music/fast-slow", "Hurtig eller langsom?", "🐢")
         ])
     ];
 

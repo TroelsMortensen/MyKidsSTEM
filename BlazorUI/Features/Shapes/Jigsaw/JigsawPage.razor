@@ -1,0 +1,29 @@
+@page "/shapes/jigsaw"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="PlaceAsync">
+        <div class="layout" style="--columns:@_columns;--rows:@_rows">
+            <div class="@(Locked ? "board finished" : "board")">
+                @for (var i = 0; i < _placed.Length; i++)
+                {
+                    var slot = i;
+                    <button type="button" data-drop="@slot" aria-label="@(_placed[slot] ? "Brik på plads" : "Tom plads")"
+                            class="slot @(_placed[slot] ? "placed" : "") @(WobbleKey == slot.ToString() ? "wobble" : "") @(ShowHint && slot == HintPiece ? "hint-glow" : "")">
+                        <PieceArt Scene="_scene" Columns="_columns" Rows="_rows" Index="slot"/>
+                    </button>
+                }
+            </div>
+
+            <div class="tray">
+                @foreach (var piece in _pieces)
+                {
+                    <button type="button" @key="piece" data-drag="@piece" aria-label="Brik" style="visibility:@(_placed[piece] ? "hidden" : "visible")"
+                            class="piece @(ShowHint && piece == HintPiece ? "hint-glow" : "")">
+                        <PieceArt Scene="_scene" Columns="_columns" Rows="_rows" Index="piece"/>
+                    </button>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

@@ -1,0 +1,15 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 2.5vw, 2.4rem); width: 100%; }
+
+/* Every board has the same outer size; larger pictures get smaller pegs. */
+.board { --peg: calc(min(54vh, 34vw) / var(--columns)); display: grid; flex: none; grid-template-columns: repeat(var(--columns), var(--peg)); padding: .8rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 .6rem 0 var(--c1); }
+.model { --peg: calc(min(38vh, 23vw) / var(--columns)); background: #f3edff; }
+.arrow { color: var(--c3); font-size: 2.6rem; line-height: 1; }
+
+.peg { position: relative; display: block; width: var(--peg); height: var(--peg); border-radius: 50%; }
+.peg::before { content: ''; position: absolute; inset: 36%; border-radius: 50%; background: #d8cdec; }
+.bead::before { inset: 5%; background: radial-gradient(circle, #fff 0 20%, rgb(0 0 0 / .22) 21% 27%, var(--bead) 28%); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .08); }
+
+.tools { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.palette { display: grid; grid-template-columns: repeat(2, auto); gap: .8rem; padding: .8rem; border-radius: 2rem; background: rgb(255 255 255 / .7); }
+.jar { width: clamp(3.8rem, 12vh, 5.6rem); height: clamp(3.8rem, 12vh, 5.6rem); border-radius: 50%; border: 5px solid #fff; background: radial-gradient(circle, #fff 0 18%, rgb(0 0 0 / .22) 19% 25%, var(--bead) 26%); }
+.jar.chosen { outline: 6px solid var(--ink); scale: 1.08; }

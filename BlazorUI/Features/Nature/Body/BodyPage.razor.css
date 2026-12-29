@@ -1,0 +1,8 @@
+/* --unit is one unit of the drawing, so the places to tap can use the drawing's own numbers. */
+.figure { position: relative; width: calc(200 * var(--unit)); height: calc(var(--tall) * var(--unit)); }
+.face { --tall: 200; --unit: calc(min(65vh, 60vw) / 200); }
+.whole { --tall: 260; --unit: calc(min(66vh, 70vw) / 260); }
+
+.part { position: absolute; left: calc((var(--x) - var(--w) / 2) * var(--unit)); top: calc((var(--y) - var(--h) / 2) * var(--unit)); width: calc(var(--w) * var(--unit)); height: calc(var(--h) * var(--unit)); border-radius: 45%; }
+.part.wobble { background: rgb(255 255 255 / .5); }
+.part.is-right { background: rgb(53 196 106 / .35); border: 6px solid var(--good); }

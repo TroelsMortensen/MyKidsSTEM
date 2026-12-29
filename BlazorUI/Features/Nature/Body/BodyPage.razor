@@ -1,0 +1,24 @@
+@page "/nature/body"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="@(IsFace ? "figure face" : "figure whole")">
+        @if (IsFace)
+        {
+            <FaceArt/>
+        }
+        else
+        {
+            <ChildArt/>
+        }
+
+        @foreach (var part in Parts)
+        {
+            @foreach (var area in part.Areas)
+            {
+                <button type="button" class="part @StateClass(part.Name, part == _answer)" aria-label="@part.Name" @onclick="() => PickAsync(part)"
+                        style="--x:@area.X;--y:@area.Y;--w:@area.Width;--h:@area.Height"></button>
+            }
+        }
+    </div>
+</GameFrame>

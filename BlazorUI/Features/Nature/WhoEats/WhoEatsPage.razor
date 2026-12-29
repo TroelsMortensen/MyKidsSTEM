@@ -1,0 +1,32 @@
+@page "/nature/who-eats"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="FeedAsync">
+        <div class="guests">
+            @foreach (var animal in _guests)
+            {
+                var fed = _fed.Contains(animal);
+                <button type="button" data-drop="@animal.Glyph" aria-label="@animal.Glyph"
+                        class="guest @(fed ? "fed" : "") @StateClass(animal.Glyph, !fed && animal == NextHungry)">
+                    <span class="face">@animal.Glyph</span>
+                    <span class="plate">
+                        @if (fed)
+                        {
+                            <span class="pop-in">@animal.Food</span>
+                        }
+                    </span>
+                </button>
+            }
+        </div>
+
+        <div class="foods">
+            @foreach (var animal in _foods)
+            {
+                <button type="button" @key="animal.Food" data-drag="@animal.Food" aria-label="@animal.Food"
+                        class="food @(ShowHint && animal == NextHungry ? "hint-glow" : "")"
+                        style="visibility:@(_fed.Contains(animal) ? "hidden" : "visible")">@animal.Food</button>
+            }
+        </div>
+    </DragArea>
+</GameFrame>

@@ -1,0 +1,25 @@
+@page "/logic/spot-difference"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="pictures" style="--columns:@_columns;--rows:@(_left.Length / _columns)" @key="_play">
+        @foreach (var picture in new[] { _left, _right })
+        {
+            <div class="picture">
+                @for (var i = 0; i < picture.Length; i++)
+                {
+                    var index = i;
+                    <button type="button" style="@_poses[index]" @onclick="() => PickAsync(index)"
+                            class="thing @(_found.Contains(index) ? "found" : "") @StateClass(index.ToString(), IsDifferent(index) && !_found.Contains(index))">@picture[index]</button>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="marks" role="img" aria-label="@($"{_found.Count} fundet af {_differences}")">
+        @for (var i = 0; i < _differences; i++)
+        {
+            <span class="@(i < _found.Count ? "mark on" : "mark")">★</span>
+        }
+    </div>
+</GameFrame>

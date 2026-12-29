@@ -1,35 +1,51 @@
 # MyKidsSTEM — Software Requirements Specification
 
-Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change.
+Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to check the app is in [testing.md](testing.md).
 
 ## Purpose
 
 MyKidsSTEM is a free, gamified learning app for a child around **4 years old**. It covers **math, letters, shapes and colours, logic, nature and music**, and more subjects can be added.
 
-Inspiration: short, playful learning sessions in the spirit of apps like [Albert](https://hejalbert.dk/) — mix of simple challenges and game feel, suitable for preschool attention spans.
+Inspiration: short, playful learning sessions in the spirit of apps like [Albert](https://hejalbert.dk/). A mix of simple challenges and game feel, suitable for preschool attention spans.
 
 ## Goals
 
-- Deliver short, enjoyable learning sessions on a browser (tablet-friendly).
-- Start with basic math activities appropriate for ~age 4.
-- Keep the child UI **symbol- and glyph-first**; use Danish text only where words are necessary.
-- Keep the codebase structured so new subjects and games can be added cleanly (see architecture).
+- Deliver short, enjoyable learning sessions in a browser, on a tablet held on its side.
+- Offer a large library of games across the six subjects. The library now has **64 games**.
+- Keep the child UI **symbol- and glyph-first**. Use Danish speech, and Danish text only where words are necessary.
+- Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md)).
 
 ## Non-goals (for now)
 
 - Monetization or subscriptions
 - User accounts / login
-- Saving progress on a server or across devices (stars and stickers live in the browser's local storage only)
-- Parent dashboard
-- Dense text-heavy UI
-- Timers, scores that can go down, or any way to lose
+- Saving progress on a server or across devices. Stars, stickers and the sound setting live in this browser's local storage only.
+- A parent dashboard
+- Dense, text-heavy UI
+- Timers, scores that can go down, or any way to lose a game
+- Playing the games with the tablet held upright. The home page and the sticker book still work that way.
 
 ## Users
 
 | Role | Role in product |
 |------|-----------------|
 | Child (primary) | Plays games from the home tile grid |
-| Parent (secondary) | May launch the app; no dedicated parent features yet |
+| Parent (secondary) | Opens the app, may read a shown instruction aloud, and can turn sound off. There is no parent page. |
+
+## Library
+
+The home page lists games from one place, `GameCatalog`. A tile shows an **emoji**, the Danish title, and up to three stars.
+
+| Subject | Danish title | Games |
+|---------|--------------|------:|
+| Math | Tal | 18 |
+| Letters | Bogstaver | 11 |
+| Shapes and colours | Former og farver | 8 |
+| Logic | Tænk | 10 |
+| Nature | Natur | 9 |
+| Music | Musik | 8 |
+
+Unbuilt ideas are at the bottom of [GameIdeas.md](GameIdeas.md).
 
 ## Tech stack
 
@@ -37,20 +53,55 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 |------|--------|
 | UI app | Blazor WebAssembly (`BlazorUI`) |
 | Runtime | .NET 10 |
-| Host | GitHub Pages (static files, no backend); see the workflow in `.github/workflows/deploy-pages.yml` |
-| Main device | Android tablet (Chrome), touch first |
+| Host | GitHub Pages (static files, no backend). See `.github/workflows/deploy-pages.yml`. |
+| Main device | Android tablet (Chrome), touch first, held on its side |
+| Speech | The device's own Danish voice |
+| Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. No icon files. |
 | Docs | `docs/` (this SRS, architecture, game ideas, testing) |
+
+## Screens
+
+| Screen | Route | What it is |
+|--------|-------|------------|
+| Home | `/` | Greeting, mascot, and the six subjects with their game tiles |
+| Sticker book | `/stickers` | Won stickers, and empty places for the ones still to win. Tapping a won sticker makes a sound. |
+| A game | `/{subject}/{game}` | The game, with the shared game bar |
+| Missing page | any other address | A short "not found" page with a way home |
+
+Every screen keeps the same slim top bar: home, the sticker book, and sound on or off.
+
+## How a game works
+
+1. The game speaks a Danish instruction. 🔊 repeats it.
+2. The child plays a short round. Most games have about five rounds, and later rounds are a little harder.
+3. A right answer brings confetti and the next round. A finished round is a star in the game bar.
+4. A wrong answer wobbles. Nothing is taken away, and the child may try again.
+5. After two misses in the same round, the game shows a hint.
+6. Finishing the last round gives one star for that game, up to three, and the next sticker. When the sticker book is full, the reward is a trophy.
+7. The reward screen offers play again, or home.
+
+Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* never counts a mistake, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv* and *Lav en sang* have no wrong answers. *Tegn selv* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing and the song are not saved.
 
 ## UX principles
 
-- Slim **top bar** with a **Home** control that returns to the front page.
-- Front page is a **tile layout** of games; a tile opens that game.
-- **Games are played in landscape only.** Held upright, a game shows a "turn your tablet" picture and keeps the round. The home page and sticker book work both ways.
+- Slim **top bar** with home, the sticker book and sound on or off.
+- Front page is a **tile layout**, grouped by subject. A tile opens that game and shows how many times it has been finished.
+- **Games are played in landscape only.** Held upright, a game is covered by a "turn your tablet" picture and keeps the round. Home stays available. The home page and the sticker book work both ways. A website cannot force the tablet to rotate, so Android auto-rotate must be on.
 - Large tap targets suitable for a young child.
-- Prefer symbols/glyphs over sentences.
+- Prefer symbols and glyphs over sentences.
 - **Wrong answer:** a gentle wobble, then try again. After two misses the game shows a hint. Unlimited tries.
-- **Finished game:** one star for that game (three at most) and a new sticker for the sticker book.
-- **Speech:** instructions are spoken in Danish. If sound is off or the device has no Danish voice, the line is shown as text so a grown-up can read it aloud.
+- **Finished game:** one star for that game (three at most) and a new sticker for the sticker book. The book holds 60 stickers.
+- **Speech:** instructions are spoken in Danish. If sound is off, or the device has no Danish voice, the line is shown as text so a grown-up can read it aloud.
+- *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?* and *Lav en sang* need sound. With sound off they show a button that turns it on.
+- Browsers block sound until the first touch. A game opened by its address stays quiet until then, and then the instruction is spoken.
+
+## Progress
+
+- Saved only in the browser that is playing, under `mykidsstem.progress.v1`.
+- Each finished game adds one star for that game, up to three, and one sticker, until the book of 60 is full.
+- The sound setting is saved with them.
+- Unreadable saved data does not stop the app. It starts from zero.
+- Clearing the site's data, or playing in another browser or on another device, starts over.
 
 ## Language
 
@@ -62,11 +113,11 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 
 ## Architecture
 
-Structural rules, folder layout, routing, and the ask-first living-document process live in [architecture.md](architecture.md). Follow that guide when implementing; if something is unclear, ask before inventing a pattern.
+Structural rules, folder layout, routing, and the ask-first living-document process live in [architecture.md](architecture.md). Follow that guide when implementing. If something is unclear, ask before inventing a pattern.
 
 ## Task tracker
 
-Work is tracked as numbered tasks with nested checkboxes. When a new game or feature is planned, add a task subsection that describes **what** and **how it should work**, then break it into sub-tasks. Mark items `[x]` when done. Follow [architecture.md](architecture.md); if anything is unclear, ask first and update the docs.
+Work is tracked as numbered tasks with nested checkboxes. When a new game or feature is planned, add a task subsection that describes **what** and **how it should work**, then break it into sub-tasks. Mark items `[x]` when done. Follow [architecture.md](architecture.md). If anything is unclear, ask first and update the docs.
 
 ### Task 1 — Docs
 
@@ -95,26 +146,24 @@ Replace the Blazor template sidebar/nav shell with the kid-facing layout describ
 
 Front page is a tile layout of games. Tiles are built from `Shared/Services/GameCatalog.cs` (originally hardcoded; changed when the library grew).
 
-**Expected result:** `/` shows a child-friendly tile grid. Tiles navigate to game routes. Until real games exist, tiles may point at placeholder routes or be limited to games that are ready.
+**Expected result:** `/` shows a child-friendly tile grid. Tiles navigate to game routes.
 
 - [x] Rework `Pages/Home.razor` into a tile grid layout (markup only in `.razor`)
 - [x] Add `Home.razor.cs` / `Home.razor.css` as needed
 - [x] Define a tile entry shape (`GameInfo`: id/route, title, glyph) in one central game list
-- [x] Add at least one tile wiring (real game or temporary placeholder) to prove navigation
+- [x] Add at least one tile wiring to prove navigation
 - [x] Keep tap targets large; prefer symbols/glyphs over text on tiles
 
 ### Task 4 — First math game scaffold
 
-Create the first subject/game folder under `Features/Math/...` so the architecture is real in the repo. **Gameplay rules are not locked yet** — this task is structure + navigation only. When we design the actual game, add a new task (or extend this one) with how the game should work, then implement.
+Create the first subject/game folder under `Features/Math/...` so the architecture is real in the repo. The later games replaced the placeholder.
 
-**Expected result:** a routable page under `Features/Math/{Game}/` reachable from a home tile, using code-behind + local CSS, with room for small components.
-
-- [x] Agree game folder/page name (ask if not decided) and document the route (`/math/{game-slug}`)
+- [x] Agree game folder/page name and document the route (`/math/{game-slug}`)
 - [x] Create `Features/Math/{Game}/` with `{Game}Page.razor`, `.razor.cs`, `.razor.css`
 - [x] Add empty or minimal `Components/` under the game folder as needed
 - [x] Register `@page` route following `/{subject}/{game-slug}`
-- [x] Add hardcoded home tile linking to this game
-- [x] Placeholder content only until gameplay is designed (no invented game rules)
+- [x] Add a home tile for the game
+- [x] Placeholder content only until gameplay was designed
 
 ### Task 5 — Retire template samples
 
@@ -148,13 +197,34 @@ Grow the library from 27 to 49 games by building the ideas left over from Task 6
 - [x] All games laid out for landscape only
 - [ ] Test the new games on the real Android tablet, especially the sound of the music games
 
+### Task 8 — Keep the living docs current
+
+Bring the docs in line with the app as it stands, including the 49 games and landscape-only play.
+
+- [x] Update this SRS with the library, screens, game flow, progress and landscape
+- [x] Update [architecture.md](architecture.md) to the structure that exists now
+- [x] Confirm [GameIdeas.md](GameIdeas.md) lists every built game, and only unbuilt ideas after that
+
+### Task 9 — Even more games
+
+Grow the library from 49 to 64 games with ways of playing it did not have yet. How each one plays is listed in [GameIdeas.md](GameIdeas.md).
+
+- [x] Math (+2): *Prik til prik*, *Vippen*
+- [x] Letters (+2): *Bogstavjagt*, *Klap ordet*
+- [x] Shapes (+3): *Puslespil*, *Perleplade*, *Tegn selv*
+- [x] Logic (+2): *Frugtsudoku*, *Find forskellen*
+- [x] Nature (+3): *Hvem spiser hvad?*, *Min krop*, *Sorter skrald*
+- [x] Music (+3): *Lav en sang*, *Bank, bank!*, *Hurtig eller langsom?*
+- [ ] Test the new games on the real Android tablet
+
 ## Later / parked
 
-Not designed yet; revisit when ready (promote into numbered tasks when we start them):
+Not designed yet. Revisit when ready, and promote into a numbered task when we start:
 
 - More games: unbuilt ideas are at the bottom of [GameIdeas.md](GameIdeas.md)
 - Recorded voice in place of the browser voice
 - Letter sounds (phonics) in addition to letter names
 - Difficulty that adapts to the child (today each game simply gets harder round by round)
 - Installable / offline app
-- Parent page (reset progress, choose subjects)
+- Parent page (reset progress, choose subjects, type the child's name for *My name*)
+- Playing games with the tablet held upright

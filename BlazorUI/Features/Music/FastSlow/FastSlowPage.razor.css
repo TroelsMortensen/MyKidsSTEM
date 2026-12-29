@@ -1,0 +1,13 @@
+.path { position: relative; width: min(46vw, 40rem); height: clamp(14rem, 54vh, 28rem); border-radius: 2.2rem; border: 8px solid #fff; background: linear-gradient(#a9e4ff 62%, #8edb74 62%); overflow: hidden; }
+.bush { position: absolute; left: 4%; bottom: 14%; font-size: clamp(7rem, 34vh, 17rem); line-height: 1; z-index: 1; }
+.steps { position: absolute; right: 12%; bottom: 12%; font-size: clamp(3.4rem, 15vh, 7rem); line-height: 1; opacity: .35; }
+
+/* The same movement for both animals: the ears have to do the work. */
+.walking { opacity: 1; animation: bob .7s ease-in-out infinite; }
+
+.runner { position: absolute; left: 12%; bottom: 10%; font-size: clamp(5rem, 22vh, 11rem); line-height: 1; scale: -1 1; animation: walk 1.7s linear forwards; }
+.runner.fast { animation-duration: .6s; }
+
+.choices { --choice: clamp(8rem, min(34vh, 17vw), 17rem); }
+
+@keyframes walk { to { left: 58%; } }

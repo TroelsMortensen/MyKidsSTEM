@@ -1,0 +1,11 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); width: 100%; }
+
+.grid { --cell: min(11vh, 8.6vw); display: grid; flex: none; grid-template-columns: repeat(var(--steps), var(--cell)); gap: .5rem; padding: 1rem; border-radius: 2rem; background: #4b2b52; box-shadow: 0 .7rem 0 #321a38; }
+.cell { width: var(--cell); height: var(--cell); border-radius: 1rem; background: color-mix(in srgb, var(--note) 28%, #6d4a75); }
+.cell.now { background: color-mix(in srgb, var(--note) 45%, #9a7aa1); }
+.cell.on { background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .6) 0 14%, transparent 15%), var(--note); }
+.cell.on.now { scale: 1.14; box-shadow: 0 0 1.2rem .3rem var(--note); }
+
+.tools { display: grid; justify-items: center; gap: clamp(.9rem, 3vh, 1.6rem); }
+.choice:disabled { opacity: .4; cursor: default; }
+.clear { --choice: clamp(4.2rem, 13vmin, 6rem); }

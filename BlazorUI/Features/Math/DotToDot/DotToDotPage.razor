@@ -1,0 +1,28 @@
+@page "/math/dot-to-dot"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="sheet">
+        <DrawSurface @key="_play" Width="160" Height="100" Class="drawing" Label="@(Locked ? _picture.Name : "Prikker med tal")" OnDraw="DrawAsync">
+            @if (Locked)
+            {
+                <polygon class="finished" points="@string.Join(' ', _picture.Dots)" fill="@_picture.Colour" stroke="@_picture.Colour" stroke-width="5" stroke-linejoin="round"/>
+                <path d="@_picture.Detail" fill="none" stroke="#3a2a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            }
+            else
+            {
+                <polyline points="@string.Join(' ', _picture.Dots.Take(_connected))" fill="none" stroke="@_picture.Colour" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                @for (var i = 0; i < _picture.Dots.Length; i++)
+                {
+                    var (x, y) = ((int)_picture.Dots[i].X, (int)_picture.Dots[i].Y);
+                    <g @key="i" class="dot @(i < _connected ? "done" : "") @(ShowHint && i == _connected ? "next" : "") @(WobbleKey == i.ToString() ? "missed" : "")">
+                        <circle cx="@x" cy="@y" r="7"/>
+                        <foreignObject x="@(x - 7)" y="@(y - 7)" width="14" height="14">
+                            <div class="number">@(i + 1)</div>
+                        </foreignObject>
+                    </g>
+                }
+            }
+        </DrawSurface>
+    </div>
+</GameFrame>

@@ -1,0 +1,16 @@
+.sheet { padding: 1.4rem 1.8rem; border-radius: 2.2rem; background: #fffdf5; border: 8px solid #fff; box-shadow: 0 .6rem 0 var(--c1); }
+.sheet ::deep .drawing { width: min(84vw, 89.6vh); height: min(52.5vw, 56vh); overflow: visible; }
+
+.dot circle { fill: #fff; stroke: var(--c2); stroke-width: 1.4; }
+.dot.done circle { fill: var(--good); stroke: var(--good); }
+.dot.done .number { color: #fff; }
+.number { display: grid; place-items: center; width: 14px; height: 14px; font-size: 8.5px; font-weight: 700; line-height: 1; pointer-events: none; }
+
+/* The app-wide answer states use box-shadow and rotate, which do not suit SVG. */
+.dot.next circle { fill: var(--glow); animation: pulse .7s ease-in-out infinite alternate; }
+.dot.missed { animation: shake .5s ease-in-out; }
+.finished { animation: appear .5s ease-out; }
+
+@keyframes pulse { to { stroke: var(--glow); stroke-width: 6; } }
+@keyframes shake { 20%, 60% { transform: translateX(-2px); } 40%, 80% { transform: translateX(2px); } }
+@keyframes appear { from { opacity: 0; } }

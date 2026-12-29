@@ -1,0 +1,28 @@
+@page "/shapes/free-drawing"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="crayons">
+            @foreach (var crayon in Crayons)
+            {
+                <button type="button" class="@(crayon.Colour == _colour ? "crayon chosen" : "crayon")" style="--crayon:@crayon.Colour" @onclick="() => _colour = crayon.Colour"
+                        aria-label="@crayon.Name" aria-pressed="@(crayon.Colour == _colour ? "true" : "false")"></button>
+            }
+        </div>
+
+        <div class="paper">
+            <DrawSurface @key="_play" Width="160" Height="100" Class="sheet" Label="Tegnepapir" OnDraw="Draw">
+                @foreach (var stroke in _strokes)
+                {
+                    <polyline @key="stroke" points="@stroke.Points" fill="none" stroke="@stroke.Colour" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                }
+            </DrawSurface>
+        </div>
+
+        <div class="tools">
+            <button type="button" class="choice undo" disabled="@(_strokes.Count == 0)" @onclick="UndoAsync" aria-label="Fjern den sidste streg">↩️</button>
+            <button type="button" class="check" disabled="@(_strokes.Count == 0)" @onclick="FinishDrawingAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

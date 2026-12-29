@@ -1,0 +1,32 @@
+@page "/logic/picture-sudoku"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="PlaceAsync">
+        <div class="layout" style="--size:@_grid.Size">
+            <div class="grid">
+                @for (var i = 0; i < _grid.Size * _grid.Size; i++)
+                {
+                    var cell = i;
+                    if (_grid.IsFilled(cell))
+                    {
+                        <span class="@(_grid.Given[cell] ? "cell" : "cell solved pop-in")">@_fruits[_grid.SymbolAt(cell)]</span>
+                    }
+                    else
+                    {
+                        <button type="button" data-drop="@cell" class="cell open @StateClass(cell.ToString(), cell == _grid.NextCell)" aria-label="Tom plads"></button>
+                    }
+                }
+            </div>
+
+            <div class="basket">
+                @for (var i = 0; i < _fruits.Length; i++)
+                {
+                    var fruit = i;
+                    <button type="button" data-drag="@fruit" aria-label="@_fruits[fruit]"
+                            class="choice @(fruit == HintFruit ? "hint-glow" : "")">@_fruits[fruit]</button>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

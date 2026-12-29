@@ -1,0 +1,13 @@
+.layout { --whole: min(62vh / var(--rows), 42vw / var(--columns)); display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); width: 100%; }
+
+.board { display: grid; flex: none; grid-template-columns: repeat(var(--columns), auto); gap: 3px; padding: .8rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 .6rem 0 var(--c1); transition: gap .3s; }
+.board.finished { gap: 0; }
+.board.finished ::deep .piece-art { border-radius: 0; }
+
+.slot { --tile: calc(var(--whole)); border-radius: .6rem; background: #efe8ff; }
+.slot ::deep .piece-art { opacity: .2; }
+.slot.hint-glow ::deep .piece-art { opacity: .5; }
+.slot.placed ::deep .piece-art { opacity: 1; }
+
+.tray { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: clamp(.5rem, 1.6vmin, 1rem); max-width: 42vw; }
+.piece { --tile: calc(var(--whole) * .7); border-radius: .8rem; border: 4px solid #fff; box-shadow: 0 .35rem 0 var(--c2); }

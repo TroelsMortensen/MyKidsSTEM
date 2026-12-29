@@ -1,0 +1,8 @@
+<span class="piece-art" aria-hidden="true">
+    <span class="scene" style="@SceneStyle">
+        @foreach (var prop in Scene.Props)
+        {
+            <span class="prop" style="left:@(prop.X)%;top:@(prop.Y)%;--size:@prop.Size">@prop.Glyph</span>
+        }
+    </span>
+</span>

@@ -1,0 +1,26 @@
+@page "/music/song-maker"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="grid" style="--steps:@Steps">
+            @for (var row = 0; row < Notes.Length; row++)
+            {
+                @for (var step = 0; step < Steps; step++)
+                {
+                    var (note, at) = (row, step);
+                    <button type="button" style="--note:@Notes[note].Colour" @onclick="() => ToggleAsync(note, at)"
+                            class="cell @(_song[note, at] ? "on" : "") @(at == _playing ? "now" : "")"
+                            aria-label="@Notes[note].Name" aria-pressed="@(_song[note, at] ? "true" : "false")"></button>
+                }
+            }
+        </div>
+
+        <div class="tools">
+            <SoundNeeded/>
+            <button type="button" class="choice play" disabled="@IsEmpty" @onclick="PlayOrStopAsync" aria-label="@(_playing < 0 ? "Spil sangen" : "Stop")">@(_playing < 0 ? "▶️" : "⏹️")</button>
+            <button type="button" class="choice clear" disabled="@IsEmpty" @onclick="ClearAsync" aria-label="Begynd forfra">🧽</button>
+            <button type="button" class="check" disabled="@(IsEmpty || !_heard)" @onclick="FinishSongAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

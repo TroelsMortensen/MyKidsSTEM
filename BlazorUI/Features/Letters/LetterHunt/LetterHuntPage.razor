@@ -1,0 +1,26 @@
+@page "/letters/letter-hunt"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="wanted">
+            <button type="button" class="target" @onclick="SayPromptAsync" aria-label="@_answer">@_answer</button>
+            <div class="found" role="img" aria-label="@($"{Found} fundet af {_count}")">
+                @for (var i = 0; i < _count; i++)
+                {
+                    <span class="@(i < Found ? "mark on" : "mark")">★</span>
+                }
+            </div>
+        </div>
+
+        <div class="field" style="--columns:@_columns" @key="_play">
+            @for (var i = 0; i < _letters.Length; i++)
+            {
+                var index = i;
+                var letter = _letters[index];
+                <button type="button" class="letter font-@letter.Font @(letter.Found ? "is-right" : "") @StateClass(index.ToString(), letter.IsAnswer && !letter.Found)"
+                        style="--turn:@(letter.Turn)deg" @onclick="() => PickAsync(index)"><span>@letter.Shown</span></button>
+            }
+        </div>
+    </div>
+</GameFrame>

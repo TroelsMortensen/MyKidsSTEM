@@ -1,0 +1,11 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 2.5vw, 2.4rem); width: 100%; }
+
+.crayons { display: grid; grid-template-columns: repeat(2, auto); gap: clamp(.6rem, 2vh, 1.1rem); }
+.crayon { width: clamp(3.6rem, 11vh, 5.6rem); height: clamp(3.6rem, 11vh, 5.6rem); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .6) 0 12%, transparent 13%), var(--crayon); border: 5px solid #fff; }
+.crayon.chosen { outline: 6px solid var(--ink); scale: 1.1; }
+
+.paper { flex: none; padding: .6rem; border-radius: 1.8rem; background: #fff; border: 7px solid var(--c1); box-shadow: 0 .6rem 0 var(--c2); }
+.paper ::deep .sheet { width: min(58vw, 96vh); height: min(36.25vw, 60vh); }
+
+.tools { display: grid; justify-items: center; gap: 1.8rem; }
+.undo:disabled { opacity: .4; cursor: default; }

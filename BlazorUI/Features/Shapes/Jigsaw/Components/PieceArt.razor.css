@@ -1,0 +1,3 @@
+.piece-art { position: relative; display: block; width: var(--tile); height: var(--tile); overflow: hidden; border-radius: .6rem; pointer-events: none; }
+.scene { position: absolute; left: calc(var(--tile) * var(--column) * -1); top: calc(var(--tile) * var(--row) * -1); width: calc(var(--tile) * var(--columns)); height: calc(var(--tile) * var(--rows)); }
+.prop { position: absolute; translate: -50% -50%; font-size: calc(var(--tile) * var(--rows) * var(--size) / 115); line-height: 1; white-space: nowrap; }

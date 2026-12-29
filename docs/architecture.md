@@ -1,6 +1,8 @@
 # MyKidsSTEM — Architecture
 
-Living architectural guide for the MyKidsSTEM Blazor WebAssembly app. Update this document when decisions change; do not invent patterns in code that are not covered here without agreement first.
+Living architectural guide for the MyKidsSTEM Blazor WebAssembly app. Update this document when decisions change. Do not invent patterns in code that are not covered here without agreement first.
+
+Product rules (landscape, hints, progress, speech) live in [srs.md](srs.md). What each game does is in [GameIdeas.md](GameIdeas.md).
 
 ## Ask-first rule
 
@@ -8,64 +10,124 @@ If you are building something and it is unclear how to approach it based on the 
 
 Silent invention of new layers, catalogs, persistence, or cross-cutting services is not allowed.
 
+## What runs where
+
+The app is a static site. The browser downloads it once and runs the games on the device. There is no server code and no database.
+
+```mermaid
+flowchart LR
+  Browser[Tablet browser]
+  App[Blazor app]
+  Speech[Device Danish voice]
+  Storage[Browser local storage]
+  Browser --> App
+  App --> Speech
+  App --> Storage
+```
+
+| Kind | Lives in | Examples |
+|------|----------|----------|
+| Pages the child sees | `Pages/`, `Layout/`, each game's page | Home, sticker book, a game |
+| Rules of one game | That game's folder under `Features/` | Which answer is right, how a round gets harder |
+| Shared game behaviour | `Shared/Components`, `Shared/Services`, `Shared/Models` | Rounds, speech, dragging, saved stars |
+| Browser work C# cannot do well | `wwwroot/js/` | Speech, sound effects, touch dragging, finger drawing |
+
+`Program.cs` registers the two shared services, loads saved progress, then starts the app:
+
+- `ProgressStore` and `AudioService` are singletons. They outlive a single page, so stars and the sound setting stay put while the child moves around.
+- Progress is loaded before the first render, so the home tiles already show the right stars.
+- Nothing else is registered. A helper used by one game stays in that game's folder.
+
 ## UI shell
 
-- **Layout**: slim top bar + main content (`@Body`). Replace the template sidebar layout with this kid-facing shell.
-- **Top bar**: Home (`/`), sticker book (`/stickers`) and sound on/off.
-- **Front page**: tile grid of games. Clicking a tile navigates to that game’s page.
-- **Game pages**: use the same layout (top bar remains visible).
-- **Home tiles**: built from the central game list, `Shared/Services/GameCatalog.cs`. See [Adding a game](#adding-a-game).
+- **Layout** (`MainLayout`): a painted sky, a slim top bar, then the page. There is no sidebar.
+- **Top bar**: home (`/`), sticker book (`/stickers`) and sound on or off. The sound button also updates when a game turns sound on.
+- **Front page** (`Pages/Home.razor`): a greeting and one tile per game, grouped by subject. The tiles come from `GameCatalog`.
+- **Sticker book** (`Pages/Stickers.razor`): the stickers won so far. The count is the child's progress; the stickers themselves are the first N pictures in `StickerBook`.
+- **Game pages**: the same top bar stays visible. Each game wraps its content in `GameFrame`.
+- **Missing address**: `Pages/NotFound.razor`.
+
+Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub Pages serves the app from a sub-path.
 
 ## Adding a game
 
-1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later.
+1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The title and the tile emoji live there too. The emoji is drawn by the device; there is no icon file.
 2. Create `Features/{Subject}/{Game}/{Game}Page.razor` with `@page "/{id}"` and `@inherits GamePageBase`, and wrap the content in `<GameFrame Game="this">`.
 3. In the code-behind, set `GameId`, override `TotalRounds` if it is not 5, and set up each round and its Danish `Prompt` in `SetupRound()`.
 4. Report answers with `CorrectAsync()` and `WrongAsync(key)`. Use `StateClass(key, isAnswer)` on answer elements to get the wobble, hint and confirmation styling.
 5. Give components that hold their own round state a `@key` that changes every round.
-6. Test it as described in [testing.md](testing.md).
+6. Design the layout for a tablet on its side. If the game has a question and a set of answers, use `<GameFrame Game="this" SideBySide="true">`.
+7. If the child must hear something, play it from `AfterPromptAsync()`, which runs once the instruction has finished.
+8. Add the game to [GameIdeas.md](GameIdeas.md) and a check to [testing.md](testing.md).
 
-A new subject also needs a `.subject-{id}` colour block in `wwwroot/css/app.css`.
-## Target folder structure
+A new subject also needs a `.subject-{id}` colour block in `wwwroot/css/app.css`. The id in the route and the id in `GameCatalog` must match.
 
-Target layout under `BlazorUI/` (folders are created as features are built; this describes the intended structure):
+A game-local component needs an `_Imports.razor` in that game's folder, so the page can use it. Games whose pieces are only used there do this today, for example *Butikken*, *Terninger* and *Byg et billede*.
+
+## How a round runs
+
+`GamePageBase` owns the flow. The game only sets up the round and says whether an answer was right.
+
+1. `SetupRound()` chooses the question and sets `Prompt`.
+2. The prompt is spoken. When it has finished, `AfterPromptAsync()` runs. Games that must be heard override that, instead of waiting a guessed number of seconds. Voices differ in speed.
+3. A right answer locks the round, plays the reward sound, speaks praise, and either starts the next round or finishes the game.
+4. A wrong answer increases `Misses`. From two misses, `ShowHint` is true until the next round.
+5. Finishing records a star and a sticker through `ProgressStore`, then `GameFrame` shows the reward.
+6. Leaving the game cancels anything still waiting. The lifetime token is cancelled and not disposed, because delayed work may still look at it.
+
+`Locked` is true from a correct answer until the next round. Games ignore further taps while it is set, so a fast child cannot finish the same round twice.
+
+## Folder structure
 
 ```text
 BlazorUI/
   Features/
-    Math/
-      CountTheThings/          # illustrative example only
-        CountTheThingsPage.razor
-        CountTheThingsPage.razor.cs
-        CountTheThingsPage.razor.css
-        Components/
-        Models/                # when game-specific
-        Services/              # when game-specific
-    Spelling/                  # future subject
+    Math/                 # Tal
+    Letters/              # Bogstaver
+    Shapes/               # Former og farver
+    Logic/                # Tænk
+    Nature/               # Natur
+    Music/                # Musik
+      <Game>/
+        <Game>Page.razor
+        <Game>Page.razor.cs
+        <Game>Page.razor.css
+        Components/       # when the game has its own small pieces
+        Models/           # when the game has its own rules, e.g. a maze or a letter's strokes
+        _Imports.razor    # when the page uses those local components
   Shared/
-    Components/                # cross-game UI (tiles, big buttons, feedback)
-    Services/                  # cross-cutting services when introduced
-    Models/                    # shared contracts when needed
+    Components/           # UI used by more than one game
+    Services/             # GameCatalog, ProgressStore, AudioService
+    Models/               # GameInfo, Danish, Chance, Deck, StickerBook, sorting types
   Layout/
-    MainLayout.razor           # slim top bar + @Body
+    MainLayout.razor      # sky, top bar, page
   Pages/
-    Home.razor                 # front page, built from GameCatalog; root route
-    Stickers.razor             # sticker book
-  Program.cs                   # DI registration for shared services
+    Home.razor
+    Stickers.razor
+    NotFound.razor
+  Program.cs
+  wwwroot/
+    css/app.css           # colours, answer buttons, fonts. Not game layout.
+    js/audio.js
+    js/drag.js
+    js/draw.js
+    fonts/                # bundled, with their licences
 ```
+
 ## Ownership rules
 
 | Area | Owns | Must not |
 |------|------|----------|
-| `Features/{Subject}/` | One curriculum subject (`Math`, `Spelling`, …) | Hold cross-subject shared UI |
-| `Features/{Subject}/{Game}/` | One game: routable page + small components; optional game-local Models/Services | Reference another game’s folder |
-| `Shared/` | Reusable UI and cross-cutting services/models used by more than one game | Become a dumping ground for one-off game logic |
-| `Pages/Home.razor` | Root route and game tiles | Host game play UI |
-| `Layout/MainLayout.razor` | Shell chrome (top bar + content region) | Game-specific logic |
+| `Features/{Subject}/` | One curriculum subject | Hold UI that another subject also needs |
+| `Features/{Subject}/{Game}/` | One game: its page, and optional local components, models or helpers | Reference another game's folder |
+| `Shared/` | UI, services and models used by more than one game | Collect one-off game logic |
+| `Pages/Home.razor` | The front page and its tiles | Host game play |
+| `Layout/MainLayout.razor` | The top bar and the page around it | Game-specific logic |
+| `wwwroot/css/app.css` | App-wide look: subject colours, answer buttons, fonts | A single game's layout |
 
-Prefer small components under each game’s `Components/` folder rather than large monolithic page files.
+Prefer a small component in the game's `Components/` folder over a large page. Move a component to `Shared/` only once a second game needs it. Ask first if that is unclear.
 
-## Routing conventions
+## Routing
 
 | Route | Page |
 |-------|------|
@@ -75,84 +137,106 @@ Prefer small components under each game’s `Components/` folder rather than lar
 
 Example: `/math/count-the-things` → `Features/Math/CountTheThings/CountTheThingsPage.razor`.
 
-Subject and game segments in the URL are lowercase kebab-case.
+Subject and game segments are lowercase kebab-case. An unknown address shows the not-found page.
 
 ## Naming
 
-- **Folders and types**: English PascalCase matching the game or subject name (e.g. `CountTheThings`, `CountTheThingsPage`).
-- **Route slugs**: kebab-case (e.g. `count-the-things`).
-- **All developer-facing identifiers and file names**: English.
-
-## Language boundary
-
-| Context | Language |
-|---------|----------|
-| Docs, code, file/folder names, identifiers | English |
-| User-visible UI strings (when introduced) | Danish |
-| Preference for the child UI | Symbols and glyphs over text |
+- **Folders and types**: English PascalCase matching the game or subject name, for example `CountTheThings` and `CountTheThingsPage`.
+- **Route slugs**: kebab-case, for example `count-the-things`.
+- **Developer-facing identifiers and file names**: English.
+- **Text the child hears or sees**: Danish.
 
 ## Razor, CSS, and code-behind
 
-- **CSS**: prefer **local stylesheets** colocated with the component or page (`ComponentName.razor.css` / scoped CSS). Avoid dumping game- or component-specific rules into a global stylesheet when a local sheet will do. Shared look-and-feel that truly applies app-wide may live in a global CSS file; ask first if the boundary is unclear.
-- **Logic**: prefer **code-behind classes** (`ComponentName.razor.cs` as a partial class) over `@code { ... }` blocks at the bottom of `.razor` files. Keep the Razor file focused on markup; put C# in the code-behind.
+- **CSS**: local stylesheets beside the component or page. App-wide rules stay in `wwwroot/css/app.css`.
+- **Logic**: code-behind (`ComponentName.razor.cs`) rather than an `@code` block. The `.razor` file is the markup.
+- **Landscape**: sizes that grow with the screen should be limited by both height and width, for example `min(24vh, 14vw)`. A size based on height alone overflows on a squarer tablet.
+- **Side by side**: `GameFrame` with `SideBySide="true"` puts the first child on the left and the answers on the right, and makes the answer buttons larger. Stacked pieces inside one half go in a `column`.
+- **Upright tablet**: `GameFrame` covers the game with *Vend din tablet!*. The round is kept. This is a cover, not a separate layout.
 
 ## Dependency injection
 
-- Register **shared** services in `Program.cs`.
-- Keep **game-specific** helpers local to the game folder when possible.
-- Register a game helper in DI only if it is reused or must be injected; do not invent service layers without need (ask first if unsure).
+- Register **shared** services in `Program.cs`. Today that is only `ProgressStore` and `AudioService`.
+- Keep **game-specific** helpers in the game folder. A maze generator belongs with the maze, not in DI.
+- Do not invent service layers without need. Ask first if unsure.
 
 ## Navigation and ownership
 
 ```mermaid
 flowchart TD
-  Home[HomeTiles] -->|navigate| GamePage[GamePage]
-  GamePage -->|Home button| Home
-  GamePage --> GameComponents[GameComponents]
-  GamePage --> SharedComponents[SharedComponents]
-  GameComponents -.->|no cross-game refs| OtherGame[OtherGameFolder]
+  Home[Home tiles] -->|open game| GamePage[Game page]
+  GamePage -->|home| Home
+  GamePage --> Frame[GameFrame]
+  GamePage --> Local[Game components]
+  GamePage --> Shared[Shared components]
+  Local -.->|no cross-game refs| OtherGame[Another game]
+  Frame --> Progress[ProgressStore]
+  Frame --> Audio[AudioService]
 ```
 
 ## Shared building blocks
 
-| Piece | Responsibility |
-|-------|----------------|
-| `GamePageBase` | Rounds, spoken prompt, retry, hint after two misses, reward |
-| `GameFrame` | Speaker button, progress dots, mascot, captions, confetti, reward screen, "turn your tablet" cover |
-| `AudioService` + `wwwroot/js/audio.js` | Danish speech (browser voices) and generated sound effects; no audio files |
-| `DragArea` + `wwwroot/js/drag.js` | Touch drag and drop, always with tapping as an alternative |
-| `DrawSurface` + `wwwroot/js/draw.js` | An SVG that reports where the finger is, for tracing and mazes |
-| `ProgressStore` | Stars, stickers and the sound setting in local storage |
-| `Danish`, `Chance`, `Deck<T>` | Danish words, random round setup, dealing without repeats |
-| `OrderBoard`, `SwapBoard`, `SortBoard`, `ListenTiles`, `ExploreTiles`, `BrickEquation` | Mechanics used by more than one game |
-| `SoundNeeded` | A "turn the sound on" button for games that cannot be played by eye; shown only when sound is off |
+| Piece | Use it when |
+|-------|-------------|
+| `GamePageBase` | Every game. Rounds, spoken prompt, retry, hint, reward. |
+| `GameFrame` | Every game. Speaker, round stars, mascot, caption, confetti, reward, turn-the-tablet cover. |
+| `AudioService` + `js/audio.js` | Speech and sounds. Effects and instruments are generated; there are no audio files. |
+| `DragArea` + `js/drag.js` | Anything the child drags. A tap, then a tap on the target, always works too. |
+| `DrawSurface` + `js/draw.js` | The child traces or draws on an SVG, as in *Skriv bogstaver*, *Labyrint*, *Prik til prik* and *Tegn selv*. |
+| `ProgressStore` | Reading or recording stars, stickers and the sound setting. |
+| `GameCatalog` | The list of subjects and games. The home page is built from it. |
+| `Danish` | Spoken number words, letter names and praise. |
+| `Chance`, `Deck<T>` | Random round setup, and dealing without repeats. |
+| `OrderBoard` | Put distinct items into order. The first item starts in place. |
+| `SwapBoard` | Swap items until the row is in order. There is no wrong move. |
+| `SortBoard` | Drag each item to the bin it belongs in. |
+| `ListenTiles` | Hear a symbol and tap the matching tile. |
+| `ExploreTiles` | Tap every tile to hear it. The round ends when all have been heard. |
+| `BrickEquation` | Build the missing part of a sum with bricks. |
+| `SoundNeeded` | A game that cannot be played by eye. Shows "Slå lyden til" only while sound is off. |
+| `StickerBook` | The sticker pictures, in the order they are won. |
 
-Rules worth knowing:
+`SortBoard` takes `SortBin` and `SortItem`. Each item's emoji must be unique on that board, because the drag id is the emoji.
 
-- **Links and script imports are relative** (`href="stickers"`, not `/stickers`), because GitHub Pages serves the app from a sub-path.
-- **Do not use native HTML drag and drop**; it is unreliable on touch screens. Use `DragArea`.
-- **Inside `Features/`, write `int.Max` or `System.Math`**: the `Features.Math` namespace hides `System.Math`.
+## Rules worth knowing
+
+- **Links and script imports are relative** (`href="stickers"`, `./js/audio.js`), because GitHub Pages serves the app from a sub-path.
+- **Do not use native HTML drag and drop.** It is unreliable on touch screens. Use `DragArea`.
+- **Touch is handled on purpose.** `drag.js` and `draw.js` stop the browser treating a drag as a scroll, which would otherwise swallow the next tap. Draggable items answer when the finger lifts. A normal `click` still covers the keyboard.
+- **Inside `Features/`, write `int.Max` or `System.Math`.** The `Features.Math` namespace hides `System.Math`.
 - **New types stored as JSON** must be added to the source-generated `ProgressJson` context, or the trimmed published build may fail to read them.
-- **Changing the saved format** needs a new version in the storage key (`mykidsstem.progress.v1`) or code that still reads the old one.
-- **Sounds a child must hear** start in `AfterPromptAsync()`, which runs when the instruction has been spoken. Do not guess with a fixed delay; voices differ in speed.
-- **Design games for landscape only.** If a game has a question and a set of answers, use `<GameFrame SideBySide="true">` instead of stacking them. Limit large sizes by both height and width, such as `min(24vh, 14vw)`, or they will not fit squarer tablets.
-- **Decimals in SVG or CSS** must be written with the invariant culture. On a Danish device `1.5` otherwise becomes `1,5`, which the browser rejects. Use whole numbers, or `DrawPoint.ToString()`.
+- **Changing the saved format** needs a new version in the storage key (`mykidsstem.progress.v1`), or code that still reads the old one. Saved data is a star count per game id, the number of stickers won, and whether sound is muted.
+- **Sounds a child must hear** start in `AfterPromptAsync()`. Do not guess with a fixed delay.
+- **Design games for landscape only.** Use `SideBySide` when a question and its answers would otherwise stack. Limit large sizes by both height and width.
+- **Decimals in SVG or CSS** must use the invariant culture. On a Danish device `1.5` otherwise becomes `1,5`, which the browser rejects. Use whole numbers, or `DrawPoint.ToString()`.
 - **SVG `<text>` does not work in Razor**, which has its own `<text>` tag. Use HTML inside `foreignObject`.
-- **`OrderBoard` items must be distinct**, so *Byg ordet* cannot use words with a repeated letter.
-- **Add stickers only at the end** of the list in `StickerBook`. Children keep the stickers they have won by position.
-- **Emoji**: stay with Emoji 12 (2019) or older, so older Android tablets can show them.
-- **Fonts** are bundled in `wwwroot/fonts` with their licences; nothing is loaded from other sites.
+- **`OrderBoard` items must be distinct**, so *Byg ordet* cannot use a word with a repeated letter.
+- **Add stickers only at the end** of `StickerBook`. The saved number decides which stickers the child already has.
+- **Emoji**: stay with Emoji 12 (2019) or older, so older Android tablets can show them. Tile pictures and most game pictures are emoji, drawn by the device, so their look differs between Android, Windows and iPhone.
+- **Fonts** are bundled in `wwwroot/fonts` with their licences. Nothing is loaded from other sites.
+- **Bootstrap is not used.** The template's Bootstrap files were removed.
+- **Sound can fail quietly.** `AudioService` never throws for a missing voice or a blocked sound. A silent game is better than a crashed one.
 
 ## Hosting
 
-`.github/workflows/deploy-pages.yml` publishes to GitHub Pages when started by hand. It sets `<base href>` to the repository path and copies `index.html` to `404.html`, so that opening or reloading a game address works. Such addresses return status 404 along with the app; that is expected on Pages.
+`.github/workflows/deploy-pages.yml` publishes to GitHub Pages when started by hand from the Actions tab. Nothing goes public on a push.
+
+The workflow:
+
+1. Publishes `BlazorUI` in Release. That build is trimmed.
+2. Sets `<base href>` to the repository path, so scripts and links resolve under `/<repository>/`.
+3. Copies `index.html` to `404.html`, so opening or reloading a game address still loads the app. That address returns status 404 together with the page. This is expected on Pages.
+4. Adds `.nojekyll`, so Pages serves files whose names start with `_`, such as `_framework`.
+
+Locally, `dotnet run --project BlazorUI` serves the app from `/`. How to open it on the tablet is in [testing.md](testing.md).
 
 ## Out of scope (document when introduced)
 
 These are intentionally not designed yet. When we add any of them, ask first and extend this document:
 
 - Progress shared between devices
-- Accounts or parent mode
+- Accounts or a parent mode
 - Recorded audio
-- Difficulty engine
-- Multi-language resource system
+- A difficulty engine
+- A multi-language resource system
+- A portrait layout for the games

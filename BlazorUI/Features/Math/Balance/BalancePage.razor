@@ -1,0 +1,36 @@
+@page "/math/balance"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="AddAsync">
+        <div class="seesaw">
+            <div class="plank" style="rotate:@(Tilt)deg">
+                <div class="side left">
+                    <span class="rider">@_rider</span>
+                    <span class="kilos">@_target</span>
+                </div>
+
+                <button type="button" class="side right @StateClass("pile", ShowHint && Missing < 0)" data-drop="pile" @onclick="TakeBackAsync"
+                        aria-label="@($"Du har lagt {_pile.Sum()} kilo på. Tryk for at tage et lod af")">
+                    @foreach (var weight in _pile)
+                    {
+                        <span class="weight pop-in" style="--value:@weight">@weight</span>
+                    }
+                    @if (ShowHint || Locked)
+                    {
+                        <span class="kilos">@_pile.Sum()</span>
+                    }
+                </button>
+            </div>
+            <div class="pivot" aria-hidden="true"></div>
+        </div>
+
+        <div class="supply">
+            @foreach (var weight in _weights)
+            {
+                <button type="button" class="weight @(weight == HintWeight ? "hint-glow" : "")" style="--value:@weight"
+                        data-drag="@weight" data-tap-drop="pile" aria-label="@($"Lod på {weight} kilo")">@weight</button>
+            }
+        </div>
+    </DragArea>
+</GameFrame>

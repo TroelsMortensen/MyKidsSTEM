@@ -1,8 +1,8 @@
 # MyKidsSTEM — Games
 
-What each game does, followed by ideas that are not built yet. Follow [architecture.md](architecture.md) when adding one.
+What each of the 64 built games does, followed by ideas that are not built yet. The home-page title and tile emoji for each game are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding one. The shared rules, including landscape-only play, are in [srs.md](srs.md).
 
-All built games share the same flow: a spoken Danish instruction, a few short rounds that mostly get harder, a wobble for a wrong answer, a hint after two misses, and a star plus a sticker at the end.
+All built games share the same flow: a spoken Danish instruction, a few short rounds that mostly get harder, a wobble for a wrong answer, a hint after two misses, and a star plus a sticker at the end. Games are played with the tablet on its side.
 
 ---
 
@@ -28,6 +28,8 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Del lige | `math/share-fairly` | Share the treats so that everyone gets the same number, then press ✓. |
 | Tiervenner | `math/ten-friends` | How many eggs are missing before the tray holds ten? |
 | Butikken | `math/shop` | Pay the price with coins of 1, 2 and 5 kroner, then press ✓. |
+| Prik til prik | `math/dot-to-dot` | Connect the numbers in order, up to 12, by tapping or by pulling a finger. A picture appears. |
+| Vippen | `math/balance` | Put weights on the seesaw until it is level with the animal on the other side. |
 
 ### Letters
 
@@ -42,6 +44,8 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Skriv bogstaver | `letters/trace-letter` | Pull a little sun along the strokes of a letter. |
 | Rim | `letters/rhymes` | Which picture rhymes with the word? |
 | Byg ordet | `letters/build-word` | Put the letters of a short word in place. The first one is given. |
+| Bogstavjagt | `letters/letter-hunt` | Find every copy of one letter among many, in different fonts and later in both cases. |
+| Klap ordet | `letters/syllables` | Clap once for every syllable in the word, then press ✓. Tapping the picture says the word slowly. |
 
 ### Shapes and colours
 
@@ -52,6 +56,9 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Sorter farver | `shapes/sort-colours` | Drag things to the basket of the same colour. |
 | Spejlbillede | `shapes/mirror` | Paint the other wing of the butterfly so that the two match. |
 | Byg et billede | `shapes/build-picture` | Place shapes to build a house, a boat, a rocket or an ice cream. |
+| Puslespil | `shapes/jigsaw` | Put a picture together from 4, 6, 9 and then 12 pieces. |
+| Perleplade | `shapes/bead-board` | Copy a bead picture: choose a colour, tap the pegs, then press ✓. |
+| Tegn selv | `shapes/free-drawing` | A blank sheet and eight colours, with nothing to solve. ✓ when the drawing is done. |
 
 ### Logic
 
@@ -65,6 +72,8 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Hvem passer ikke? | `logic/odd-one-out` | Three things belong together. Tap the one that does not. |
 | Lille til stor | `logic/by-size` | Tap the animals from smallest to largest. |
 | Hvad er væk? | `logic/what-disappeared` | Look for as long as you like, then find what vanished behind the curtain. |
+| Frugtsudoku | `logic/picture-sudoku` | Fill the open places so that every row and column has each fruit once. 3 × 3, then 4 × 4. |
+| Find forskellen | `logic/spot-difference` | Two pictures are nearly the same. Tap the one, two or three things that differ. |
 
 ### Nature
 
@@ -76,6 +85,9 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Vejret | `nature/weather` | It rains, snows or the sun shines. What goes with the weather? |
 | Dag eller nat? | `nature/day-night` | Which animals are awake by day, and which by night? |
 | Magneten | `nature/magnet` | Which things stick to a magnet? |
+| Hvem spiser hvad? | `nature/who-eats` | Drag each food to the animal that eats it. |
+| Min krop | `nature/body` | Where is the nose? Tap parts of a face, then of a whole child. A wrong tap is named. |
+| Sorter skrald | `nature/recycling` | Drag rubbish to food waste, paper or metal. |
 
 ### Music
 
@@ -86,13 +98,198 @@ All built games share the same flow: a spoken Danish instruction, a few short ro
 | Slå takten | `music/drum-beat` | Hit the drum each time it jumps. |
 | Høj eller lav? | `music/high-low` | Is the bear singing low or the mouse singing high? |
 | Hvilket instrument? | `music/instruments` | Which instrument is playing? A wrong guess plays that one, for comparison. |
+| Lav en sang | `music/song-maker` | Place notes on a grid and hear them as a song. Nothing to solve. ✓ when the song is done. |
+| Bank, bank! | `music/knock-knock` | How many times is there a knock on the door? Then see who it was. |
+| Hurtig eller langsom? | `music/fast-slow` | Footsteps behind a tree: the slow tortoise or the quick hare? |
 
 ---
 
 ## Ideas, not built
+Many ideas below were generated by gemini, some may already have been built. I have not verified them.
+
 
 - **My name:** arrange the letters of the child's own name. Needs a place where a parent can type the name.
 - **What time is it?** Set the hands of a clock to a whole hour. Better suited to a slightly older child.
 - **Letter sounds:** as *Lyt efter bogstavet*, but with the sound a letter makes. Needs recorded sounds, since the browser voice only says letter names reliably.
 - **Animal sounds:** who says *muh*? Also needs recordings.
-- **Free drawing:** a blank sheet and big colours, with nothing to solve.
+- Match shapes: one puzzle piece on the left, then show e.g. 6 different pieces on the right. Pick the one that fits.
+
+## Educational Game Ideas
+
+### Math & Numeracy
+- **Number Line Hopper:** A character stands on a stepping-stone path (0–10 or 0–20). A target number or simple equation (`3 + 2`) is read aloud; the kid taps stones to hop forward or backward to land on the right spot.
+- **Potion Brewing (Addition & Subtraction):** A cauldron needs exactly `7` glowing berries. Drop groups of berries from bowls labeled `1`, `2`, `3`, or scoop extras out if it overflows. Visualizes part-part-whole relationships.
+- **Monster Shopkeeper:** A silly monster buys an item costing `6` coins and drops coins on the counter. The kid drags the matching amount—or counts up to give change. Great for subitizing and simple money math.
+- **Balance Scale Lab:** A two-pan seesaw holds weights on the left (e.g., a `5` block and a `2` block). The kid drags combinations of blocks onto the right pan until the scale levels out and chimes.
+- **Pattern Train:** A freight train rolls in with shaped/colored cargo cars (`red circle, blue square, red circle, ___`). Drag the right car from the yard to complete the pattern and make the train whistle and depart.
+- **Odd One Out (Sorting & Sets):** Four objects appear (e.g., three triangles and a circle, or three pairs of socks and a single glove). Tap the one that breaks the rule.
+- **Slicing the Pizza (Intro Fractions):** Hungry animals want equal slices (`2` friends = halves, `4` friends = quarters). Drag a cutter or tap dashed lines to split the pizza fairly so every animal gets the same size.
+- **Mystery Box Counting:** An animated box shakes while `4` marbles drop inside one by one (with distinct clink sounds), then `2` more drop in. Ask how many are hiding inside before lifting the lid to reveal and verify.
+- **Clock Tower Fixer:** A sleepy town clock needs to be set to whole or half hours (`"It's 3 o'clock—wake up the baker!"`). Spin the big hand and watch the sun/moon and town animations react to the time.
+
+### Reading, Phonics & Language
+- **Sound-Out Rocket:** A rocket is missing fuel cells corresponding to letters/phonemes of a short word (e.g., `S - O - L`). Dragging each letter into place plays its *phoneme* (not just its letter name); once filled, the rocket blends the word aloud and blasts off.
+- **Rhyme River:** Stepping stones show pictures/words floating in a stream. Only the stones that rhyme with the prompt word (e.g., *kat / hat / nat*) stay solid; non-rhymes splash gently if tapped.
+- **Feed the Letter Monster:** A picky monster only eats foods or objects starting with a specific sound (e.g., *"I only want things starting with /m/"*). Drag valid items into its mouth; wrong items get politely spat out with a funny giggle.
+- **Syllable Drum:** A word is spoken aloud while an animal bounces. The kid taps a drum once per syllable to light up matching beats (e.g., `ba-na-na` = 3 taps).
+- **Word Builder Bridge:** A gap separates a character from a treat. Assemble the right word from letter tiles (with 1–2 distractor letters) to form the bridge planks.
+- **Silly Sentence Mixer:** Three spinning slot-machine columns (`WHO` + `DOES WHAT` + `WHERE`). Kids read or listen to the resulting sentence (e.g., *"The dog sleeps on the moon"*) and tap the matching illustration—or assemble the slots to match a picture.
+- **Uppercase / Lowercase Match:** Baby animals (lowercase) are separated from their parent animals (uppercase). Drag each baby back to its parent to trigger a reunion animation.
+
+### Logic, Spatial & Early Coding
+- **Arrow Bot Maze:** Guide a little robot across a small grid (4x4 or 5x5) to reach a star while avoiding puddles. The kid queues up arrow cards (`Up`, `Right`, `Right`, `Down`), hits **Play**, and watches the robot execute the program step by step.
+- **Looping Dance Party:** Like Arrow Bot, but introduces a `Repeat x3` bracket card so kids discover they can shorten a sequence instead of placing three identical steps.
+- **Shadow Match:** A flashlight sweeps across a dark room showing only silhouettes of everyday objects or animals. Drag the real object onto its matching shadow.
+- **Blueprint Blocks (Spatial Rotation):** A simple 2D silhouette or tower blueprint sits on the left. Drag and rotate tangram-style blocks on the right to fill the outline.
+- **Sequencing Stories:** Three or four comic panels are shuffled out of order (e.g., *seed planted → sprout → flower → bee visits*). Drag them into the timeline slots from first to last, then play back the mini-story.
+- **Bug Fixer (Debugging):** A pre-built short path for a character has **one wrong arrow** that causes it to bonk into a wall. Run it, see where it fails, swap just the broken card, and rerun.
+- **If-Then Sorter:** A conveyor belt sends colored packages past a diverter gate. Set a simple rule (*"If blue, send left; else send right"*) and watch the machine sort automatically.
+
+### Memory, Attention & Motor Skills
+- **Sound Memory Pairs:** Classic flip-card matching, but instead of matching two identical pictures, one card plays a word or animal sound and the other shows the matching image or letter.
+- **What Disappeared?:** Five toys sit on a shelf. A curtain drops for 2 seconds, one toy sneaks away, and the curtain rises. Tap the silhouette/choice of what's missing.
+- **Tracing Trails:** Trace letters, numbers, or zig-zags with a finger or mouse so a tiny car, bee, or paintbrush leaves a sparkling trail behind it. Include directional arrows so stroke order feels natural.
+- **Rhythm Echo:** A frog croaks a short 3–4 beat pattern on lily pads (varying color and pitch). Tap the lily pads back in the same order—great for working memory and auditory processing.
+- **I Spy (Visual Scanning):** A busy, cozy scene (a messy bedroom or forest clearing) asks the kid to find specific quantities or attributes (*"Find 3 red things"*, *"Find something round"*).
+
+### More Math & Numeracy
+- **Hungry Caterpillar (Number Ordering):** A caterpillar's body segments show numbers with a few blanks (`2, __, 4, __, 6`). Drag the missing numbered leaves into place so it can wiggle off the screen.
+- **Equal Groups Picnic:** Plates sit on a picnic blanket (e.g., `3` plates) and a basket holds `9` strawberries. Deal them out one by one so every plate has the same amount—a gentle, tactile intro to division and multiplication.
+- **Estimation Jar:** A jar flashes filled with either `3`, `10`, or `25` bouncy balls for two seconds. Pick the closest bucket (*a few / some / lots*) before pouring them out to count together.
+- **Elevator Rescue:** A tower shows floors `0` to `10` (or `-3` to `5` for an early peek at negative numbers). A prompt says *"Take the cat down 2 floors from 6"*—press the buttons or drag the elevator cable to the right floor.
+- **Shape Detective (Attributes):** A mystery shape hides behind a frosted window. Tap 1–2 clue buttons (*"How many corners?"*, *"Are all sides the same?"*) and pick the matching shape from a lineup.
+- **Measuring Worm:** An everyday object (a spoon, shoe, or pencil) sits above a row of paperclips or wooden blocks. Drag blocks end-to-end along the object to see *"How many blocks long is it?"*
+- **Odd / Even Bridge:** Two frogs must share a pile of glowing bugs fairly with zero left over. If they can, the number is **even** and the bridge glows green; if one bug is left alone, it's **odd**.
+- **Color-by-Number Sum:** A simple line-art picture has tiny equations inside each region (`2 + 1`, `4 - 1`). Pick the paint bucket matching the answer to fill the scene.
+
+### More Reading, Phonics & Language
+- **Compound Word Mashup:** Two picture tiles combine on a workbench (`SNOW` + `MAN`, `SOL` + `BRILLER`, `REGN` + `BUE`). Drag the two right halves together to fuse them into a brand-new picture.
+- **Missing Vowel Train:** A short word sits on a banner with its middle vowel missing (`C _ T`, `H _ T`, `P _ N`). Try dropping different vowels in to hear how the *real* sound changes and see which one matches the picture.
+- **Opposite Elevator:** A character is on the "Hot" floor, "Big" floor, or "Fast" floor. Pull the lever to send them to the exact opposite word (e.g., *cold, small, slow*).
+- **Sorting Basket (Categories):** Two labeled laundry baskets sit side by side (`Animals` vs. `Food`, or `Things that fly` vs. `Things that swim`). Rapidly toss falling items into the right basket to build vocabulary.
+- **Build-a-Book (Cloze Stories):** A tiny 3-sentence picture book has one blank word per page. Pick from 3 illustrated word chips to finish the sentence and hear the page read back with your choice.
+- **First / Last Sound Race:** A character runs toward a finish line by hopping only on bubbles that end with the target sound (e.g., *"Ends with /t/: cat, dog, hat, sun"*).
+- **Preposition Hide-and-Seek:** A mischievous mouse hides *under* the chair, *behind* the lamp, *between* the books, or *on top of* the box. A voice reads the positional word and the kid taps where to look.
+- **Whispering Word Search:** A tiny `4x4` or `5x5` grid hides just 2–3 short, horizontal/vertical words with picture hints on the side. Highlight letters in a row to circle the word.
+
+### More Science, Nature & World
+- **Sink or Float Tub:** Drop everyday items (a rubber duck, a key, a sponge, a stone) into a bathtub. Guess *sink* or *float* first, then watch the splash and physics settle.
+- **Animal Habitat Match:** Drag animals (penguin, camel, frog, squirrel) into the right biome (ice floe, desert, pond, forest). Wrong drops trigger a gentle, funny shiver/sweat animation and a hint.
+- **Day & Night Routine:** A spinning dial switches between morning, afternoon, evening, and night. Drag activities (brushing teeth, eating lunch, stargazing, waking up) onto the right part of the day.
+- **Weather Wardrobe:** Look out the window to see rain, snow, blistering sun, or strong wind. Dress a character in appropriate clothes (rainboots, mittens, sunglasses) before they step outside.
+- **Food Chain Stack:** Build a simple 3-layer stack showing who eats what (e.g., *grass → rabbit → fox*, or *sun → flower → bee*) to watch energy pulse up the chain.
+- **Recycle Factory:** Trash slides down a belt toward three bins (paper, glass/plastic, compost). Sort items into the right bin to power a small town windmill or garden.
+- **Color Mixing Cauldron:** Drop two primary paint blobs (red + yellow, blue + yellow, red + blue) into a mixing bowl, stir with a finger/mouse, and discover the resulting color before matching a target swatch.
+- **Lifecycle Spinner:** Spin a circular wheel to step an organism through its stages (*egg → caterpillar → chrysalis → butterfly*, or *acorn → sapling → oak tree*).
+
+### More Logic, Spatial & Early Coding
+- **Pipe Plumber:** Water wants to flow from a tank to a thirsty flower. Tap curved and straight pipe tiles to rotate them until there's one unbroken path.
+- **Mirror Symmetry Painter:** A grid is split down the middle with a dotted mirror line. One side shows a simple pixel butterfly or rocket; paint the mirrored squares on the other side to complete it.
+- **Venn Diagram Picnic:** Two overlapping hoops represent two rules (e.g., *Red* and *Round*). Place a red square on the left, a blue ball on the right, and a **red ball** right in the overlapping middle.
+- **Tower of Order (Size Sorting):** Three to five nesting dolls, mushrooms, or Russian matryoshkas are scrambled. Line them up from shortest to tallest so they click into place and play an ascending xylophone scale.
+- **Traffic Jam Slide:** A tiny version of *Rush Hour* (just 3–4 blocks) on a `4x4` grid. Slide wooden logs or cars forward/backward to clear a path for the red fire truck to exit.
+- **Gear Train Builder:** A turning motor gear sits on the left and a spinning windmill flag on the right. Drag missing small and large gears into the pegboard gaps so they interlock and spin the flag.
+- **Condition Gate (Color + Shape):** A robot guard asks for *"A ticket that is BLUE **and** a TRIANGLE"* (or *"NOT red"*). Pick the valid shapes from a tray to open the castle drawbridge.
+
+### More Music, Creativity & Motor Skills
+- **Pitch Staircase:** Five monsters stand on stairs playing a 5-note scale. Listen to two notes and tap whether the second one went **higher** or **lower** (or arrange them from lowest to highest).
+- **Beat Kitchen:** A 4-beat looping drum machine with cute kitchen sounds (pot lid, whisk, spoon, clap). Tap squares to build a rhythm and copy a simple 1-bar pattern shown by a chef.
+- **Dot-to-Dot Constellation:** A starry night sky hides numbered dots (`1–10` or `1–20`). Connect them in order to reveal a glowing animal constellation that animates once finished.
+- **Tangram Animal Studio:** Seven simple geometric pieces snap softly near a faint animal outline (cat, swan, boat). Flip or rotate pieces to bring the picture to life.
+- **Emotion Mirror:** A short mini-scenario plays (*"Sam dropped his ice cream"* or *"Mia opened a surprise gift"*). Pick the matching facial expression (*happy, sad, surprised, angry*) and hear the emotion named.
+- **Slow-and-Steady Maze:** Guide a snail or ladybug along a winding garden path without bumping the hedges. Rewards smooth mouse/touch control without punishing timers.
+
+### Even More Math & Numeracy
+- **Ten-Frame Fireflies:** A glowing jar holds a `2x5` grid of slots. Tap to catch fireflies until the frame matches the target number, then group two jars to introduce teens (`10 + 4`).
+- **Coin Piggy Bank:** A piggy bank shows a price tag (e.g., `10` kr or `5` units). Drag coins of different denominations into the slot until the total hits the target without going over.
+- **Skip-Count Hopscotch:** Chalk squares on a playground skip by `2s`, `5s`, or `10s` (`2, 4, __, 8, 10`). Hop along the painted numbers and tap the missing chalk mark.
+- **Subitizing Flashcards:** A tray of dots appears for 1.5 seconds in dice, domino, or random clusters. Tap the matching numeral before the tray flips—builds instant quantity sense without counting one by one.
+- **Before & After Train:** A locomotive shows a number (`7`), and the caboose is empty. Drag the `6` car in front and the `8` car behind to couple the train.
+- **More, Less, Same Scales:** Two baskets of fruit sit beside a comparison dial (`<`, `=`, `>`). Pick the symbol showing which basket wins—or drag apples until both sides are equal.
+- **Fraction Bakery:** Display cases show pies cut into halves, thirds, or quarters with a few slices sold. Match the order card (`"1/2 left"`, `"3/4 left"`) to the right tray.
+- **Measurement Ribbon:** Cut a virtual ribbon to match a sticker bar (e.g., `"as long as 4 shoes"`). Stretch or trim it with scissors until the ends align.
+- **Doubles Mirror:** Hold a magic mirror next to a row of beads (`3` beads on the left → `3` mirrored on the right) to reveal `3 + 3 = 6` as a visual shortcut.
+- **Number Bond Pebbles:** A pebble sits in a top circle while two circles below hold parts. Drag stones between the bottom circles to find every way to split `8`.
+
+### Even More Reading, Phonics & Language
+- **Beginning Blend Cannon:** A cannon has launch pads labeled `bl`, `st`, `tr`, `cr`. Load the right blend to fire a word-ball (`_op`, `_ee`, `_ab`) into a matching target crate.
+- **Digraph Detective:** A magnifying glass scans pictures (`ship`, `cheese`, `thumb`, `whale`). Drag the `sh`, `ch`, `th`, or `wh` lens over the word to reveal the hidden sound.
+- **Same-Sound Picnic:** A blanket holds four items; three share a vowel or ending sound and one doesn't. Tap the picnic spoiler to clear the blanket.
+- **Sentence Scramble:** Four illustrated word cards sit jumbled below a picture (`reads`, `The`, `a book`, `girl`). Tap or drag them into left-to-right order and hear the sentence spoken.
+- **Sight-Word Stepping Stones:** Cross a pond by tapping high-frequency words (`the`, `and`, `can`, `look`) as the narrator calls them—no picture crutches, pure recognition speed.
+- **Plural / Singular Workshop:** A machine has a `1` lever and a `2+` lever. Pull the lever to morph `cat → cats`, `bus → buses`, or `mouse → mice` while the illustration multiplies.
+- **Action Verb Charades:** Animated silhouettes jump, climb, sniff, balance, or wave. Match the verb card to the motion, then swap the verb to change the animation.
+- **Label the Room:** Drag word stickers (`door`, `lamp`, `rug`, `window`) onto hotspots in a cozy bedroom diagram, with optional audio hints for early readers.
+- **Punctuation Postman:** Deliver envelopes stamped with `.`, `?`, or `!` to mailboxes beside sentences (*"Where is my hat"*, *"What a big cake"*, *"The dog naps"*).
+
+### Even More Science, Nature & World
+- **Seed-to-Sprout Greenhouse:** Water, sunlight, and soil gauges sit next to a pot. Keep all three in the happy zone over a few days so the plant grows without wilting or drowning.
+- **Magnet Tester:** Touch a bar magnet to a tray of spoons, coins, feathers, corks, and nails. Sort items into **attracted** and **not attracted** bins.
+- **Shadow Length Sundial:** Move the sun across the sky from dawn to dusk and watch a tree's shadow stretch, shrink, and flip sides. Match a target shadow angle.
+- **Volcano / Fizz Lab:** Mix baking-soda-style powders and color drops in a beaker to trigger safe, colorful foam eruptions and learn cause-and-effect states.
+- **Camouflage Spotter:** A stick insect, leaf frog, or snow hare blends into bark, leaves, or snow. Tap to reveal it and learn *why* that coloration helps.
+- **Footprint Tracker:** Match paw prints, hooves, webbed feet, and bird tracks in mud to the animal that walked past.
+- **Solar System Builder:** Drag planets into orbit rings in order from the sun, adjusting relative size/temperature cues without overwhelming tables.
+- **Sink-Drain Water Lock:** Open and close sluice gates along a canal to raise a boat to the next water level—an intuitive intro to engineering and volume.
+- **Season Tree:** Drag spring blossoms, summer leaves, autumn colors, and bare winter branches onto the same oak tree to match a month or holiday clue.
+
+### Even More Logic, Spatial & Early Coding
+- **Function Machine (Input → Output):** Drop a number or shape into a hopper (`in: 2`), watch gears clunk, and see what pops out (`out: 4`). Guess the hidden rule (`+2`, `x2`, or `color swap`).
+- **Grid Coordinate Treasure:** A `4x4` pirate map labels rows `A–D` and columns `1–4`. Dig at `B3` to uncover clues and follow the trail to the chest.
+- **Pathway Bridge Builder:** A ravine has gaps of different widths. Pick plank lengths (`1`, `2`, `3`) and lay them end-to-end to span the chasm safely.
+- **Boolean Filter Belt:** Two gates sit in series on a factory line (`Small` → `Yellow`). Predict which toys make it to the packing crate at the end.
+- **Sequence Copycat (Simon):** Four colored lanterns pulse in a growing melody. Repeat the exact sequence—starting at 2 steps and climbing gently.
+- **Nonogram Mini (Picross Lite):** A `5x5` grid shows row/column counts at the edges. Fill squares logically to uncover a simple icon (heart, cup, anchor).
+- **Order-of-Operations Sandwich:** Build a burger from a recipe card where **order matters** (e.g., *toast bun → spread jam → add cheese → slice* vs. *flipping* a step that ruins the stack).
+- **Spot the Difference Cozy:** Two nearly identical cottage scenes have 3–5 subtle swaps (missing chimney, flipped flag, extra mushroom). Tap each difference to highlight it.
+
+### Even More Music, Creativity & Motor Skills
+- **Xylophone Tune Maker:** Tap color-coded bars to play *Twinkle* or *Mary Had a Little Lamb* using glowing guide dots—then switch to free play.
+- **Tempo Runner:** A character jogs to a steady drumbeat. Tap **slower**, **steady**, or **faster** controls to keep the runner synced with the metronome.
+- **Instrument Spotter:** Hear a solo pluck, blow, or tap (guitar, flute, drum, piano) and pick the instrument family that made it.
+- **Sticker Scene Builder:** Open-ended sandbox with reusable stickers, backgrounds, and a stamp tool—great as a cool-down card at the end of a session.
+- **Line-Width Painter:** Paint a simple drawing using only thick, medium, or thin strokes to feel how brush weight changes readability.
+- **Call-and-Response Chant:** A friendly parrot sings a short 2-bar rhythmic motif; tap a single button on the beat to echo it back.
+- **Origami Fold Steps:** 3-step animated paper folds (square → triangle → boat/hat). Tap through each fold to watch the crease lines snap into place.
+
+### Social-Emotional, Life Skills & Daily Routines
+- **Sharing Fairly:** Three kids want to share cookies, crayons, or swings. Drag items until everyone has an equal share—or negotiate a turn order.
+- **Calm-Down Bubble Breather:** Inhale as a bubble expands for 3–4 seconds, hold briefly, and pop/exhale as it shrinks—useful between high-energy mini-games.
+- **Body Clue Detective:** A character has clenched fists, crossed arms, or drooping shoulders. Pick which feeling matches and suggest a helpful next step.
+- **Packing for the Trip:** A suitcase checklist for a beach weekend, camping trip, or grandma's visit. Pack essentials and spot silly extras (like a toaster).
+- **Table Manners / Turn Order:** Short comic dilemmas (*"Two kids grab the same ball"*) with 3 response choices—focus on positive, concrete actions rather than lecturing.
+- **Grocery List Match:** A picture list shows `2 apples, 1 milk, 3 bananas`. Fill the cart without grabbing extra items on the endcaps.
+
+### Dansk: Bogstaver, Lyd & Læsning
+- **Æ, Ø og Å-detektiven:** Tre monstre bor i hver sit hus mærket `Æ`, `Ø` og `Å`. Træk billeder ind i det rigtige hus efter deres første eller mellemste lyd (*æble*, *øje*, *ål*, *pære*, *sø*, *båd*).
+- **Blødt D eller Hårdt D?:** En robot siger et ord højt (*dør*, *mad*, *danse*, *båd*, *hund*). Vælg om `d`'et skal smides i **hårdt d**-kassen eller **blødt d**-kassen – en kæmpe hjælp til tidlig dansk læsning.
+- **Stumt D og Stumt H:** Små spøgelsesbogstaver gemmer sig i ord som *hund*, *mand*, *hval*, *hjem* og *hvem*. Tap på det bogstav, som man ikke kan høre, så det bliver gennemsigtigt og fniser.
+- **Sammensatte ord-værkstedet:** Dansk elsker sammensatte ord! Kombiner to billedebrikker på et samlebånd (*sol* + *briller*, *regn* + *jakke*, *tand* + *børste*, *fod* + *bold*, *sne* + *mand*), og se det nye billede blive til.
+- **Lang eller kort vokal?:** En bil kører over en lang bro eller en kort bump-vej, når ordet læses højt (*mose* vs. *mosse*, *kage* vs. *kat*, *sol* vs. *sok*). Vælg om vokal-lyden er lang eller kort.
+- **En eller Et? (Kønssortering):** To postkasser står klar: en blå til **en** (*en kat, en bold, en bil*) og en rød til **et** (*et hus, et æble, et træ*). Træk ordet i den rigtige kasse, og hør hele udtrykket læst højt.
+- **Konsonantklynge-raketten:** Mange danske børn snubler over starten af ord som *skr-*, *str-*, *sp-*, *kn-* og *fr-*. Saml startlyden på raketten (*fr* + *ø*, *sk* + *o*, *st* + *ol*), så den kan lette.
+- **Flertal-maskinen:** Træk i håndtaget for at skifte mellem `1` og `flere` (*en ko → flere køer*, *et hus → flere huse*, *en and → flere ænder*, *en fod → flere fødder*). Viser både stavning og ændring i vokal.
+- **Rim-floden (danske rim):** Trædesten i en å har ord og billeder (*kat, hat, nat, bil*). Kun de sten, der rimer på det oplæste ord, bliver liggende; de andre plasker blidt.
+- **Vokal-skifte (Københaveri/lydleg):** Et kort ord mangler vokalen (*k_t*, *b_l*, *s_l*). Prøv at trække `a`, `e`, `i`, `o`, `u`, `y`, `æ`, `ø`, `å` ind én ad gangen og hør, hvordan ordet (og billedet!) ændrer sig.
+- **Læse-stigen (Lix-let):** Start med 2-bogstavsord (*is, øl, ål, so, ko*), videre til lydrette 3-bogstavsord (*sol, kat, bil, mus, hat*) og derefter små sætninger (*"En kat sad i en sol"*). Børnene bygger bogstaveligt talt trin for trin op til et slot.
+- **Stavelse-trommen:** Slå på en tromme én gang for hver stavelse i et dansk ord (*ka-ka-o*, *e-le-fant*, *skil-te-vag-ter*, *is*). Trommerne lyser op i takt.
+- **Tillægsord-trylleriet:** En neutral figur står på scenen. Tryk på ordkort som *stor*, *lille*, *glad*, *våd*, *stribet*, *hurtig*, så figuren øjeblikkeligt ændrer sig til det, der står.
+- **Spørgsmålsord-skattejagt:** En detektiv mangler det rigtige `hv`-ord (*hvem*, *hvad*, *hvor*, *hvornår*, *hvorfor*). Match spørgsmålet med det rigtige svar (*"___ spiser bananen?" → "Aben!"*).
+
+### Matematik & Talforståelse (dansk kontekst)
+- **Danske mønter i kiosken:** Køb en is, et æble eller en ballon med rigtige danske mønter (`1 kr`, `2 kr`, `5 kr`, `10 kr`, `20 kr`). Træk mønter op på disken, indtil beløbet passer.
+- **Halv i og kvart i (Uret på dansk):** Øv den danske måde at sige klokken på (*"halv tre"* = 2:30, *"kvart over fire"* = 4:15, *"fem i fem"* = 4:55). Drej viseren, og se solen/månen flytte sig.
+- **Tier-vennernes bro:** To tal skal altid give `10` sammen for at bygge en bro (*3 + 7*, *4 + 6*, *1 + 9*). Et klassisk dansk indskolingsgreb pakket ind som et hurtigt puslespil.
+- **Tælle op til 20 (med ti-stænger):** Brug "smørstænger"/tiere og enere til visuelt at vise, at `14` er én ti'er og fire enere – og at `12` og `21` ikke er det samme.
+- **Kort-spil / Højeste tal:** En simpel version af *krig* mod en sød robot. Vend et kort med et tal (eller en lille regnestykke), og tryk på det højeste.
+- **Del lige over (Halvering):** En kanin og en hund skal dele `6`, `8` eller `10` gulerødder fuldstændig ligeligt. En blid, visuel intro til division og lige/ulige tal.
+
+### Logik, Hverdag & Natur (på dansk)
+- **Årstider & Måneder-hjulet:** Drej et hjul gennem *forår, sommer, efterår, vinter*, og træk typiske danske ting på plads (*fastelavnsbolle, sommerferie/is, kastanjer, sne/jul*).
+- **Ugedage-toget:** Syv togvogne med *mandag* til *søndag* er blevet blandet sammen. Koble dem i den rigtige rækkefølge, og sæt små klistermærker på (f.eks. *lørdagsslik*, *børnehave/skole*).
+- **Trafiksikkerhed (På cykel og gåben):** Små kryds med fodgængerfelt, cykelsti og lyskurv. Vælg hvornår figuren må gå/cykle over, og hvor den skal kigge hen først.
+- **Affaldssortering (Danske piktogrammer):** En rigtig god hverdagsleg med danske sorteringskategorier (*Madaffald, Papir/Pap, Plast, Glas, Restaffald*). Træk tingen i den rigtige spand.
+- **Hvor bor dyret? (Dansk natur):** Sorter danske og kendte dyr i *Skoven* (ræv, egern, hjort), *Stranden/Havet* (sæl, krabbe, måge), *Bondegården* (ko, gris, høne) og *Haven* (pindsvin, snegl, mariehøne).
+- **Kodetegning (Stifinder):** Lær tidlig programmering uden tekst. Sæt pilekort (`Op`, `Ned`, `Venstre`, `Højre`) i rækkefølge for at få et egern hen til nødderne, uden at det rammer vandpytter.
+- **Mønster-kæden:** En perlekæde mangler de sidste 2–3 perler i et farve- eller formmønster. Træk de rigtige perler på snoren, så kæden kan lukkes.
+- **Hvem er størst/længst/tungest?:** Sammenlign tre kendte ting (f.eks. *et æble, en vandmelon, en vindrue*), og sæt dem i rækkefølge på en vægt eller en målepind.
