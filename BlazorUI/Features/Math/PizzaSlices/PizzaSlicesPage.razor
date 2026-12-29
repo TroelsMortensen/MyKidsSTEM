@@ -1,0 +1,21 @@
+@page "/math/pizza-slices"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="friends">
+        @foreach (var friend in _friends)
+        {
+            <span class="friend">@friend<span class="slice">@if (Locked) {<span class="pop-in">🍕</span>}</span></span>
+        }
+    </div>
+
+    <div class="pizzas" @key="_play">
+        @for (var i = 0; i < _pizzas.Length; i++)
+        {
+            var pizza = _pizzas[i];
+            var key = i.ToString();
+            <button type="button" class="pizza @StateClass(key, IsFair(pizza))" @onclick="() => PickAsync(pizza, key)"
+                    aria-label="@($"Pizza med {pizza.Length} stykker")"><PizzaArt Slicing="pizza" Turn="_turns[i]"/></button>
+        }
+    </div>
+</GameFrame>

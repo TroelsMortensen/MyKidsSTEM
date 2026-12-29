@@ -1,0 +1,27 @@
+@page "/shapes/fitting-piece"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <svg class="puzzle" viewBox="-4 -4 208 108" @key="_play" aria-hidden="true">
+        <g transform="translate(100 0)">
+            <path d="@(ShowHint ? _answer.RightPiece : "M4 8 H92 V92 H4")" class="empty"/>
+        </g>
+        @if (Locked)
+        {
+            <g transform="translate(100 0)"><path d="@_answer.RightPiece" class="right joined"/></g>
+        }
+        <path d="@_answer.LeftPiece" class="left"/>
+    </svg>
+
+    <div class="choices">
+        @for (var i = 0; i < _options.Length; i++)
+        {
+            var option = _options[i];
+            var key = i.ToString();
+            <button type="button" class="choice piece @StateClass(key, option == _answer)" @onclick="() => PickAsync(option, key)"
+                    aria-label="@($"Brik {i + 1}")">
+                <svg viewBox="-28 -6 134 112" aria-hidden="true"><path d="@option.RightPiece" class="right"/></svg>
+            </button>
+        }
+    </div>
+</GameFrame>

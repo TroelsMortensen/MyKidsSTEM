@@ -1,0 +1,38 @@
+@page "/logic/traffic-jam"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="lot"><DrawSurface @key="_play" Class="park" Width="@(_park.Size * Square + Exit)" Height="@(_park.Size * Square)" OnDraw="DriveAsync" Label="Parkeringsplads">
+        <rect width="@(_park.Size * Square)" height="@(_park.Size * Square)" rx="16" fill="#7d879b"/>
+        <rect x="@(_park.Size * Square - 20)" y="@(_park.Engine.Lane * Square + 4)" width="@(Exit + 20)" height="@(Square - 8)" fill="#7d879b"/>
+        <path d="M@(_park.Size * Square + 24) @(_park.Engine.Lane * Square + 30) l26 20 l-26 20" class="way"/>
+        @for (var i = 1; i < _park.Size; i++)
+        {
+            <path d="M@(i * Square) 8 V@(_park.Size * Square - 8) M8 @(i * Square) H@(_park.Size * Square - 8)" class="lines"/>
+        }
+
+        @foreach (var car in _park.Cars)
+        {
+            var (x, y) = Position(car);
+            var length = car.Length * Square;
+            <g class="@CarClass(car)" style="transform:translate(@(x)px,@(y)px)" @key="car.Id">
+                @* Drawn driving to the right. A car that drives up and down is turned and moved back into place. *@
+                <g transform="@(car.Horizontal ? "" : $"translate({Square} 0) rotate(90)")">
+                    <rect x="8" y="14" width="@(length - 16)" height="72" rx="20" fill="@Colour(car)" class="body"/>
+                    @if (car == _park.Engine)
+                    {
+                        <path d="M26 38 H124 M26 62 H124 M42 38 V62 M62 38 V62 M82 38 V62 M102 38 V62" class="ladder"/>
+                        <circle cx="140" cy="50" r="10" fill="#3f9bf0"/>
+                    }
+                    else
+                    {
+                        <rect x="40" y="24" width="@(length - 92)" height="52" rx="12" fill="#fff" opacity=".35"/>
+                    }
+                    <rect x="@(length - 44)" y="24" width="18" height="52" rx="7" fill="#d5efff"/>
+                    <circle cx="@(length - 13)" cy="28" r="6" fill="#fff3a8"/>
+                    <circle cx="@(length - 13)" cy="72" r="6" fill="#fff3a8"/>
+                </g>
+            </g>
+        }
+    </DrawSurface></div>
+</GameFrame>

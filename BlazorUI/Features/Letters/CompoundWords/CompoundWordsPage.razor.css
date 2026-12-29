@@ -1,0 +1,8 @@
+.sum { --part: clamp(6.4rem, min(30vh, 17vw), 15rem); display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 1.6vw, 1.4rem); }
+.part { display: grid; place-items: center; width: var(--part); height: var(--part); border-radius: 2.2rem; background: #fff; border: 6px solid #fff; font-size: calc(var(--part) * .64); line-height: 1; }
+.missing { background: rgb(255 255 255 / .6); border: 6px dashed var(--c2); color: var(--c2); font-weight: 700; }
+.whole { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffe0ee); border-color: var(--c1); }
+.whole:active { scale: .96; }
+.sign { font-size: clamp(2.6rem, 9vh, 4.6rem); font-weight: 700; line-height: 1; }
+
+.choices { --choice: clamp(6rem, 24vh, 11rem); }

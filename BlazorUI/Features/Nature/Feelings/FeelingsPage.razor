@@ -1,0 +1,17 @@
+@page "/nature/feelings"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="story" @onclick="SayPromptAsync" aria-label="Hør historien igen">
+        <span class="child">@(Locked ? _answer.Glyph : "❔")</span>
+        <span class="event pop-in" @key="_story">@_story.Glyph</span>
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.Name, option == _answer)" @onclick="() => PickAsync(option)"
+                    aria-label="@option.Name">@option.Glyph</button>
+        }
+    </div>
+</GameFrame>

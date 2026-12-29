@@ -182,7 +182,7 @@ flowchart TD
 | `GameFrame` | Every game. Speaker, round stars, mascot, caption, confetti, reward, turn-the-tablet cover. |
 | `AudioService` + `js/audio.js` | Speech and sounds. Effects and instruments are generated; there are no audio files. |
 | `DragArea` + `js/drag.js` | Anything the child drags. A tap, then a tap on the target, always works too. |
-| `DrawSurface` + `js/draw.js` | The child traces or draws on an SVG, as in *Skriv bogstaver*, *Labyrint*, *Prik til prik* and *Tegn selv*. |
+| `DrawSurface` + `js/draw.js` | The child traces or draws on an SVG, as in *Skriv bogstaver*, *Labyrint*, *Prik til prik*, *Tegn selv* and *Trafikprop*. |
 | `ProgressStore` | Reading or recording stars, stickers and the sound setting. |
 | `GameCatalog` | The list of subjects and games. The home page is built from it. |
 | `Danish` | Spoken number words, letter names and praise. |

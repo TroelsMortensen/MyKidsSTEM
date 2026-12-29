@@ -1,0 +1,18 @@
+.scene { --scene: min(48vh, 48vw, 34rem); position: relative; width: min(94vw, 62rem); height: var(--scene); border-radius: 2rem; border: 8px solid #fff; background: #a6e08c; overflow: hidden; line-height: 1; }
+
+.home { position: absolute; top: 1%; left: 50%; translate: -50% 0; font-size: calc(var(--scene) * .24); }
+
+.road { position: absolute; top: 28%; left: 0; right: 0; height: 40%; background: #7d879b; border-block: .5rem solid #cfd6e2; }
+.zebra { position: absolute; inset: 0; margin: auto; width: calc(var(--scene) * .5); background: repeating-linear-gradient(90deg, #fff 0 12.5%, transparent 12.5% 25%); }
+.car { position: absolute; top: 12%; left: 0; font-size: calc(var(--scene) * .28); animation: drive 1.9s linear both; }
+
+.child { position: absolute; z-index: 2; left: 50%; top: 73%; translate: -50% 0; font-size: calc(var(--scene) * .23); transition: top 1.4s linear; }
+.across { top: 6%; }
+
+.light { position: absolute; z-index: 1; left: calc(50% + var(--scene) * .32); bottom: 3%; display: grid; gap: .4rem; padding: .5rem; border-radius: 1.2rem; background: #2e2747; }
+.lamp { display: block; width: calc(var(--scene) * .12); height: calc(var(--scene) * .12); border-radius: 50%; background: #5a5275; }
+.red { background: #ff4d4d; box-shadow: 0 0 1rem #ff4d4d; }
+.green { background: #3ee07a; box-shadow: 0 0 1rem #3ee07a; }
+
+/* Emoji cars face left, so they drive to the left. */
+@keyframes drive { from { transform: translateX(min(94vw, 62rem)); } to { transform: translateX(-120%); } }

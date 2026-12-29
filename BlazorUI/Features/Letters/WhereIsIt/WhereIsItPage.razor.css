@@ -1,0 +1,3 @@
+.pictures { --picture: min(58vh, calc(86vw / var(--count) - 3.4rem), 26rem); display: flex; justify-content: center; gap: clamp(.8rem, 2vw, 2rem); }
+.picture { padding: .6rem; border-radius: 2rem; background: #fff; border: 6px solid var(--c1); box-shadow: 0 .5rem 0 var(--c2); }
+.picture:active { transform: translateY(.35rem); box-shadow: 0 .15rem 0 var(--c2); }

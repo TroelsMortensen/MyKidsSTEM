@@ -1,0 +1,30 @@
+@page "/logic/treasure-map"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="map" style="--size:@_columns.Length" @key="_play">
+        <span></span>
+        @for (var i = 0; i < _columns.Length; i++)
+        {
+            <span class="@(ShowHint && i == _treasure.Column ? "head lit" : "head")">@_columns[i].Sign</span>
+        }
+
+        @for (var r = 0; r < _rows.Length; r++)
+        {
+            var row = r;
+            <span class="@(ShowHint && row == _treasure.Row ? "head lit" : "head")">@_rows[row].Sign</span>
+            @for (var c = 0; c < _columns.Length; c++)
+            {
+                var place = (Row: row, Column: c);
+                var found = Locked && place == _treasure;
+                <button type="button" @onclick="() => DigAsync(place)" aria-label="@($"{_columns[c].Sign} {_rows[row].Sign}")"
+                        class="square @(_dug.Contains(place) ? "dug" : "") @(ShowHint && (row == _treasure.Row || c == _treasure.Column) ? "lit" : "") @StateClass(Key(place), place == _treasure)">
+                    @if (found)
+                    {
+                        <span class="pop-in">💎</span>
+                    }
+                </button>
+            }
+        }
+    </div>
+</GameFrame>

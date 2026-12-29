@@ -1,0 +1,34 @@
+@page "/math/mystery-box"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="scene" @onclick="PourAsync" aria-label="Se kuglerne falde igen">
+        <span class="air">
+            @if (_falling > 0)
+            {
+                <span class="ball falling" @key="_falling" style="--ball:@Colour(_falling - 1)"></span>
+            }
+        </span>
+        <span class="@(Locked || ShowHint ? "box open" : "box")">
+            @if (Locked || ShowHint)
+            {
+                @for (var i = 0; i < Total; i++)
+                {
+                    <span class="ball pop-in" style="--ball:@Colour(i);animation-delay:@(i * 90)ms"></span>
+                }
+            }
+            else
+            {
+                <span class="mark">?</span>
+            }
+        </span>
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == Total)" disabled="@_pouring"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

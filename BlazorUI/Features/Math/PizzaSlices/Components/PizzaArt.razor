@@ -1,0 +1,12 @@
+<svg viewBox="0 0 200 200" width="100%" style="display:block" aria-hidden="true">
+    <circle cx="100" cy="100" r="97" fill="#c9803a"/>
+    <circle cx="100" cy="100" r="86" fill="#fff6df"/>
+    @foreach (var path in Slices())
+    {
+        <path d="@path" fill="#ffc93f" stroke="#fff6df" stroke-width="7" stroke-linejoin="round"/>
+    }
+    @foreach (var (x, y) in Toppings())
+    {
+        <circle cx="@x" cy="@y" r="10" fill="#e8434f"/>
+    }
+</svg>

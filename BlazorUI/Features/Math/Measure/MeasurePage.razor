@@ -1,0 +1,23 @@
+@page "/math/measure"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="AddAsync">
+        <div class="bench" style="--length:@_length">
+            <div class="thing"><LongThing Kind="@_kind" Length="_length"/></div>
+
+            <button type="button" class="track @StateClass("track", ShowHint && _blocks > _length)" data-drop="track" @onclick="TakeBackAsync"
+                    aria-label="@($"Du har lagt {_blocks} klodser. Tryk for at tage en væk")">
+                @for (var i = 0; i < int.Max(_blocks, ShowHint ? _length : 0); i++)
+                {
+                    <span class="@(i < _blocks ? "block pop-in" : "block ghost")" @key="i">@(ShowHint || Locked ? i + 1 : "")</span>
+                }
+            </button>
+        </div>
+
+        <div class="tools">
+            <button type="button" class="block supply" data-drag="block" data-tap-drop="track" aria-label="Læg en klods"></button>
+            <button type="button" class="check" disabled="@(_blocks == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

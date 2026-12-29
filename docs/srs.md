@@ -11,7 +11,7 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 ## Goals
 
 - Deliver short, enjoyable learning sessions in a browser, on a tablet held on its side.
-- Offer a large library of games across the six subjects. The library now has **64 games**.
+- Offer a large library of games across the six subjects. The library now has **84 games**.
 - Keep the child UI **symbol- and glyph-first**. Use Danish speech, and Danish text only where words are necessary.
 - Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md)).
 
@@ -38,14 +38,14 @@ The home page lists games from one place, `GameCatalog`. A tile shows an **emoji
 
 | Subject | Danish title | Games |
 |---------|--------------|------:|
-| Math | Tal | 18 |
-| Letters | Bogstaver | 11 |
-| Shapes and colours | Former og farver | 8 |
-| Logic | Tænk | 10 |
-| Nature | Natur | 9 |
-| Music | Musik | 8 |
+| Math | Tal | 22 |
+| Letters | Bogstaver | 16 |
+| Shapes and colours | Former og farver | 10 |
+| Logic | Tænk | 13 |
+| Nature | Natur | 13 |
+| Music | Musik | 10 |
 
-Unbuilt ideas are at the bottom of [GameIdeas.md](GameIdeas.md).
+More ideas, and which of them are covered, are at the bottom of [GameIdeas.md](GameIdeas.md).
 
 ## Tech stack
 
@@ -80,7 +80,7 @@ Every screen keeps the same slim top bar: home, the sticker book, and sound on o
 6. Finishing the last round gives one star for that game, up to three, and the next sticker. When the sticker book is full, the reward is a trophy.
 7. The reward screen offers play again, or home.
 
-Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* never counts a mistake, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv* and *Lav en sang* have no wrong answers. *Tegn selv* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing and the song are not saved.
+Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* and *Lydvendespil* never count a mistake, *Vandrøret* and *Trafikprop* have no wrong moves and show a hint after many moves instead, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv* and *Lav en sang* have no wrong answers. *Tegn selv* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing and the song are not saved.
 
 ## UX principles
 
@@ -92,7 +92,7 @@ Some games have nothing to get wrong, so the wobble and the hint do not apply: *
 - **Wrong answer:** a gentle wobble, then try again. After two misses the game shows a hint. Unlimited tries.
 - **Finished game:** one star for that game (three at most) and a new sticker for the sticker book. The book holds 60 stickers.
 - **Speech:** instructions are spoken in Danish. If sound is off, or the device has no Danish voice, the line is shown as text so a grown-up can read it aloud.
-- *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?* and *Lav en sang* need sound. With sound off they show a button that turns it on.
+- *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?*, *Lav en sang*, *Op eller ned?* and *Lydvendespil* need sound. With sound off they show a button that turns it on.
 - Browsers block sound until the first touch. A game opened by its address stays quiet until then, and then the instruction is spoken.
 
 ## Progress
@@ -216,6 +216,21 @@ Grow the library from 49 to 64 games with ways of playing it did not have yet. H
 - [x] Nature (+3): *Hvem spiser hvad?*, *Min krop*, *Sorter skrald*
 - [x] Music (+3): *Lav en sang*, *Bank, bank!*, *Hurtig eller langsom?*
 - [ ] Test the new games on the real Android tablet
+
+### Task 10 — Games from the idea list
+
+Go through the collected ideas in [GameIdeas.md](GameIdeas.md), find out which are already covered, and build a selection of the rest.
+
+**Expected result:** 20 more games, 84 in all, and a mark at every idea that is covered or partly covered.
+
+- [x] Compare every idea with the built games and mark it in GameIdeas.md
+- [x] Math: *Den hemmelige kasse*, *Hvor lang er den?*, *Del pizzaen*, *Hvad er klokken?*
+- [x] Letters: *Æ, Ø eller Å?*, *En eller et?*, *Sæt ord sammen*, *Hvor er musen?*, *Skøre sætninger*
+- [x] Shapes: *Hvilken brik passer?*, *Mal efter tal*
+- [x] Logic: *Vandrøret*, *Trafikprop*, *Skattekortet*
+- [x] Nature: *Årstiderne*, *Hvem gik her?*, *Hvordan har de det?*, *Over vejen*
+- [x] Music: *Op eller ned?*, *Lydvendespil*
+- [ ] Try the new games on the real Android tablet, with sound
 
 ## Later / parked
 

@@ -1,0 +1,24 @@
+@page "/letters/silly-sentences"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="stage-picture" @onclick="SayPromptAsync" aria-label="Hør sætningen igen">
+        <span class="where">@(_found[2] ? _answer[2].Glyph : "")</span>
+        <span class="who">@(_found[0] ? _answer[0].Glyph : "❓")</span>
+        <span class="what">@(_found[1] ? _answer[1].Glyph : "")</span>
+    </button>
+
+    <div class="reels" @key="_play">
+        @for (var i = 0; i < _reels.Length; i++)
+        {
+            var reel = i;
+            <div class="reel">
+                @foreach (var part in _reels[reel])
+                {
+                    <button type="button" aria-label="@part.Text" @onclick="() => PickAsync(reel, part)"
+                            class="part @(_found[reel] ? part == _answer[reel] ? "found" : "faded" : "") @StateClass(part.Text, part == _answer[reel] && (Locked || !_found[reel]))">@part.Glyph</button>
+                }
+            </div>
+        }
+    </div>
+</GameFrame>

@@ -1,0 +1,12 @@
+.tune { display: flex; align-items: flex-end; justify-content: center; gap: 4%; width: clamp(11rem, 48vh, 23rem); height: clamp(11rem, 48vh, 23rem); padding: 1.4rem; border-radius: 2.4rem; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 .5rem 0 var(--c3); font-size: clamp(5rem, 24vh, 12rem); line-height: 1; }
+.tune:active { transform: translateY(.3rem); }
+.note { align-self: center; }
+.ringing .note { animation: bob .46s ease-in-out infinite; }
+
+.bar { width: 16%; border-radius: .8rem; background: rgb(255 255 255 / .55); }
+.sounding { background: #fff; }
+
+.choices { --choice: clamp(8rem, min(36vh, 19vw), 17rem); }
+.choice svg { width: 82%; }
+.stairs { fill: #ffd0c7; stroke: var(--c2); stroke-width: 4; stroke-linejoin: round; }
+.arrow { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }

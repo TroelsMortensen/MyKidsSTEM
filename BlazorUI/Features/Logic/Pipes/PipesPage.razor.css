@@ -1,0 +1,16 @@
+.garden { --tile: min(calc(65vh / var(--rows)), calc(88vw / (var(--columns) + 2)), 24vh, 12rem); display: grid; grid-template-columns: repeat(calc(var(--columns) + 2), var(--tile)); grid-template-rows: repeat(var(--rows), var(--tile)); }
+
+.end { display: grid; place-items: center; font-size: calc(var(--tile) * .66); line-height: 1; }
+.bloom { animation: cheer .6s ease-out; font-size: calc(var(--tile) * .84); }
+
+.tile, .soil { background: #c9955f; border: 2px solid #b27f4a; }
+.tile { position: relative; padding: 0; overflow: hidden; background: #dcab76; }
+.tile.hint-glow { z-index: 1; overflow: visible; }
+
+.pipe { display: block; width: 100%; height: 100%; transition: rotate .22s ease-out; }
+.wall, .water { fill: none; }
+.wall { stroke: #6d7890; stroke-width: 40; }
+.water { stroke: #eef2f8; stroke-width: 24; transition: stroke .25s; }
+.wet .water { stroke: #2f98ea; }
+
+@keyframes cheer { 0% { scale: .4; } 60% { scale: 1.2; } 100% { scale: 1; } }

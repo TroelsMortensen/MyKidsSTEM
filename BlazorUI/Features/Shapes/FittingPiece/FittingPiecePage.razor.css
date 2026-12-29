@@ -1,0 +1,10 @@
+.puzzle { flex: none; width: min(44vw, 118vh, 44rem); overflow: visible; }
+.left { fill: #ffb84d; stroke: #fff; stroke-width: 2; }
+.right { fill: #4fb3ff; stroke: #fff; stroke-width: 2; }
+.empty { fill: rgb(255 255 255 / .35); stroke: #8a63f0; stroke-width: 2; stroke-dasharray: 6 5; }
+.joined { animation: join .5s ease-out; }
+
+.choices { --choice: clamp(6rem, min(26vh, 12.5vw), 13rem); }
+.piece svg { width: 92%; overflow: visible; }
+
+@keyframes join { from { transform: translateX(40px); opacity: 0; } }

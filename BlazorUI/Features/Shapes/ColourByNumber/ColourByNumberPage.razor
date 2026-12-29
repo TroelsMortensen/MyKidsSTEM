@@ -1,0 +1,31 @@
+@page "/shapes/colour-by-number"
+@using BlazorUI.Features.Shapes.ColourByNumber.Models
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="studio" @key="_play">
+        <svg class="picture" viewBox="0 0 300 200" role="img" aria-label="@_picture.Name">
+            @for (var i = 0; i < _picture.Regions.Length; i++)
+            {
+                var index = i;
+                var region = _picture.Regions[index];
+                <g class="@(ShowHint && index == NextRegion ? "region next" : "region")" @onclick="() => PaintAsync(index)">
+                    <path d="@region.Path" fill="@(_painted[index] ? Colouring.Paints[region.Paint].Colour : "#fff")"/>
+                    @if (!_painted[index])
+                    {
+                        <foreignObject x="@(region.X - 15)" y="@(region.Y - 15)" width="30" height="30"><div class="number">@region.Paint</div></foreignObject>
+                    }
+                </g>
+            }
+        </svg>
+
+        <div class="jars">
+            @foreach (var number in _picture.Numbers)
+            {
+                var (name, colour) = Colouring.Paints[number];
+                <button type="button" class="jar @(number == _paint ? "chosen" : "") @StateClass(number.ToString(), !Locked && NextRegion >= 0 && number == _picture.Regions[NextRegion].Paint)"
+                        style="--paint:@colour" @onclick="() => ChooseAsync(number)" aria-label="@($"{number}: {name}")">@number</button>
+            }
+        </div>
+    </div>
+</GameFrame>

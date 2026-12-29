@@ -1,0 +1,5 @@
+.snow { display: flex; align-items: center; justify-content: center; gap: 1.4rem; width: min(94vw, 62rem); height: clamp(11rem, 36vh, 20rem); padding: 0 1.6rem; border-radius: 2.4rem; background: linear-gradient(#f4faff, #fff); border: 6px solid #fff; box-shadow: 0 .6rem 0 #c9dcec; }
+.trail { width: min(66vw, 112vh, 44rem); }
+.walker { font-size: clamp(5rem, 24vh, 12rem); line-height: 1; }
+
+.choices { --choice: clamp(6rem, min(26vh, 17vw), 12rem); }

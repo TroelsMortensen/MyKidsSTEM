@@ -1,0 +1,30 @@
+@page "/math/clock"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="clock">
+        <span class="hand minute" aria-hidden="true"></span>
+        <span class="hand hour" style="rotate:@(_hand * 30)deg" aria-hidden="true"></span>
+        <span class="pin" aria-hidden="true"></span>
+        @for (var i = 1; i <= 12; i++)
+        {
+            var hour = i;
+            var (x, y) = Places[hour - 1];
+            <button type="button" class="number @(Setting ? StateClass(hour.ToString(), hour == _hour) : "")" disabled="@(!Setting)"
+                    style="left:@(x)%;top:@(y)%" @onclick="() => SetAsync(hour)">@hour</button>
+        }
+    </div>
+
+    <div class="column">
+        <span class="moment pop-in" @key="_glyph" aria-hidden="true">@_glyph</span>
+        @if (!Setting)
+        {
+            <div class="choices">
+                @foreach (var option in _options)
+                {
+                    <button type="button" class="choice @StateClass(option.ToString(), option == _hour)" @onclick="() => ReadAsync(option)">@option</button>
+                }
+            </div>
+        }
+    </div>
+</GameFrame>

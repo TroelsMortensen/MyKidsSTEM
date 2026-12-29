@@ -1,0 +1,31 @@
+@page "/music/up-down"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <SoundNeeded/>
+
+        <button type="button" class="@(_playing ? "tune ringing" : "tune")" @onclick="PlayAsync" aria-label="Hør melodien igen">
+            @if (ShowHint || Locked)
+            {
+                @for (var i = 0; i < _notes.Length; i++)
+                {
+                    <span class="@(i == _sounding ? "bar sounding" : "bar")" style="height:@(20 + _notes[i] * 10)%"></span>
+                }
+            }
+            else
+            {
+                <span class="note">🎵</span>
+            }
+        </button>
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice @StateClass("up", _up)" @onclick="() => PickAsync(true)" aria-label="Op">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92 V74 H29 V56 H50 V38 H71 V20 H92 V92 Z" class="stairs"/><path d="M14 52 L50 14 M28 14 H50 V36" class="arrow"/></svg>
+        </button>
+        <button type="button" class="choice @StateClass("down", !_up)" @onclick="() => PickAsync(false)" aria-label="Ned">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M92 92 V74 H71 V56 H50 V38 H29 V20 H8 V92 Z" class="stairs"/><path d="M52 14 L88 52 M66 52 H88 V30" class="arrow"/></svg>
+        </button>
+    </div>
+</GameFrame>

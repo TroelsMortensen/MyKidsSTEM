@@ -1,0 +1,7 @@
+.map { --square: min(calc(55vh / (var(--size) + 1)), 13vw, 9rem); display: grid; grid-template-columns: repeat(calc(var(--size) + 1), var(--square)); grid-auto-rows: var(--square); gap: .45rem; padding: .9rem; border-radius: 1.6rem; background: #f3d9a4; border: 6px solid #c99b54; }
+
+.head { display: grid; place-items: center; border-radius: 1rem; font-size: calc(var(--square) * .62); font-weight: 700; line-height: 1; }
+.square { display: grid; place-items: center; border-radius: 1rem; background: #ffeec7; border: 4px dashed #dcb670; font-size: calc(var(--square) * .62); line-height: 1; }
+.square:active { scale: .94; }
+.dug { background: radial-gradient(#8a6233 45%, #ffeec7 48%); }
+.lit { background-color: #fff3a8; }

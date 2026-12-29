@@ -1,0 +1,20 @@
+@page "/letters/compound-words"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="sum" @key="_play">
+        <span class="@(_missingFirst ? "part missing" : "part")">@(_missingFirst && !Locked ? "?" : _word.First.Glyph)</span>
+        <span class="sign">+</span>
+        <span class="@(_missingFirst ? "part" : "part missing")">@(!_missingFirst && !Locked ? "?" : _word.Second.Glyph)</span>
+        <span class="sign">=</span>
+        <button type="button" class="part whole pop-in" @onclick="() => Audio.SpeakAsync(_word.Name)" aria-label="@_word.Name">@_word.Glyph</button>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.Name, option == Answer)" @onclick="() => PickAsync(option)"
+                    aria-label="@option.Name">@option.Glyph</button>
+        }
+    </div>
+</GameFrame>

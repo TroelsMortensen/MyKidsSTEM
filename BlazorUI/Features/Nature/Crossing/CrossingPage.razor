@@ -1,0 +1,25 @@
+@page "/nature/crossing"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="scene" @key="_play">
+        <span class="home" aria-hidden="true">🏠</span>
+        <div class="road">
+            <span class="zebra"></span>
+            @if (_car > 0)
+            {
+                <span class="car" @key="_car">@Cars[_car % Cars.Length]</span>
+            }
+        </div>
+        @if (HasLight)
+        {
+            <span class="@(ShowHint ? "light hint-glow" : "light")" aria-hidden="true">
+                <span class="@(_clear ? "lamp" : "lamp red")"></span>
+                <span class="@(_clear ? "lamp green" : "lamp")"></span>
+            </span>
+        }
+        <span class="@(_walking ? "child across" : "child")">👧</span>
+    </div>
+
+    <button type="button" class="check @StateClass("go", _clear)" @onclick="WalkAsync" aria-label="Gå over">🚶</button>
+</GameFrame>

@@ -1,0 +1,13 @@
+.lot ::deep .park { height: min(64vh, 66vw); border-radius: 1rem; }
+
+.lines { stroke: #98a2b5; stroke-width: 3; stroke-dasharray: 10 12; }
+.way { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+.car { transition: transform .22s ease-out; }
+.held { transition: none; }
+.leaving { transition: transform .9s ease-in; }
+.body { stroke: rgb(58 42 99 / .35); stroke-width: 4; }
+.next .body { stroke: #ffd93b; stroke-width: 12; animation: beckon .7s ease-in-out infinite alternate; }
+.ladder { fill: none; stroke: #fff; stroke-width: 6; }
+
+@keyframes beckon { from { stroke-opacity: .3; } }

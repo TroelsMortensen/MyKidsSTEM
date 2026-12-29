@@ -1,0 +1,18 @@
+@page "/music/sound-memory"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+
+    <div class="gifts" style="--columns:@(_gifts.Length / 2)" @key="_play">
+        @for (var i = 0; i < _gifts.Length; i++)
+        {
+            var index = i;
+            var open = _found.Contains(_gifts[index]);
+            <button type="button" class="gift @(open ? "open" : "") @(index == _first || index == _second ? "chosen" : "") @(index == _sounding ? "sounding" : "")"
+                    @onclick="() => TapAsync(index)" aria-label="@($"Gave {index + 1}")">
+                <span class="@(open ? "pop-in" : "")" @key="open">@(open ? _gifts[index].Glyph : "🎁")</span>
+            </button>
+        }
+    </div>
+</GameFrame>

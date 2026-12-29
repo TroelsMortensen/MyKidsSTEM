@@ -1,0 +1,33 @@
+@page "/logic/pipes"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="garden" style="--rows:@_grid.Rows;--columns:@_grid.Columns" @key="_play">
+        <span class="end" style="grid-row:@(_grid.StartRow + 1);grid-column:1">🚰</span>
+
+        @for (var r = 0; r < _grid.Rows; r++)
+        {
+            @for (var c = 0; c < _grid.Columns; c++)
+            {
+                var (row, column) = (r, c);
+                var place = $"grid-row:{row + 1};grid-column:{column + 2}";
+                if (_grid[row, column] is { } pipe)
+                {
+                    <button type="button" class="tile @(ShowWay && _grid.NextWrong == (row, column) ? "hint-glow" : "")" style="@place"
+                            @onclick="() => TurnAsync(pipe)" aria-label="Drej røret">
+                        <svg viewBox="0 0 100 100" class="@(_wet.Contains((row, column)) ? "pipe wet" : "pipe")" style="rotate:@(pipe.Turns * 90)deg" aria-hidden="true">
+                            <path class="wall" d="@Shape(pipe)"/>
+                            <path class="water" d="@Shape(pipe)"/>
+                        </svg>
+                    </button>
+                }
+                else
+                {
+                    <span class="soil" style="@place"></span>
+                }
+            }
+        }
+
+        <span class="end @(Locked ? "bloom" : "")" style="grid-row:@(_grid.EndRow + 1);grid-column:@(_grid.Columns + 2)">@(Locked ? "🌻" : "🌱")</span>
+    </div>
+</GameFrame>

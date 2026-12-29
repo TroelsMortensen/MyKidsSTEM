@@ -1,0 +1,12 @@
+@page "/letters/where-is-it"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="pictures" @key="_play" style="--count:@_spots.Length">
+        @foreach (var spot in _spots)
+        {
+            <button type="button" class="picture @StateClass(spot.Words, spot == _answer)" @onclick="() => PickAsync(spot)"
+                    aria-label="@spot.Words"><PlaceArt Spot="spot"/></button>
+        }
+    </div>
+</GameFrame>

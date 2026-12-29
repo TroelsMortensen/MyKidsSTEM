@@ -1,0 +1,7 @@
+.friends { display: flex; justify-content: center; gap: clamp(1.2rem, 4vw, 3rem); }
+.friend { position: relative; font-size: clamp(3.6rem, 15vh, 7.4rem); line-height: 1.1; }
+.slice { position: absolute; right: -1.2rem; bottom: -.4rem; font-size: .55em; line-height: 1; }
+
+.pizzas { display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.6rem); }
+.pizza { width: clamp(9rem, min(44vh, 27vw), 22rem); padding: .7rem; border-radius: 50%; background: #fff; border: 6px solid var(--c1); box-shadow: 0 .5rem 0 var(--c2); }
+.pizza:active { transform: translateY(.35rem); box-shadow: 0 .15rem 0 var(--c2); }

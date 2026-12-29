@@ -1,0 +1,29 @@
+<svg viewBox="0 0 @Width 100" width="100%" style="display:block" aria-hidden="true">
+    @switch (Kind)
+    {
+        case "worm":
+            <rect x="2" y="34" width="@(Width - 4)" height="52" rx="26" fill="#ff9ac6"/>
+            @for (var x = 50; x < Width - 60; x += 50)
+            {
+                <rect x="@x" y="34" width="12" height="52" fill="#f2609f"/>
+            }
+            <circle cx="@(Width - 34)" cy="52" r="7" fill="#3a2a63"/>
+            <path d="M@(Width - 36) 70 q12 8 22 -4" fill="none" stroke="#3a2a63" stroke-width="5" stroke-linecap="round"/>
+            break;
+        case "pencil":
+            <rect x="0" y="36" width="26" height="46" rx="8" fill="#ff8fa8"/>
+            <rect x="24" y="36" width="@(Width - 74)" height="46" fill="#ffc91f"/>
+            <rect x="24" y="52" width="@(Width - 74)" height="14" fill="#f0a92e"/>
+            <path d="M@(Width - 50) 36 L@(Width) 59 L@(Width - 50) 82 Z" fill="#ffe3c2"/>
+            <path d="M@(Width - 18) 51 L@(Width) 59 L@(Width - 18) 67 Z" fill="#3a2a63"/>
+            break;
+        default:
+            <rect x="0" y="56" width="@Width" height="26" rx="13" fill="#2f98ea"/>
+            <rect x="@(Width - 74)" y="22" width="66" height="38" rx="6" fill="#fff"/>
+            @for (var x = Width - 62; x < Width - 10; x += 16)
+            {
+                <rect x="@x" y="22" width="5" height="34" fill="#b9d8f2"/>
+            }
+            break;
+    }
+</svg>

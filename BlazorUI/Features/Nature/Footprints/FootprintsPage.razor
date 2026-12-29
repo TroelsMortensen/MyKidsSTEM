@@ -1,0 +1,16 @@
+@page "/nature/footprints"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="snow" @key="_play">
+        <div class="trail"><TrackArt Kind="@_walker.Track"/></div>
+        <span class="walker">@(Locked ? _walker.Glyph : "❓")</span>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.Glyph, option == _walker)" @onclick="() => PickAsync(option)">@option.Glyph</button>
+        }
+    </div>
+</GameFrame>
