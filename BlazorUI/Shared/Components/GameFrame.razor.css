@@ -30,6 +30,8 @@
 .side-by-side { --choice: clamp(6rem, min(24vh, 14vw), 13rem); flex-direction: row; gap: clamp(2rem, 6vw, 6rem); }
 .side-by-side ::deep .choices { flex: none; max-width: calc(var(--per-row, 2) * (var(--choice) + 1.6rem)); }
 .side-by-side ::deep .choices:has(> :nth-child(5)) { --per-row: 3; }
+/* Ten numbers to choose from, set out like the keys of a telephone. */
+.side-by-side ::deep .choices:has(> :nth-child(10)) { --per-row: 3; --choice: clamp(4rem, min(13.5vh, 8.4vw), 9rem); gap: clamp(.7rem, 2vmin, 1.4rem); }
 .side-by-side ::deep .drag-area { width: auto; }
 
 /* Games are made for a tablet on its side. The round is kept while the tablet is turned. */

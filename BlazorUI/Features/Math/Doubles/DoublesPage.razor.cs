@@ -34,8 +34,7 @@ public partial class DoublesPage
         do _dots = Chance.Between(min, max);
         while (Round > 0 && _dots == previous);
 
-        var answer = 2 * _dots;
-        _options = Chance.Options(answer, Enumerable.Range(int.Max(1, answer - 3), 6), Round < 2 ? 3 : 4);
+        _options = Chance.TenNumbers(2 * _dots, 12);
         Prompt = $"Mariehønen har {Danish.Number(_dots)} {(_dots == 1 ? "prik" : "prikker")} på den ene vinge. "
                  + "Den anden vinge er magen til! Hvor mange prikker har den i alt?";
     }

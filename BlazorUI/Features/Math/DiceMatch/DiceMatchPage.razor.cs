@@ -26,7 +26,7 @@ public partial class DiceMatchPage
 
         _tilts = _dice.Select(_ => Chance.Between(-16, 16)).ToArray();
         var total = _dice.Sum();
-        _options = Chance.Options(total, Enumerable.Range(int.Max(1, total - 2), 5).Where(n => n <= 12), Round < 2 ? 3 : 4);
+        _options = Chance.TenNumbers(total, int.Max(10, count * highest));
         Prompt = "Hvor mange prikker er der?";
     }
 

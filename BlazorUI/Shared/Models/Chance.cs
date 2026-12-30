@@ -28,6 +28,12 @@ public static class Chance
     public static T[] Options<T>(T answer, IEnumerable<T> pool, int count) =>
         Shuffled(Shuffled(pool.Where(item => !Equals(item, answer)).Distinct()).Take(count - 1).Append(answer));
 
+    /// <summary>
+    /// Ten numbers in counting order with the answer among them: 1 to 10, or any ten in a row when the answers go higher.
+    /// </summary>
+    public static int[] TenNumbers(int answer, int highest = 10) =>
+        Enumerable.Range(Between(int.Max(1, answer - 9), int.Min(answer, highest - 9)), 10).ToArray();
+
     /// <summary>A font class (see app.css) different from the current one.</summary>
     public static int NextFont(int current = -1)
     {

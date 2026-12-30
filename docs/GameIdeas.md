@@ -319,3 +319,9 @@ Of the 147 ideas, 34 are still open, 51 are partly covered and 62 are covered.
 - **Packing for the Trip:** A suitcase checklist for a beach weekend, camping trip, or grandma's visit. Pack essentials and spot silly extras (like a toaster). ✅ *Pak kufferten*
 - **Grocery List Match:** A picture list shows `2 apples, 1 milk, 3 bananas`. Fill the cart without grabbing extra items on the endcaps. ✅ *Huskesedlen*
 - **Beat Kitchen:** A 4-beat looping drum machine with cute kitchen sounds (pot lid, whisk, spoon, clap). Tap squares to build a rhythm and copy a simple 1-bar pattern shown by a chef. ✅ *Køkkenrytmer*: pot, spoon and clap. The rhythm plays once at a time.
+
+
+## Not implemented
+
+- I want a larger colour mixing cauldron, which can take more colours.
+- I want a game, where a colour is shown, and the user has to try to mix colours to get that same colour.

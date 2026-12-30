@@ -64,6 +64,7 @@ Play the game to the end, then again while making mistakes on purpose.
 - [ ] After two misses the hint appears and actually helps.
 - [ ] The hint is gone in the next round.
 - [ ] The right answer still works after many wrong ones.
+- [ ] When the answer is a number, there are ten to choose from, and each is easy to hit.
 
 **Playing it like a four-year-old**
 - [ ] Tap quickly and repeatedly on the right answer: only one round is completed.

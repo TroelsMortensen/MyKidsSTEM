@@ -30,7 +30,7 @@ public partial class KnockKnockPage
         _play++;
         var (min, max, _) = Levels[Round];
         _answer = Chance.Between(min, max);
-        _options = Chance.Options(_answer, Enumerable.Range(1, 6).Where(n => int.Abs(n - _answer) <= 2), 3);
+        _options = Chance.TenNumbers(_answer);
         _visitor = _visitors.Draw();
         _knock = 0;
         _knocking = false;

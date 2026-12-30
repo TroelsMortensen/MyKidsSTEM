@@ -4,7 +4,12 @@ namespace BlazorUI.Features.Math.HearTheNumber;
 
 public partial class HearTheNumberPage
 {
-    private static readonly (int Max, int Options)[] Levels = [(5, 3), (5, 3), (10, 4), (10, 4), (10, 6), (10, 6)];
+    private const int OptionCount = 10;
+
+    // The highest number that is asked for. The options always go up to ten.
+    private static readonly int[] Levels = [5, 5, 10, 10, 10, 10];
+
+    private static readonly string[] Numbers = Enumerable.Range(0, 11).Select(number => number.ToString()).ToArray();
 
     private string[] _options = [];
     private string _answer = "";
@@ -19,10 +24,8 @@ public partial class HearTheNumberPage
     protected override void SetupRound()
     {
         _play++;
-        var (max, count) = Levels[Round];
-        var pool = Enumerable.Range(0, max + 1).Select(number => number.ToString()).ToArray();
-        _answer = pool.Where(number => number != _answer).ElementAt(Random.Shared.Next(pool.Contains(_answer) ? max : max + 1));
-        _options = Chance.Options(_answer, pool, count);
+        _answer = Chance.Shuffled(Numbers.Take(Levels[Round] + 1)).First(number => number != _answer);
+        _options = Chance.Options(_answer, Numbers, OptionCount);
         Prompt = Danish.Number(int.Parse(_answer));
     }
 }

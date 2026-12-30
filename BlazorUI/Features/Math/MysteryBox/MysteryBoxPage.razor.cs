@@ -23,7 +23,7 @@ public partial class MysteryBoxPage
     {
         (var min, var max, _blue) = Levels[Round];
         _red = Chance.Between(min, max);
-        _options = Chance.Options(Total, Enumerable.Range(int.Max(1, Total - 2), 5), Round < 2 ? 3 : 4);
+        _options = Chance.TenNumbers(Total);
         _falling = 0;
         _pouring = true; // no answers before the balls have fallen
         Prompt = "Tæl kuglerne, når de falder ned i kassen!";

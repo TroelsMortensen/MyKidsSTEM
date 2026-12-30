@@ -90,6 +90,7 @@ Some games have nothing to get wrong, so the wobble and the hint do not apply: *
 - Large tap targets suitable for a young child.
 - Prefer symbols and glyphs over sentences.
 - **Wrong answer:** a gentle wobble, then try again. After two misses the game shows a hint. Unlimited tries.
+- **Choosing a number:** always ten numbers to choose from, so the answer cannot easily be guessed. They stand in counting order, except in *Lyt efter tallet*, where the child must recognise the number.
 - **Finished game:** one star for that game (three at most) and a new sticker for the sticker book. The book holds 60 stickers.
 - **Speech:** instructions are spoken in Danish. If sound is off, or the device has no Danish voice, the line is shown as text so a grown-up can read it aloud.
 - *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?*, *Lav en sang*, *Op eller ned?* and *Lydvendespil* need sound. With sound off they show a button that turns it on.
@@ -245,6 +246,16 @@ Build another selection of the ideas in [GameIdeas.md](GameIdeas.md), again with
 - [x] Nature: *Solens skygge*, *Pak kufferten*, *Ugedagstoget*
 - [x] Music: *Køkkenrytmer*
 - [ ] Try the new games on the real Android tablet, with sound
+
+### Task 12 — Ten numbers to choose from
+
+Three or four possible answers made it too easy to guess.
+
+**Expected result:** every game where the child chooses a number offers ten.
+
+- [x] *Tæl med*, *Lyt efter tallet*, *Terninger*, *Tiervenner*, *Den hemmelige kasse*, *Hvad er klokken?*, *Dobbelt op*, *Talmaskinen* and *Bank, bank!*
+- [x] A layout for ten answers in `GameFrame`, still with large buttons
+- [ ] Check on the real Android tablet that the buttons are easy to hit
 
 ## Later / parked
 

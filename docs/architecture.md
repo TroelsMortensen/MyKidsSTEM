@@ -207,6 +207,7 @@ flowchart TD
 - **New types stored as JSON** must be added to the source-generated `ProgressJson` context, or the trimmed published build may fail to read them.
 - **Changing the saved format** needs a new version in the storage key (`mykidsstem.progress.v1`), or code that still reads the old one. Saved data is a star count per game id, the number of stickers won, and whether sound is muted.
 - **Sounds a child must hear** start in `AfterPromptAsync()`. Do not guess with a fixed delay.
+- **A number is chosen among ten.** Use `Chance.TenNumbers(answer)`. With `SideBySide`, ten answers are laid out like the keys of a telephone.
 - **Design games for landscape only.** Use `SideBySide` when a question and its answers would otherwise stack. Limit large sizes by both height and width.
 - **Decimals in SVG or CSS** must use the invariant culture. On a Danish device `1.5` otherwise becomes `1,5`, which the browser rejects. Use whole numbers, or `DrawPoint.ToString()`.
 - **SVG `<text>` does not work in Razor**, which has its own `<text>` tag. Use HTML inside `foreignObject`.

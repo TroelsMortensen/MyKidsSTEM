@@ -11,4 +11,5 @@
 .pin { position: absolute; left: 50%; top: 50%; width: 9%; height: 9%; translate: -50% -50%; border-radius: 50%; background: var(--ink); }
 
 .moment { font-size: clamp(5rem, 22vh, 12rem); line-height: 1.1; }
-.choices { --choice: clamp(5rem, min(16.5vh, 11vw), 10rem); }
+.reading { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 2rem); }
+.reading .moment { font-size: clamp(3.6rem, min(16vh, 8vw), 9rem); }

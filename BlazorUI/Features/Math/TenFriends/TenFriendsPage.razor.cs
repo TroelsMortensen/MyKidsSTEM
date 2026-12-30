@@ -19,7 +19,7 @@ public partial class TenFriendsPage
         var (min, max) = Levels[Round];
         var missing = Chance.Between(min, max);
         _filled = 10 - missing;
-        _options = Chance.Options(missing, Enumerable.Range(1, 9), Round < 2 ? 3 : 4);
+        _options = Chance.TenNumbers(missing);
         Prompt = $"Der er {Danish.Number(_filled)} æg. Hvor mange mangler, før der er ti?";
     }
 

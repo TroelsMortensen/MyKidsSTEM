@@ -25,7 +25,7 @@ public partial class CountTheThingsPage
     {
         var (min, max) = Levels[Round];
         _answer = Chance.Between(min, max);
-        _options = Chance.Options(_answer, Enumerable.Range(int.Max(1, _answer - 2), 5).Where(n => n <= 10), 3);
+        _options = Chance.TenNumbers(_answer);
         _counted.Clear();
         _poses = Enumerable.Range(0, _answer)
             .Select(i => $"rotate:{Chance.Between(-14, 14)}deg;margin-top:{Chance.Between(0, 14)}px;animation-delay:{i * 70}ms")

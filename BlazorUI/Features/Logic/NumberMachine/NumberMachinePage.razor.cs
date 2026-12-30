@@ -36,10 +36,7 @@ public partial class NumberMachinePage
         var numbers = Chance.Shuffled(Enumerable.Range(_rule.From, _rule.To - _rule.From + 1)).Take(3).ToArray();
         _inputs = [.. numbers.Take(2).Order(), numbers[2]];
 
-        // What the other machines would make of the number, and the number itself.
-        var near = Rules.Where(rule => rule != _rule).Select(rule => rule.Apply(_inputs[^1])).Append(_inputs[^1])
-            .Where(number => number is >= 1 and <= Highest && number != Answer).Distinct();
-        _options = Chance.Options(Answer, near, Round < 2 ? 3 : 4);
+        _options = Chance.TenNumbers(Answer, Highest);
 
         string Example(int input) => $"{Danish.Number(input)} bliver til {Danish.Number(_rule.Apply(input))}.";
         Prompt = $"{Example(_inputs[0])} {Example(_inputs[1])} Hvad bliver {Danish.Number(_inputs[^1])} til?";

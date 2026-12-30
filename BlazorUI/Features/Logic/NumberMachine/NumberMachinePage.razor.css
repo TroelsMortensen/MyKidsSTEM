@@ -13,4 +13,4 @@
 .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .16rem; width: calc(var(--card) * .74); height: calc(var(--card) * .28); align-content: flex-start; }
 .dots i { width: calc(var(--card) * .085); height: calc(var(--card) * .085); border-radius: 50%; background: var(--c2); }
 
-.choices { --choice: clamp(6rem, min(24vh, 13vw), 11rem); --card: calc(var(--choice) * .84); max-width: 32rem; }
+.choices { --card: calc(var(--choice) * .84); }

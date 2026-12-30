@@ -37,7 +37,7 @@ public partial class ClockPage
     {
         (_hour, _glyph, _line) = _moments.Draw();
         _hand = Setting ? Noon : _hour;
-        _options = Chance.Options(_hour, Enumerable.Range(1, 12), Round < 5 ? 3 : 4);
+        _options = Chance.TenNumbers(_hour, 12);
         Prompt = Setting
             ? $"Klokken er {Danish.Number(_hour)}, og {_line}. Hvor skal den lille viser pege hen?"
             : "Se på den lille viser. Hvad er klokken?";
