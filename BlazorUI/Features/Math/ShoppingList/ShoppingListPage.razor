@@ -1,0 +1,37 @@
+@page "/math/shopping-list"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="TakeAsync">
+        <div class="layout">
+            <div class="note">
+                @foreach (var line in _list)
+                {
+                    <span class="@(ShowHint && InBasket(line.Good) == line.Count || Locked ? "line done" : "line")">
+                        <b>@line.Count</b><span>@line.Good.Glyph</span>
+                    </span>
+                }
+            </div>
+
+            <div class="column">
+                <div class="shelf">
+                    @foreach (var good in _shelf)
+                    {
+                        <button type="button" class="good @(ShowHint && InBasket(good) < Wanted(good) ? "hint-glow" : "")" data-drag="@good.Glyph"
+                                data-tap-drop="basket" aria-label="@good.One">@good.Glyph</button>
+                    }
+                </div>
+                <div class="basket @StateClass("basket", false)" data-drop="basket">
+                    @for (var i = 0; i < _basket.Count; i++)
+                    {
+                        var index = i;
+                        <button type="button" class="bought pop-in" @key="_basket[index]" @onclick="() => PutBackAsync(index)"
+                                aria-label="Læg tilbage">@_basket[index].Good.Glyph</button>
+                    }
+                </div>
+            </div>
+
+            <button type="button" class="check" disabled="@(_basket.Count == 0)" @onclick="PayAsync" aria-label="Færdig">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

@@ -1,0 +1,35 @@
+@page "/math/doubles"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <svg class="bug" viewBox="0 0 200 200" aria-hidden="true" @key="_play">
+            <path d="M80 30 Q70 8 54 8 M120 30 Q130 8 146 8" fill="none" stroke="#2b2440" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="100" cy="42" r="30" fill="#2b2440"/>
+            <circle cx="88" cy="36" r="7" fill="#fff"/>
+            <circle cx="112" cy="36" r="7" fill="#fff"/>
+            <ellipse cx="100" cy="116" rx="92" ry="78" fill="#ef4444"/>
+            @if (!Revealed)
+            {
+                <path d="M100 38 A92 78 0 0 1 100 194 Z" fill="#f7a1a1"/>
+            }
+            <path d="M100 38 V194" stroke="#2b2440" stroke-width="6"/>
+            @foreach (var (x, y) in Dots[_dots - 1])
+            {
+                <circle cx="@x" cy="@y" r="11" fill="#2b2440"/>
+                @if (Revealed)
+                {
+                    <circle class="pop-in twin" cx="@(200 - x)" cy="@y" r="11" fill="#2b2440"/>
+                }
+            }
+        </svg>
+        <div class="sum">@_dots + @(Revealed ? _dots : "?") = @(Locked ? 2 * _dots : "?")</div>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == 2 * _dots)" @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

@@ -1,0 +1,15 @@
+.window { position: relative; flex: none; display: grid; place-items: center; width: min(54vh, 36vw); aspect-ratio: 1; border-radius: 1.6rem; overflow: hidden; background: linear-gradient(#d9f1ff, #fff); border: 1.1rem solid #b97c43; box-shadow: 0 .6rem 0 #8a5629; }
+.window svg { width: 66%; height: 66%; visibility: hidden; }
+.window .seen { visibility: visible; }
+.window .dim { filter: blur(9px); }
+
+.curtain { position: absolute; top: 0; bottom: 0; left: 0; width: 51%; background: repeating-linear-gradient(90deg, #8a63f0 0 1.4rem, #7650dc 1.4rem 2.8rem); transition: transform .5s ease-out, opacity .4s; }
+.right { left: auto; right: 0; }
+.thin { opacity: .25; }
+.open { transform: translateX(-82%); }
+.right.open { transform: translateX(82%); }
+
+.detective { position: absolute; right: .4rem; bottom: .2rem; font-size: clamp(3rem, min(13vh, 8vw), 6rem); line-height: 1.1; }
+
+.choices { --choice: clamp(6rem, min(24vh, 13vw), 12rem); }
+.choice svg { width: 68%; height: 68%; }

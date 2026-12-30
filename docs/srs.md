@@ -11,7 +11,7 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 ## Goals
 
 - Deliver short, enjoyable learning sessions in a browser, on a tablet held on its side.
-- Offer a large library of games across the six subjects. The library now has **84 games**.
+- Offer a large library of games across the six subjects. The library now has **104 games**.
 - Keep the child UI **symbol- and glyph-first**. Use Danish speech, and Danish text only where words are necessary.
 - Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md)).
 
@@ -38,12 +38,12 @@ The home page lists games from one place, `GameCatalog`. A tile shows an **emoji
 
 | Subject | Danish title | Games |
 |---------|--------------|------:|
-| Math | Tal | 22 |
-| Letters | Bogstaver | 16 |
-| Shapes and colours | Former og farver | 10 |
-| Logic | Tænk | 13 |
-| Nature | Natur | 13 |
-| Music | Musik | 10 |
+| Math | Tal | 26 |
+| Letters | Bogstaver | 20 |
+| Shapes and colours | Former og farver | 13 |
+| Logic | Tænk | 18 |
+| Nature | Natur | 16 |
+| Music | Musik | 11 |
 
 More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, those partly covered, and those already covered.
 
@@ -80,7 +80,7 @@ Every screen keeps the same slim top bar: home, the sticker book, and sound on o
 6. Finishing the last round gives one star for that game, up to three, and the next sticker. When the sticker book is full, the reward is a trophy.
 7. The reward screen offers play again, or home.
 
-Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* and *Lydvendespil* never count a mistake, *Vandrøret* and *Trafikprop* have no wrong moves and show a hint after many moves instead, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv* and *Lav en sang* have no wrong answers. *Tegn selv* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing and the song are not saved.
+Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* and *Lydvendespil* never count a mistake, *Vandrøret*, *Trafikprop*, *Drej brikkerne* and *Solens skygge* have no wrong moves and show a hint after a number of moves instead, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv*, *Klisterbilledet* and *Lav en sang* have no wrong answers. *Tegn selv*, *Klisterbilledet* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing, the sticker picture and the song are not saved.
 
 ## UX principles
 
@@ -230,6 +230,20 @@ Go through the collected ideas in [GameIdeas.md](GameIdeas.md), find out which a
 - [x] Logic: *Vandrøret*, *Trafikprop*, *Skattekortet*
 - [x] Nature: *Årstiderne*, *Hvem gik her?*, *Hvordan har de det?*, *Over vejen*
 - [x] Music: *Op eller ned?*, *Lydvendespil*
+- [ ] Try the new games on the real Android tablet, with sound
+
+### Task 11 — More games from the idea list
+
+Build another selection of the ideas in [GameIdeas.md](GameIdeas.md), again with ways of playing the library did not have. Ideas that need recorded sounds, a parent page or real reading are left for later.
+
+**Expected result:** 20 more games, 104 in all, and the marks in GameIdeas.md brought up to date.
+
+- [x] Math: *Tiere og enere*, *Går det op?*, *Dobbelt op*, *Huskesedlen*
+- [x] Letters: *Modsat*, *En eller flere?*, *Find ordet*, *Hvilket monster?*
+- [x] Shapes: *Formdetektiven*, *Drej brikkerne*, *Klisterbilledet*
+- [x] Logic: *Jeg ser noget*, *To ringe*, *Ret vejen*, *Talmaskinen*, *Tandhjul*
+- [x] Nature: *Solens skygge*, *Pak kufferten*, *Ugedagstoget*
+- [x] Music: *Køkkenrytmer*
 - [ ] Try the new games on the real Android tablet, with sound
 
 ## Later / parked

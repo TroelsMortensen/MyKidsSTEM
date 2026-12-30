@@ -1,0 +1,19 @@
+@page "/logic/i-spy"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="room" style="--columns:@((_things.Length + 2) / 3)" @key="_play">
+        @foreach (var thing in _things)
+        {
+            var found = _found.Contains(thing);
+            <button type="button" class="@(found ? "thing found" : "thing") @StateClass(thing, !found && _targets.Contains(thing))"
+                    style="--turn:@(Tilt(thing))deg" @key="thing" @onclick="() => PickAsync(thing)" aria-label="@thing"><span>@thing</span></button>
+        }
+    </div>
+    <div class="tally" aria-hidden="true">
+        @for (var i = 0; i < _targets.Length; i++)
+        {
+            <span @key="i" class="@(i < _found.Count ? "mark on" : "mark")">👀</span>
+        }
+    </div>
+</GameFrame>

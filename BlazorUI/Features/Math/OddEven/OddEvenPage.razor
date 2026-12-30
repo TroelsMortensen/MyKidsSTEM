@@ -1,0 +1,23 @@
+@page "/math/odd-even"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="table" @key="_play">
+        <span class="frog">🐸</span>
+        <span class="heap">
+            @for (var i = 0; i < (Shared ? _left : _count); i++)
+            {
+                <span class="@(Shared ? "berry left-over" : "berry")" @key="i">🍓</span>
+            }
+        </span>
+        <span class="frog">🐸</span>
+
+        <span class="plate">@OnPlate</span>
+        <span class="plate">@OnPlate</span>
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice @StateClass("yes", IsEven)" @onclick="() => AnswerAsync(true)" aria-label="Ja, det går op">👍</button>
+        <button type="button" class="choice @StateClass("no", !IsEven)" @onclick="() => AnswerAsync(false)" aria-label="Nej, der er en til overs">👎</button>
+    </div>
+</GameFrame>

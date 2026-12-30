@@ -1,6 +1,6 @@
 # MyKidsSTEM — Games
 
-What each of the 84 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The shared rules, including landscape-only play, are in [srs.md](srs.md).
+What each of the 104 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The shared rules, including landscape-only play, are in [srs.md](srs.md).
 
 Every built game speaks a Danish instruction, plays a few short rounds that mostly get harder, wobbles on a wrong answer, shows a hint after two misses, and gives a star and a sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed in [srs.md](srs.md).
 
@@ -32,6 +32,10 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Hvor lang er den? | `math/measure` | Lay blocks along a worm, a pencil or a toothbrush until they are just as long, then press ✓. |
 | Del pizzaen | `math/pizza-slices` | Which pizza gives every friend one slice of the same size? Halves, thirds and quarters. |
 | Hvad er klokken? | `math/clock` | Whole hours. Three times the child sets the short hand, then three times reads it. |
+| Tiere og enere | `math/tens-and-ones` | Build the numbers from 11 to 20 with sticks of ten and single cubes, then press ✓. Ten cubes turn into a stick. |
+| Går det op? | `math/odd-even` | Can two frogs share the strawberries evenly, or is one left over? 👍 or 👎. |
+| Dobbelt op | `math/doubles` | A ladybird has the same dots on both wings, but only one wing is shown. How many in all? |
+| Huskesedlen | `math/shopping-list` | Put exactly what the list says in the basket, then press ✓. |
 
 ### Letters
 
@@ -53,6 +57,10 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Sæt ord sammen | `letters/compound-words` | Hear a compound word and find the missing half. The last three rounds ask for the first half. |
 | Hvor er musen? | `letters/where-is-it` | On, under, beside, in, in front of or behind? Tap the picture that fits the sentence. |
 | Skøre sætninger | `letters/silly-sentences` | *Grisen spiser is på månen!* Find who, what and where among the pictures. |
+| Modsat | `letters/opposites` | Hear a word, and find the picture of its opposite. |
+| En eller flere? | `letters/one-or-many` | *En and* or *ænder*? Tap the picture with one or with several. |
+| Find ordet | `letters/word-search` | A word hides in a square of letters, across at first and later downwards. Tap its letters. |
+| Hvilket monster? | `letters/which-monster` | *Stort, glad og stribet.* Listen to the whole description. The last rounds use the word *ikke*. |
 
 ### Shapes and colours
 
@@ -68,6 +76,9 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Tegn selv | `shapes/free-drawing` | A blank sheet and eight colours, with one stroke width and nothing to solve. ✓ when the drawing is done. |
 | Hvilken brik passer? | `shapes/fitting-piece` | One large puzzle piece, and three to six that nearly fit. The bumps differ in shape, in or out, and height. |
 | Mal efter tal | `shapes/colour-by-number` | Choose a paint with a number and tap the same number in the drawing. A number is the same colour in every picture. Four pictures. |
+| Formdetektiven | `shapes/shape-detective` | A shape behind a curtain tells about its corners and sides. Which one is it? |
+| Drej brikkerne | `shapes/turn-tiles` | A picture is cut into tiles that have been turned. Tap a tile to turn it a quarter. |
+| Klisterbilledet | `shapes/sticker-scene` | Put stickers on a meadow, a sea, a night sky or a snowy hill. Nothing to solve. ✓ when the picture is done. |
 
 ### Logic
 
@@ -86,6 +97,11 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Vandrøret | `logic/pipes` | Turn the pipes until the water reaches the plant. The water shows how far it gets. There is always a way through. |
 | Trafikprop | `logic/traffic-jam` | Slide the cars away so that the fire engine can get out. Drag a car, or tap it to send it as far as it can go. |
 | Skattekortet | `logic/treasure-map` | *Under frøen, ud for æblet.* Later with letters and numbers, as on a real map. |
+| Jeg ser noget | `logic/i-spy` | *Jeg ser to ting, der kan flyve.* Find them all in a mixed pile. |
+| To ringe | `logic/two-rings` | One ring is for a colour, the other for a shape. What fits both goes in the middle. |
+| Ret vejen | `logic/fix-the-path` | Signs lead the squirrel to the nut, but one points the wrong way. Find it and turn it. Two are wrong in the last round. |
+| Talmaskinen | `logic/number-machine` | The machine does the same to every number. See it twice, then guess the third. |
+| Tandhjul | `logic/gears` | Find the gear that fits the gap, and the whole row turns. |
 
 ### Nature
 
@@ -104,6 +120,9 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Hvem gik her? | `nature/footprints` | Tracks in the snow. A dog, a hen, a duck, a horse, a boy, a snake or a car? |
 | Hvordan har de det? | `nature/feelings` | Something happens to a child. Which face fits: glad, sad, angry, scared or tired? The feeling is named afterwards. |
 | Over vejen | `nature/crossing` | Wait for green, later for an empty road. Once it is safe it stays safe, so there is no hurry. |
+| Solens skygge | `nature/shade` | Move the sun until the shadow of the tree falls on the hot dog. |
+| Pak kufferten | `nature/packing` | What is needed at the beach, in the snow, in a tent, at grandma's or for football? The silly things stay at home. |
+| Ugedagstoget | `nature/weekdays` | What comes after Monday? Couple the days to the train in order. |
 
 ### Music
 
@@ -119,6 +138,7 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 | Hurtig eller langsom? | `music/fast-slow` | Footsteps behind a tree: the slow tortoise or the quick hare? |
 | Op eller ned? | `music/up-down` | Does the tune climb the stairs or go down? Five notes at first, then fewer, down to two. |
 | Lydvendespil | `music/sound-memory` | A memory game for the ears: find the two presents that hold the same instrument. |
+| Køkkenrytmer | `music/kitchen-beat` | Copy the cook's rhythm for pot, spoon and hands on a grid of four beats, then press ✓. The rhythm stays visible, so the game works with sound off. |
 
 ## Ideas
 
@@ -128,32 +148,25 @@ Each idea was compared with the built games by how it plays. The wording of each
 - **Partly covered:** a built game is close. The note says what is different.
 - **Covered:** the named game already plays this way. The scenery in the idea may differ.
 
-Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
+Of the 147 ideas, 34 are still open, 51 are partly covered and 62 are covered.
 
 ### Still open
 
 #### Math
 
 - **Estimation Jar:** A jar flashes filled with either `3`, `10`, or `25` bouncy balls for two seconds. Pick the closest bucket (*a few / some / lots*) before pouring them out to count together.
-- **Shape Detective (Attributes):** A mystery shape hides behind a frosted window. Tap 1–2 clue buttons (*"How many corners?"*, *"Are all sides the same?"*) and pick the matching shape from a lineup.
-- **Odd / Even Bridge:** Two frogs must share a pile of glowing bugs fairly with zero left over. If they can, the number is **even** and the bridge glows green; if one bug is left alone, it's **odd**.
-- **Doubles Mirror:** Hold a magic mirror next to a row of beads (`3` beads on the left → `3` mirrored on the right) to reveal `3 + 3 = 6` as a visual shortcut.
 - **Skip-Count Hopscotch:** Chalk squares on a playground skip by `2s`, `5s`, or `10s` (`2, 4, __, 8, 10`). Hop along the painted numbers and tap the missing chalk mark.
-- **Tælle op til 20 (med ti-stænger):** Brug "smørstænger"/tiere og enere til visuelt at vise, at `14` er én ti'er og fire enere – og at `12` og `21` ikke er det samme.
 
 #### Letters and reading
 
 - **My name:** arrange the letters of the child's own name. Needs a place where a parent can type the name.
 - **Letter sounds:** as *Lyt efter bogstavet*, but with the sound a letter makes. Needs recorded sounds, since the browser voice only says letter names reliably.
-- **Opposite Elevator:** A character is on the "Hot" floor, "Big" floor, or "Fast" floor. Pull the lever to send them to the exact opposite word (e.g., *cold, small, slow*).
 - **Build-a-Book (Cloze Stories):** A tiny 3-sentence picture book has one blank word per page. Pick from 3 illustrated word chips to finish the sentence and hear the page read back with your choice.
-- **Whispering Word Search:** A tiny `4x4` or `5x5` grid hides just 2–3 short, horizontal/vertical words with picture hints on the side. Highlight letters in a row to circle the word.
 - **Beginning Blend Cannon:** A cannon has launch pads labeled `bl`, `st`, `tr`, `cr`. Load the right blend to fire a word-ball (`_op`, `_ee`, `_ab`) into a matching target crate.
 - **Digraph Detective:** A magnifying glass scans pictures (`ship`, `cheese`, `thumb`, `whale`). Drag the `sh`, `ch`, `th`, or `wh` lens over the word to reveal the hidden sound.
 - **Same-Sound Picnic:** A blanket holds four items; three share a vowel or ending sound and one doesn't. Tap the picnic spoiler to clear the blanket.
 - **Sentence Scramble:** Four illustrated word cards sit jumbled below a picture (`reads`, `The`, `a book`, `girl`). Tap or drag them into left-to-right order and hear the sentence spoken.
 - **Sight-Word Stepping Stones:** Cross a pond by tapping high-frequency words (`the`, `and`, `can`, `look`) as the narrator calls them—no picture crutches, pure recognition speed.
-- **Plural / Singular Workshop:** A machine has a `1` lever and a `2+` lever. Pull the lever to morph `cat → cats`, `bus → buses`, or `mouse → mice` while the illustration multiplies.
 - **Action Verb Charades:** Animated silhouettes jump, climb, sniff, balance, or wave. Match the verb card to the motion, then swap the verb to change the animation.
 - **Label the Room:** Drag word stickers (`door`, `lamp`, `rug`, `window`) onto hotspots in a cozy bedroom diagram, with optional audio hints for early readers.
 - **Punctuation Postman:** Deliver envelopes stamped with `.`, `?`, or `!` to mailboxes beside sentences (*"Where is my hat"*, *"What a big cake"*, *"The dog naps"*).
@@ -161,31 +174,21 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 - **Stumt D og Stumt H:** Små spøgelsesbogstaver gemmer sig i ord som *hund*, *mand*, *hval*, *hjem* og *hvem*. Tap på det bogstav, som man ikke kan høre, så det bliver gennemsigtigt og fniser.
 - **Lang eller kort vokal?:** En bil kører over en lang bro eller en kort bump-vej, når ordet læses højt (*mose* vs. *mosse*, *kage* vs. *kat*, *sol* vs. *sok*). Vælg om vokal-lyden er lang eller kort.
 - **Konsonantklynge-raketten:** Mange danske børn snubler over starten af ord som *skr-*, *str-*, *sp-*, *kn-* og *fr-*. Saml startlyden på raketten (*fr* + *ø*, *sk* + *o*, *st* + *ol*), så den kan lette.
-- **Flertal-maskinen:** Træk i håndtaget for at skifte mellem `1` og `flere` (*en ko → flere køer*, *et hus → flere huse*, *en and → flere ænder*, *en fod → flere fødder*). Viser både stavning og ændring i vokal.
-- **Tillægsord-trylleriet:** En neutral figur står på scenen. Tryk på ordkort som *stor*, *lille*, *glad*, *våd*, *stribet*, *hurtig*, så figuren øjeblikkeligt ændrer sig til det, der står.
 - **Spørgsmålsord-skattejagt:** En detektiv mangler det rigtige `hv`-ord (*hvem*, *hvad*, *hvor*, *hvornår*, *hvorfor*). Match spørgsmålet med det rigtige svar (*"___ spiser bananen?" → "Aben!"*).
 
 #### Logic and early coding
 
 - **Looping Dance Party:** Like Arrow Bot, but introduces a `Repeat x3` bracket card so kids discover they can shorten a sequence instead of placing three identical steps.
-- **Bug Fixer (Debugging):** A pre-built short path for a character has **one wrong arrow** that causes it to bonk into a wall. Run it, see where it fails, swap just the broken card, and rerun.
 - **If-Then Sorter:** A conveyor belt sends colored packages past a diverter gate. Set a simple rule (*"If blue, send left; else send right"*) and watch the machine sort automatically.
-- **I Spy (Visual Scanning):** A busy, cozy scene (a messy bedroom or forest clearing) asks the kid to find specific quantities or attributes (*"Find 3 red things"*, *"Find something round"*).
-- **Venn Diagram Picnic:** Two overlapping hoops represent two rules (e.g., *Red* and *Round*). Place a red square on the left, a blue ball on the right, and a **red ball** right in the overlapping middle.
-- **Gear Train Builder:** A turning motor gear sits on the left and a spinning windmill flag on the right. Drag missing small and large gears into the pegboard gaps so they interlock and spin the flag.
-- **Condition Gate (Color + Shape):** A robot guard asks for *"A ticket that is BLUE **and** a TRIANGLE"* (or *"NOT red"*). Pick the valid shapes from a tray to open the castle drawbridge.
-- **Function Machine (Input → Output):** Drop a number or shape into a hopper (`in: 2`), watch gears clunk, and see what pops out (`out: 4`). Guess the hidden rule (`+2`, `x2`, or `color swap`).
 - **Pathway Bridge Builder:** A ravine has gaps of different widths. Pick plank lengths (`1`, `2`, `3`) and lay them end-to-end to span the chasm safely.
 - **Boolean Filter Belt:** Two gates sit in series on a factory line (`Small` → `Yellow`). Predict which toys make it to the packing crate at the end.
 - **Nonogram Mini (Picross Lite):** A `5x5` grid shows row/column counts at the edges. Fill squares logically to uncover a simple icon (heart, cup, anchor).
 - **Order-of-Operations Sandwich:** Build a burger from a recipe card where **order matters** (e.g., *toast bun → spread jam → add cheese → slice* vs. *flipping* a step that ruins the stack).
-- **Ugedage-toget:** Syv togvogne med *mandag* til *søndag* er blevet blandet sammen. Koble dem i den rigtige rækkefølge, og sæt små klistermærker på (f.eks. *lørdagsslik*, *børnehave/skole*).
 
 #### Nature and the world
 
 - **Animal sounds:** who says *muh*? Also needs recordings.
 - **Seed-to-Sprout Greenhouse:** Water, sunlight, and soil gauges sit next to a pot. Keep all three in the happy zone over a few days so the plant grows without wilting or drowning.
-- **Shadow Length Sundial:** Move the sun across the sky from dawn to dusk and watch a tree's shadow stretch, shrink, and flip sides. Match a target shadow angle.
 - **Volcano / Fizz Lab:** Mix baking-soda-style powders and color drops in a beaker to trigger safe, colorful foam eruptions and learn cause-and-effect states.
 - **Camouflage Spotter:** A stick insect, leaf frog, or snow hare blends into bark, leaves, or snow. Tap to reveal it and learn *why* that coloration helps.
 - **Solar System Builder:** Drag planets into orbit rings in order from the sun, adjusting relative size/temperature cues without overwhelming tables.
@@ -193,13 +196,10 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 
 #### Music, making and everyday life
 
-- **Sticker Scene Builder:** Open-ended sandbox with reusable stickers, backgrounds, and a stamp tool—great as a cool-down card at the end of a session.
 - **Line-Width Painter:** Paint a simple drawing using only thick, medium, or thin strokes to feel how brush weight changes readability.
 - **Origami Fold Steps:** 3-step animated paper folds (square → triangle → boat/hat). Tap through each fold to watch the crease lines snap into place.
 - **Calm-Down Bubble Breather:** Inhale as a bubble expands for 3–4 seconds, hold briefly, and pop/exhale as it shrinks—useful between high-energy mini-games.
-- **Packing for the Trip:** A suitcase checklist for a beach weekend, camping trip, or grandma's visit. Pack essentials and spot silly extras (like a toaster).
 - **Table Manners / Turn Order:** Short comic dilemmas (*"Two kids grab the same ball"*) with 3 response choices—focus on positive, concrete actions rather than lecturing.
-- **Grocery List Match:** A picture list shows `2 apples, 1 milk, 3 bananas`. Fill the cart without grabbing extra items on the endcaps.
 
 ### Partly covered
 
@@ -220,7 +220,7 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 - **First / Last Sound Race:** A character runs toward a finish line by hopping only on bubbles that end with the target sound (e.g., *"Ends with /t/: cat, dog, hat, sun"*). ◐ *Første bogstav*: the first letter. The last sound is missing.
 - **Compound Word Mashup:** Two picture tiles combine on a workbench (`SNOW` + `MAN`, `SOL` + `BRILLER`, `REGN` + `BUE`). Drag the two right halves together to fuse them into a brand-new picture. ◐ *Sæt ord sammen*: the child picks the missing half of a word that is spoken.
 - **Preposition Hide-and-Seek:** A mischievous mouse hides *under* the chair, *behind* the lamp, *between* the books, or *on top of* the box. A voice reads the positional word and the kid taps where to look. ◐ *Hvor er musen?*: on, under, beside, in, in front of and behind. *Between* is missing.
-- **Blueprint Blocks (Spatial Rotation):** A simple 2D silhouette or tower blueprint sits on the left. Drag and rotate tangram-style blocks on the right to fill the outline. ◐ *Byg et billede*: the pieces fit as they are. Turning them is missing.
+- **Blueprint Blocks (Spatial Rotation):** A simple 2D silhouette or tower blueprint sits on the left. Drag and rotate tangram-style blocks on the right to fill the outline. ◐ *Byg et billede*: the pieces fit as they are. *Drej brikkerne* turns square tiles, but builds no outline.
 - **Sequencing Stories:** Three or four comic panels are shuffled out of order (e.g., *seed planted → sprout → flower → bee visits*). Drag them into the timeline slots from first to last, then play back the mini-story. ◐ *Se det vokse*: the stories are about growing.
 - **Day & Night Routine:** A spinning dial switches between morning, afternoon, evening, and night. Drag activities (brushing teeth, eating lunch, stargazing, waking up) onto the right part of the day. ◐ *Dag eller nat?*: which animals are awake. The child's own day is missing.
 - **Food Chain Stack:** Build a simple 3-layer stack showing who eats what (e.g., *grass → rabbit → fox*, or *sun → flower → bee*) to watch energy pulse up the chain. ◐ *Hvem spiser hvad?*: one animal and its food.
@@ -228,8 +228,7 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 - **Recycle Factory:** Trash slides down a belt toward three bins (paper, glass/plastic, compost). Sort items into the right bin to power a small town windmill or garden. ◐ *Sorter skrald*: food waste, paper and metal.
 - **Lifecycle Spinner:** Spin a circular wheel to step an organism through its stages (*egg → caterpillar → chrysalis → butterfly*, or *acorn → sapling → oak tree*). ◐ *Se det vokse*: the child puts the stages in order. There is no wheel.
 - **Tangram Animal Studio:** Seven simple geometric pieces snap softly near a faint animal outline (cat, swan, boat). Flip or rotate pieces to bring the picture to life. ◐ *Byg et billede*: the pieces are placed, and they are not turned or flipped.
-- **Beat Kitchen:** A 4-beat looping drum machine with cute kitchen sounds (pot lid, whisk, spoon, clap). Tap squares to build a rhythm and copy a simple 1-bar pattern shown by a chef. ◐ *Lav en sang*: a melody on a grid, with nothing to copy. *Slå takten* keeps a beat and builds no rhythm.
-- **Ten-Frame Fireflies:** A glowing jar holds a `2x5` grid of slots. Tap to catch fireflies until the frame matches the target number, then group two jars to introduce teens (`10 + 4`). ◐ *Tiervenner*: the tray fills to ten. Numbers above ten are missing.
+- **Ten-Frame Fireflies:** A glowing jar holds a `2x5` grid of slots. Tap to catch fireflies until the frame matches the target number, then group two jars to introduce teens (`10 + 4`). ◐ *Tiervenner*: the tray fills to ten. *Tiere og enere* builds the teens, with sticks and cubes.
 - **Subitizing Flashcards:** A tray of dots appears for 1.5 seconds in dice, domino, or random clusters. Tap the matching numeral before the tray flips—builds instant quantity sense without counting one by one. ◐ *Terninger*: the dots stay visible.
 - **Before & After Train:** A locomotive shows a number (`7`), and the caboose is empty. Drag the `6` car in front and the `8` car behind to couple the train. ◐ *Tal på plads*: the neighbours sit in a longer row.
 - **Fraction Bakery:** Display cases show pies cut into halves, thirds, or quarters with a few slices sold. Match the order card (`"1/2 left"`, `"3/4 left"`) to the right tray. ◐ *Del pizzaen*: the pizzas are whole.
@@ -250,6 +249,11 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 - **Call-and-Response Chant:** A friendly parrot sings a short 2-bar rhythmic motif; tap a single button on the beat to echo it back. ◐ *Dyrekoret*: the child echoes a melody by tapping the animals. *Slå takten* keeps a beat.
 - **Body Clue Detective:** A character has clenched fists, crossed arms, or drooping shoulders. Pick which feeling matches and suggest a helpful next step. ◐ *Hvordan har de det?*: a short story and a face.
 - **Season Tree:** Drag spring blossoms, summer leaves, autumn colors, and bare winter branches onto the same oak tree to match a month or holiday clue. ◐ *Årstiderne*: things of the season, sorted into four places.
+- **Whispering Word Search:** A tiny `4x4` or `5x5` grid hides just 2–3 short, horizontal/vertical words with picture hints on the side. Highlight letters in a row to circle the word. ◐ *Find ordet*: one word at a time, and its letters are tapped one by one.
+- **Plural / Singular Workshop:** A machine has a `1` lever and a `2+` lever. Pull the lever to morph `cat → cats`, `bus → buses`, or `mouse → mice` while the illustration multiplies. ◐ *En eller flere?*: the child hears the word and finds the picture. There is no lever, and the word is not written.
+- **Flertal-maskinen:** Træk i håndtaget for at skifte mellem `1` og `flere` (*en ko → flere køer*, *et hus → flere huse*, *en and → flere ænder*, *en fod → flere fødder*). Viser både stavning og ændring i vokal. ◐ *En eller flere?*: the change of vowel is heard. The spelling is not shown, and there is no lever.
+- **Tillægsord-trylleriet:** En neutral figur står på scenen. Tryk på ordkort som *stor*, *lille*, *glad*, *våd*, *stribet*, *hurtig*, så figuren øjeblikkeligt ændrer sig til det, der står. ◐ *Hvilket monster?*: the child hears the words and finds the monster. The words do not change it.
+- **Condition Gate (Color + Shape):** A robot guard asks for *"A ticket that is BLUE **and** a TRIANGLE"* (or *"NOT red"*). Pick the valid shapes from a tray to open the castle drawbridge. ◐ *Hvilket monster?*: up to three words, and *ikke*. Only one monster fits, and it is not about shapes.
 
 ### Covered
 
@@ -299,3 +303,19 @@ Of the 147 ideas, 54 are still open, 47 are partly covered and 46 are covered.
 - **Del lige over (Halvering):** En kanin og en hund skal dele `6`, `8` eller `10` gulerødder fuldstændig ligeligt. En blid, visuel intro til division og lige/ulige tal. ✅ *Del lige*: two friends, then three. Odd and even are not named.
 - **Kodetegning (Stifinder):** Lær tidlig programmering uden tekst. Sæt pilekort (`Op`, `Ned`, `Venstre`, `Højre`) i rækkefølge for at få et egern hen til nødderne, uden at det rammer vandpytter. ✅ *Hjælp robotten*
 - **Mønster-kæden:** En perlekæde mangler de sidste 2–3 perler i et farve- eller formmønster. Træk de rigtige perler på snoren, så kæden kan lukkes. ✅ *Hvad kommer nu?*: the child picks the next bead.
+- **Shape Detective (Attributes):** A mystery shape hides behind a frosted window. Tap 1–2 clue buttons (*"How many corners?"*, *"Are all sides the same?"*) and pick the matching shape from a lineup. ✅ *Formdetektiven*: the shape says its clue itself, so there are no clue buttons.
+- **Odd / Even Bridge:** Two frogs must share a pile of glowing bugs fairly with zero left over. If they can, the number is **even** and the bridge glows green; if one bug is left alone, it's **odd**. ✅ *Går det op?*: the words odd and even are not used.
+- **Doubles Mirror:** Hold a magic mirror next to a row of beads (`3` beads on the left → `3` mirrored on the right) to reveal `3 + 3 = 6` as a visual shortcut. ✅ *Dobbelt op*: the two wings of a ladybird.
+- **Tælle op til 20 (med ti-stænger):** Brug "smørstænger"/tiere og enere til visuelt at vise, at `14` er én ti'er og fire enere – og at `12` og `21` ikke er det samme. ✅ *Tiere og enere*: the numbers from 11 to 20, so `12` and `21` are not compared.
+- **Opposite Elevator:** A character is on the "Hot" floor, "Big" floor, or "Fast" floor. Pull the lever to send them to the exact opposite word (e.g., *cold, small, slow*). ✅ *Modsat*: the child picks a picture.
+- **Bug Fixer (Debugging):** A pre-built short path for a character has **one wrong arrow** that causes it to bonk into a wall. Run it, see where it fails, swap just the broken card, and rerun. ✅ *Ret vejen*: the arrows are signs on the ground.
+- **I Spy (Visual Scanning):** A busy, cozy scene (a messy bedroom or forest clearing) asks the kid to find specific quantities or attributes (*"Find 3 red things"*, *"Find something round"*). ✅ *Jeg ser noget*: a pile of things in place of a scene.
+- **Venn Diagram Picnic:** Two overlapping hoops represent two rules (e.g., *Red* and *Round*). Place a red square on the left, a blue ball on the right, and a **red ball** right in the overlapping middle. ✅ *To ringe*
+- **Gear Train Builder:** A turning motor gear sits on the left and a spinning windmill flag on the right. Drag missing small and large gears into the pegboard gaps so they interlock and spin the flag. ✅ *Tandhjul*: there is no flag. The whole row turns.
+- **Function Machine (Input → Output):** Drop a number or shape into a hopper (`in: 2`), watch gears clunk, and see what pops out (`out: 4`). Guess the hidden rule (`+2`, `x2`, or `color swap`). ✅ *Talmaskinen*: numbers only.
+- **Ugedage-toget:** Syv togvogne med *mandag* til *søndag* er blevet blandet sammen. Koble dem i den rigtige rækkefølge, og sæt små klistermærker på (f.eks. *lørdagsslik*, *børnehave/skole*). ✅ *Ugedagstoget*: the first wagon is given, and each day has a picture. There are no stickers to add.
+- **Shadow Length Sundial:** Move the sun across the sky from dawn to dusk and watch a tree's shadow stretch, shrink, and flip sides. Match a target shadow angle. ✅ *Solens skygge*: the shadow must fall on a dog.
+- **Sticker Scene Builder:** Open-ended sandbox with reusable stickers, backgrounds, and a stamp tool—great as a cool-down card at the end of a session. ✅ *Klisterbilledet*: every sticker can be used many times. The picture is not saved.
+- **Packing for the Trip:** A suitcase checklist for a beach weekend, camping trip, or grandma's visit. Pack essentials and spot silly extras (like a toaster). ✅ *Pak kufferten*
+- **Grocery List Match:** A picture list shows `2 apples, 1 milk, 3 bananas`. Fill the cart without grabbing extra items on the endcaps. ✅ *Huskesedlen*
+- **Beat Kitchen:** A 4-beat looping drum machine with cute kitchen sounds (pot lid, whisk, spoon, clap). Tap squares to build a rhythm and copy a simple 1-bar pattern shown by a chef. ✅ *Køkkenrytmer*: pot, spoon and clap. The rhythm plays once at a time.

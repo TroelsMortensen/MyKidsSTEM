@@ -1,0 +1,7 @@
+.card { --card: min(26vh, 17vw); flex: none; display: grid; grid-template-columns: var(--card) auto var(--card); place-items: center; gap: .6rem; padding: 2rem 1.6rem; border-radius: 2.4rem; background: linear-gradient(#ffe0ee, #fff6fa); border: 8px solid #fff; box-shadow: 0 .6rem 0 var(--c1); font-size: calc(var(--card) * .82); line-height: 1.1; }
+.card:active { scale: .98; }
+.turn { font-size: clamp(2rem, 7vh, 3.6rem); font-weight: 700; color: var(--c2); }
+.small { font-size: .4em; }
+
+.choices { --choice: clamp(6.5rem, min(28vh, 15vw), 14rem); }
+.choice { font-size: calc(var(--choice) * .62); }

@@ -1,0 +1,33 @@
+@page "/math/tens-and-ones"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea @key="_play" OnDrop="AddAsync">
+        <div class="layout">
+            <div class="column">
+                <div class="target">@_target</div>
+                <div class="supplies">
+                    <button type="button" class="supply" data-drag="ten" data-tap-drop="tray" aria-label="Læg en tier"><span class="stick"></span></button>
+                    <button type="button" class="supply" data-drag="one" data-tap-drop="tray" aria-label="Læg en ener"><span class="cube"></span></button>
+                </div>
+            </div>
+
+            <div class="tray @StateClass("tray", false)" data-drop="tray">
+                <button type="button" class="zone" @onclick="TakeTenAsync" aria-label="@($"{_tens} tiere. Tryk for at tage en væk")">
+                    @for (var i = 0; i < int.Max(_tens, ShowHint ? _target / 10 : 0); i++)
+                    {
+                        <span class="@(i < _tens ? "stick pop-in" : "stick ghost")" @key="i"></span>
+                    }
+                </button>
+                <button type="button" class="zone ones" @onclick="TakeOneAsync" aria-label="@($"{_ones} enere. Tryk for at tage en væk")">
+                    @for (var i = 0; i < int.Max(_ones, ShowHint ? _target % 10 : 0); i++)
+                    {
+                        <span class="@(i < _ones ? "cube pop-in" : "cube ghost")" @key="i"></span>
+                    }
+                </button>
+            </div>
+
+            <button type="button" class="check" disabled="@(_tens + _ones == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </DragArea>
+</GameFrame>

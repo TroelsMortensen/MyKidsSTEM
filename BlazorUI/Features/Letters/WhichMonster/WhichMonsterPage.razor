@@ -1,0 +1,12 @@
+@page "/letters/which-monster"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="monsters" @key="_play" style="--count:@_options.Length">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="door @StateClass(option.Description, option == _answer)" @onclick="() => PickAsync(option)"
+                    aria-label="@option.Description"><MonsterArt Monster="option" Colour="@_colour.Light" Dark="@_colour.Dark"/></button>
+        }
+    </div>
+</GameFrame>

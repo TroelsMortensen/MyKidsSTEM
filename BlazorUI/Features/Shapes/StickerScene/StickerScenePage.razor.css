@@ -1,0 +1,21 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 2vw, 1.4rem); }
+.column { gap: .5rem; }
+
+.place, .peel, .undo { display: grid; place-items: center; border-radius: 1.2rem; background: #fff; border: 4px solid var(--c1); line-height: 1; }
+.place, .undo { width: clamp(3.8rem, min(13.5vh, 7vw), 6rem); height: clamp(3.8rem, min(13.5vh, 7vw), 6rem); font-size: clamp(2.2rem, min(8vh, 4vw), 3.6rem); }
+.chosen { border-color: var(--c2); outline: 5px solid var(--glow); }
+.undo:disabled { opacity: .35; }
+
+.paper { position: relative; width: min(98vh, 56vw); aspect-ratio: 8 / 5; border-radius: 1.4rem; overflow: hidden; border: .6rem solid #fff; box-shadow: 0 .5rem 1rem rgb(58 42 99 / .25); }
+.paper ::deep .surface { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sticker { position: absolute; translate: -50% -50%; font-size: min(15vh, 8.6vw); line-height: 1; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); pointer-events: none; }
+
+.meadow { background: radial-gradient(circle at 88% 14%, #ffe45c 0 6%, transparent 6.5%), radial-gradient(ellipse at 25% 100%, #7fd069 0 45%, transparent 45.5%), linear-gradient(#a5dcff 0 52%, #97df80 52%); }
+.sea { background: radial-gradient(ellipse at 50% 112%, #f2d9a0 0 34%, transparent 34.5%), linear-gradient(#c6ecff 0 20%, #49b4ea 20%, #1c6db5); }
+.space { background: radial-gradient(circle at 82% 22%, #f5f1d8 0 8%, transparent 8.5%), radial-gradient(circle, #fff 1.5px, transparent 2px) 0 0 / 3.4rem 2.9rem, linear-gradient(#1b1547, #4a2f86); }
+.snow { background: radial-gradient(ellipse at 75% 104%, #fff 0 46%, transparent 46.5%), linear-gradient(#b7d8f2 0 58%, #eef8ff 58%); }
+
+.side { display: grid; justify-items: center; gap: 1rem; }
+.sheet { display: grid; grid-template-columns: repeat(3, auto); gap: .4rem; }
+.peel { width: clamp(3.6rem, min(12vh, 6.6vw), 5.6rem); height: clamp(3.6rem, min(12vh, 6.6vw), 5.6rem); font-size: clamp(2.1rem, min(8vh, 4.2vw), 3.6rem); }
+.tools { display: flex; align-items: center; gap: 1rem; }

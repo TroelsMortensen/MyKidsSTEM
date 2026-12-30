@@ -1,0 +1,33 @@
+@page "/music/kitchen-beat"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout" @key="_play">
+        <button type="button" class="card chef" @onclick="() => PlayAsync(_chef)" aria-label="Hør kokkens rytme">
+            <span class="who">👩‍🍳</span>
+            <span class="grid">
+                @for (var i = 0; i < _chef.Length; i++)
+                {
+                    <span @key="i" class="cell @(_chef[i] ? "on" : "") @(IsHeard(_chef, i) ? "now" : "")">@(_chef[i] ? Things[i / Beats].Glyph : "")</span>
+                }
+            </span>
+        </button>
+
+        <div class="card @(WobbleKey == "mine" ? "wobble" : "")">
+            <span class="who">🧒</span>
+            <span class="grid">
+                @for (var i = 0; i < _mine.Length; i++)
+                {
+                    var cell = i;
+                    <button type="button" @key="cell" @onclick="() => ToggleAsync(cell)" aria-pressed="@(_mine[cell] ? "true" : "false")" aria-label="@Things[cell / Beats].Name, slag @(cell % Beats + 1)"
+                            class="cell @(_mine[cell] ? "on" : "") @(IsHeard(_mine, cell) ? "now" : "") @(ShowHint && _mine[cell] != _chef[cell] ? "hint-glow" : "")"><span>@Things[cell / Beats].Glyph</span></button>
+                }
+            </span>
+        </div>
+
+        <div class="tools">
+            <button type="button" class="choice play" disabled="@IsEmpty" @onclick="() => PlayAsync(_mine)" aria-label="Spil min rytme">▶️</button>
+            <button type="button" class="check" disabled="@IsEmpty" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

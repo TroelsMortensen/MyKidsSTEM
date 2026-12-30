@@ -1,0 +1,34 @@
+@page "/shapes/sticker-scene"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="column">
+            @foreach (var scene in Scenes)
+            {
+                <button type="button" class="@(scene == _scene ? "place chosen" : "place")" @onclick="() => GoToAsync(scene)" aria-label="@scene.Name">@scene.Icon</button>
+            }
+        </div>
+
+        <div class="paper @_scene.Css">
+            @foreach (var sticker in _stickers)
+            {
+                <span class="sticker pop-in" @key="sticker" style="left:@(sticker.X)%;top:@(sticker.Y)%">@sticker.Glyph</span>
+            }
+            <DrawSurface Width="160" Height="100" Class="surface" Label="Billedet" OnDraw="PlaceAsync"/>
+        </div>
+
+        <div class="side">
+            <div class="sheet">
+                @foreach (var glyph in _scene.Stickers)
+                {
+                    <button type="button" class="@(glyph == _chosen ? "peel chosen" : "peel")" @onclick="() => ChooseAsync(glyph)" aria-label="Klistermærke @glyph">@glyph</button>
+                }
+            </div>
+            <div class="tools">
+                <button type="button" class="undo" disabled="@(_stickers.Count == 0)" @onclick="UndoAsync" aria-label="Tag det sidste væk">↩️</button>
+                <button type="button" class="check" disabled="@(_stickers.Count == 0)" @onclick="DoneAsync" aria-label="Færdig">✓</button>
+            </div>
+        </div>
+    </div>
+</GameFrame>

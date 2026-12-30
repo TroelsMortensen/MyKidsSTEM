@@ -1,0 +1,17 @@
+@page "/letters/one-or-many"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="pictures" @key="_play">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="picture @StateClass(option.Said, option == _answer)" @onclick="() => PickAsync(option)"
+                    aria-label="@option.Said">
+                @for (var i = 0; i < (option.Many ? 3 : 1); i++)
+                {
+                    <span @key="i">@option.Thing.Glyph</span>
+                }
+            </button>
+        }
+    </div>
+</GameFrame>

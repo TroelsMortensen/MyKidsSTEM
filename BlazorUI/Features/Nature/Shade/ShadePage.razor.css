@@ -1,0 +1,5 @@
+.garden { width: min(88vw, 116vh); border-radius: 2rem; overflow: hidden; border: .7rem solid #fff; box-shadow: 0 .6rem 0 var(--c1); }
+.garden ::deep .scene { display: block; width: 100%; height: auto; }
+.dog { font-size: 20px; line-height: 24px; text-align: center; }
+.mood { font-size: 11px; line-height: 16px; text-align: center; animation: bob 1.2s ease-in-out infinite alternate; }
+.ghost { fill: rgb(255 210 31 / .35); stroke: #ff9f1a; stroke-width: 1.5; stroke-dasharray: 4 3; }

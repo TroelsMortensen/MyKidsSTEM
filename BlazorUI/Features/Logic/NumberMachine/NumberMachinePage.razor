@@ -1,0 +1,39 @@
+@page "/logic/number-machine"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="machine" @key="_play">
+        @for (var i = 0; i < _inputs.Length; i++)
+        {
+            var input = _inputs[i];
+            var asked = i == _inputs.Length - 1;
+            <div class="@(asked ? "line asked" : "line")" @key="i">
+                @Card(input)
+                <span class="arrow" aria-hidden="true">➡️</span>
+                <span class="@(Locked ? "works running" : "works")">@(ShowHint || Locked ? _rule.Sign : "⚙️")</span>
+                <span class="arrow" aria-hidden="true">➡️</span>
+                @if (asked && !Locked)
+                {
+                    <span class="card open">?</span>
+                }
+                else
+                {
+                    @Card(_rule.Apply(input))
+                }
+            </div>
+        }
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == Answer)" @onclick="() => PickAsync(option)" aria-label="@option">@Card(option)</button>
+        }
+    </div>
+</GameFrame>
+
+@code {
+    /// <summary>A number with as many dots.</summary>
+    private static RenderFragment Card(int number) =>
+        @<span class="card"><b>@number</b><span class="dots">@for (var i = 0; i < number; i++) {<i @key="i"></i>}</span></span>;
+}

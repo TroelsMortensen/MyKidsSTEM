@@ -42,7 +42,7 @@ localStorage.removeItem('mykidsstem.progress.v1'); location.reload();
 About five minutes, with sound on:
 
 - [ ] `dotnet build` finishes with 0 warnings and 0 errors.
-- [ ] The home page shows six subjects and 84 tiles.
+- [ ] The home page shows six subjects and 104 tiles.
 - [ ] *Tæl med*: you hear a Danish question, and the right answer gives confetti and the next round.
 - [ ] *Tal på plads*: a number can be dragged into place with a finger.
 - [ ] *Byg plus*: drag one brick, then **immediately** tap ✓. The tap must register.
@@ -75,7 +75,7 @@ Play the game to the end, then again while making mistakes on purpose.
 - [ ] With the tablet on its side, everything is visible without scrolling.
 - [ ] With the tablet upright, the game is covered by *Vend din tablet!*, and 🏠 still works. Turning it back continues the same round.
 
-Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, the swap games, the free-play tiles, *Xylofon*, *Skriv bogstaver*, *Labyrint*, *Slå takten*, *Tegn selv* and *Lav en sang*. See below.
+Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, the swap games, the free-play tiles, *Xylofon*, *Skriv bogstaver*, *Labyrint*, *Slå takten*, *Tegn selv*, *Klisterbilledet* and *Lav en sang*. *Vandrøret*, *Trafikprop*, *Drej brikkerne* and *Solens skygge* have no wrong moves either, but show a hint after a number of moves. See below.
 
 ## 4. Game by game
 
@@ -103,6 +103,10 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Hvor lang er den? | The blocks end exactly where the thing ends. Tapping the row takes the last block back. |
 | Del pizzaen | The unfair pizzas are clearly unfair. |
 | Hvad er klokken? | Each number on the clock is easy to hit. A wrong tap moves the hand there, and then back to twelve. |
+| Tiere og enere | The tenth cube turns the ten into a stick, and the total stays the same. Tapping the sticks or the cubes takes one back. 13 as thirteen cubes is accepted. |
+| Går det op? | After an answer or a hint the strawberries lie on the plates, and one is left over when it does not work out. |
+| Dobbelt op | The dots on the wing are easy to count. The hint shows the other wing. |
+| Huskesedlen | Too many of a thing wobbles. Tapping a thing in the basket puts it back. The hint marks what is still missing. |
 
 ### Letters
 
@@ -124,6 +128,10 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Sæt ord sammen | The voice says the long word as one word. |
 | Hvor er musen? | *Bag ved* and *ved siden af* are easy to tell apart. |
 | Skøre sætninger | 🔊 and the large picture repeat the sentence. The three parts can be found in any order. |
+| Modsat | Each picture clearly shows its word, and no other choice could also be the opposite. |
+| En eller flere? | One and several can be told apart **on your tablet's voice**, such as *en and* and *ænder*. |
+| Find ordet | The letters can be tapped in any order. No letter of the word is found anywhere else in the square. |
+| Hvilket monster? | Big and small, glad and sad, striped and spotted are easy to tell apart. The little word *ikke* is clear in the last two rounds. |
 
 ### Shapes, logic, nature and music
 
@@ -139,6 +147,9 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Tegn selv | The line follows the finger without lagging, also in a drawing with many strokes. ↩️ removes the last stroke. |
 | Hvilken brik passer? | Exactly one piece fits, and it slides into place. |
 | Mal efter tal | Small places can be hit with a finger. The hint marks both a place and its paint. |
+| Formdetektiven | Square and rectangle are easy to tell apart. The hint shows the shape blurred behind the curtain. |
+| Drej brikkerne | A tile turns once per tap, also when tapped quickly. After many turns the tiles that are still wrong light up. |
+| Klisterbilledet | A sticker lands where the finger is, and follows it until it is lifted. ↩️ removes the last one. Changing the place keeps the stickers. |
 | Vendespil | A third card cannot be turned while two are showing. |
 | Hvad kommer nu? | Only one answer continues the pattern. |
 | Find skyggen | The shadow has a recognisable outline on **your** tablet, since emoji are drawn differently on each system. |
@@ -152,6 +163,11 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Vandrøret | A pipe turns once per tap, also when tapped quickly. |
 | Trafikprop | A car follows the finger, never through another car, and settles in a square. A tap also works. The hint comes after eight moves. |
 | Skattekortet | The voice says the letter and the number clearly in rounds 4 and 5. |
+| Jeg ser noget | Every thing clearly fits or does not fit, also the red and the yellow things on **your** tablet. |
+| To ringe | The middle is big enough to hit. The hint marks both a shape and where it belongs. |
+| Ret vejen | The squirrel stops where the way breaks and goes back to the start. The turned signs are kept. The hint marks the sign that is wrong. |
+| Talmaskinen | Both examples follow the same rule. The hint shows the rule on the machines. |
+| Tandhjul | The spare gears are drawn in the same size as the gap. The teeth fit into each other when the row turns. |
 | Hvor bor dyret? | The spoken sentence matches the animal and the place. |
 | Flyder det? | The thing floats or sinks as the answer says. |
 | Se det vokse | The stages are recognisable, and the first one is already placed. |
@@ -164,6 +180,9 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Hvem gik her? | The tracks are easy to tell apart. |
 | Hvordan har de det? | The faces are clear on **your** tablet, since emoji are drawn differently on each system. |
 | Over vejen | Tapping while a car comes only wobbles. It stays green until the child has crossed. |
+| Solens skygge | The sun follows the finger, and the shadow falls on the other side. It is long when the sun is low. After three tries a faint sun shows the place. |
+| Pak kufferten | It is clear what each thing is. Nothing silly could be useful on the trip. |
+| Ugedagstoget | A wrong day is named. The third train goes on from Sunday to Monday. |
 | Dyrekoret | Taps are ignored while the animals sing. A mistake replays the melody. 🎵 replays it too. |
 | Xylofon | Notes sound at once when touched. ⭐ and 🔔 each lead through a whole song, and wrong notes do no harm. |
 | Slå takten | The drum sounds the moment it is touched. A hit on the beat fills a note; hitting off the beat costs nothing. **Check on the tablet**, since sound delay varies, and Bluetooth speakers add a lot. |
@@ -174,6 +193,7 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 | Hurtig eller langsom? | The two speeds are easy to tell apart, also in the last round. The feet move the same way for both. |
 | Op eller ned? | The direction can be heard, also with only two notes. The hint shows the notes as steps. |
 | Lydvendespil | Only one present sounds at a time. |
+| Køkkenrytmer | The cook plays the rhythm after the instruction, and again when tapped. Pot, spoon and clap sound different. The hint marks the places that are wrong. |
 
 *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?*, *Lav en sang*, *Op eller ned?* and *Lydvendespil* need sound. With sound off, they show a button that turns it on, also when you turn sound off in the middle of a round.
 

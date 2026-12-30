@@ -1,0 +1,10 @@
+.table { --berry: clamp(2rem, min(8vh, 4.4vw), 4rem); display: grid; grid-template: auto auto / 1fr 1.3fr 1fr; align-items: center; justify-items: center; gap: .6rem 1rem; width: min(56vw, 46rem); padding: 1rem 1.4rem 1.4rem; border-radius: 2.4rem; background: #e8b27a; box-shadow: 0 .6rem 0 #b97c43; line-height: 1.1; }
+
+.frog { font-size: clamp(4rem, min(19vh, 10vw), 8rem); }
+.heap { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem .5rem; min-height: calc(3.6 * var(--berry)); font-size: var(--berry); }
+.left-over { font-size: 1.6em; animation: bob 1s ease-in-out infinite; }
+
+.plate { display: grid; place-items: center; width: 100%; height: calc(3.1 * var(--berry)); padding: .4rem; border-radius: 50%; background: radial-gradient(#fff 58%, #e6eef7 59%); border: 5px solid #fff; font-size: calc(.8 * var(--berry)); text-align: center; overflow-wrap: anywhere; }
+.plate:nth-of-type(5) { grid-column: 3; }
+
+.choices { --choice: clamp(6.5rem, min(28vh, 14vw), 14rem); max-width: 15rem; }

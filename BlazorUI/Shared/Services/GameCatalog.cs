@@ -30,7 +30,11 @@ public static class GameCatalog
             new("math/mystery-box", "Den hemmelige kasse", "📦"),
             new("math/measure", "Hvor lang er den?", "📏"),
             new("math/pizza-slices", "Del pizzaen", "🍕"),
-            new("math/clock", "Hvad er klokken?", "🕒")
+            new("math/clock", "Hvad er klokken?", "🕒"),
+            new("math/tens-and-ones", "Tiere og enere", "🧮"),
+            new("math/odd-even", "Går det op?", "🍓"),
+            new("math/doubles", "Dobbelt op", "✌️"),
+            new("math/shopping-list", "Huskesedlen", "🧾")
         ]),
         new("letters", "Bogstaver", "🔤",
         [
@@ -49,7 +53,11 @@ public static class GameCatalog
             new("letters/en-or-et", "En eller et?", "📬"),
             new("letters/compound-words", "Sæt ord sammen", "🔗"),
             new("letters/where-is-it", "Hvor er musen?", "🐁"),
-            new("letters/silly-sentences", "Skøre sætninger", "🤪")
+            new("letters/silly-sentences", "Skøre sætninger", "🤪"),
+            new("letters/opposites", "Modsat", "🌗"),
+            new("letters/one-or-many", "En eller flere?", "🦆"),
+            new("letters/word-search", "Find ordet", "🔍"),
+            new("letters/which-monster", "Hvilket monster?", "👾")
         ]),
         new("shapes", "Former og farver", "🎨",
         [
@@ -62,7 +70,10 @@ public static class GameCatalog
             new("shapes/bead-board", "Perleplade", "📿"),
             new("shapes/free-drawing", "Tegn selv", "🖍️"),
             new("shapes/fitting-piece", "Hvilken brik passer?", "🗝️"),
-            new("shapes/colour-by-number", "Mal efter tal", "👩‍🎨")
+            new("shapes/colour-by-number", "Mal efter tal", "👩‍🎨"),
+            new("shapes/shape-detective", "Formdetektiven", "🕵️"),
+            new("shapes/turn-tiles", "Drej brikkerne", "🔄"),
+            new("shapes/sticker-scene", "Klisterbilledet", "🏞️")
         ]),
         new("logic", "Tænk", "💡",
         [
@@ -78,7 +89,12 @@ public static class GameCatalog
             new("logic/spot-difference", "Find forskellen", "🔎"),
             new("logic/pipes", "Vandrøret", "🚰"),
             new("logic/traffic-jam", "Trafikprop", "🚒"),
-            new("logic/treasure-map", "Skattekortet", "🗺️")
+            new("logic/treasure-map", "Skattekortet", "🗺️"),
+            new("logic/i-spy", "Jeg ser noget", "👀"),
+            new("logic/two-rings", "To ringe", "⭕"),
+            new("logic/fix-the-path", "Ret vejen", "🐿️"),
+            new("logic/number-machine", "Talmaskinen", "🏭"),
+            new("logic/gears", "Tandhjul", "⚙️")
         ]),
         new("nature", "Natur", "🌱",
         [
@@ -94,7 +110,10 @@ public static class GameCatalog
             new("nature/seasons", "Årstiderne", "🍂"),
             new("nature/footprints", "Hvem gik her?", "👣"),
             new("nature/feelings", "Hvordan har de det?", "😢"),
-            new("nature/crossing", "Over vejen", "🚸")
+            new("nature/crossing", "Over vejen", "🚸"),
+            new("nature/shade", "Solens skygge", "⛱️"),
+            new("nature/packing", "Pak kufferten", "🧳"),
+            new("nature/weekdays", "Ugedagstoget", "📅")
         ]),
         new("music", "Musik", "🎵",
         [
@@ -107,7 +126,8 @@ public static class GameCatalog
             new("music/knock-knock", "Bank, bank!", "🚪"),
             new("music/fast-slow", "Hurtig eller langsom?", "🐢"),
             new("music/up-down", "Op eller ned?", "🎢"),
-            new("music/sound-memory", "Lydvendespil", "🎁")
+            new("music/sound-memory", "Lydvendespil", "🎁"),
+            new("music/kitchen-beat", "Køkkenrytmer", "🍳")
         ])
     ];
 

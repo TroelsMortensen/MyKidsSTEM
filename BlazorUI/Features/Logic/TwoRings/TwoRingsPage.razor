@@ -1,0 +1,32 @@
+@page "/logic/two-rings"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea OnDrop="DropAsync" @key="_play">
+        <div class="layout">
+            <div class="rings">
+                <span class="ring first" style="--hue:@_hue.Css"></span>
+                <span class="ring second"></span>
+                <span class="sign first" style="background:@_hue.Css" aria-label="@_hue.Name"></span>
+                <span class="sign second" aria-label="@_form.Name"><ShapeArt Form="_form"/></span>
+                @foreach (var zone in Zones)
+                {
+                    <div class="zone @zone @(ShowHint && Waiting.FirstOrDefault() is { } next && ZoneOf(next) == zone ? "hint-glow" : "")" data-drop="@zone" @key="zone">
+                        @foreach (var piece in _placed.Where(piece => ZoneOf(piece) == zone))
+                        {
+                            <span class="piece pop-in" @key="piece.Id"><ShapeArt Form="piece.Form" Hue="piece.Hue"/></span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="supply">
+                @foreach (var piece in Waiting)
+                {
+                    <button type="button" class="tile @(WobbleKey == piece.Id ? "wobble" : ShowHint && piece == Waiting.First() ? "hint-glow" : "")"
+                            data-drag="@piece.Id" @key="piece.Id" aria-label="@piece.Id"><ShapeArt Form="piece.Form" Hue="piece.Hue"/></button>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

@@ -1,0 +1,29 @@
+@page "/nature/weekdays"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="track" @key="_play">
+        <span class="@(Locked ? "engine off" : "engine")">🚂</span>
+        @for (var i = 0; i < _train.Length; i++)
+        {
+            var day = Days[_train[i]];
+            if (i < _coupled)
+            {
+                <span class="@(Locked ? "wagon off" : "wagon pop-in")" @key="@($"{i}-day")"><span class="picture">@day.Glyph</span><b>@day.Name</b></span>
+            }
+            else
+            {
+                <span class="@(i == _coupled ? "wagon empty next" : "wagon empty")" @key="@($"{i}-empty")">@(i == _coupled ? "?" : "")</span>
+            }
+        }
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            var used = Array.IndexOf(_train, option) < _coupled;
+            <button type="button" class="@(used ? "choice used" : "choice") @StateClass(Days[option].Name, !used && option == Next)" @key="option"
+                    disabled="@used" @onclick="() => PickAsync(option)" aria-label="@Days[option].Name"><span class="picture">@Days[option].Glyph</span><b>@Days[option].Name</b></button>
+        }
+    </div>
+</GameFrame>

@@ -1,0 +1,4 @@
+.pictures { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: clamp(.8rem, 2.6vh, 1.6rem) clamp(1rem, 3vw, 2.4rem); }
+
+.picture { display: flex; align-items: center; justify-content: center; gap: .3rem; width: min(40vw, 32rem); height: clamp(8rem, 28vh, 15rem); border-radius: 2rem; background: #fff; border: 6px solid var(--c1); box-shadow: 0 .5rem 0 var(--c2); font-size: clamp(4rem, min(16vh, 10vw), 8rem); line-height: 1; }
+.picture:active { transform: translateY(.35rem); box-shadow: 0 .15rem 0 var(--c2); }

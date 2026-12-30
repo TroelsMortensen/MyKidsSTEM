@@ -1,0 +1,53 @@
+@page "/logic/gears"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea OnDrop="DropAsync" @key="_play">
+        <div class="@(Locked ? "works running" : "works")" style="--width:@Width">
+            <svg class="row" viewBox="0 0 @Width @Height" aria-label="Tandhjul på række">
+                @for (var i = 0; i < _gears.Length; i++)
+                {
+                    var gear = _gears[i];
+                    var open = _open.Contains(i);
+                    <g @key="i" transform="translate(@gear.X @(Height / 2))">
+                        @if (open)
+                        {
+                            <g data-drop="@i" class="@(WobbleKey == i.ToString() ? "gap wobble" : "gap")">
+                                <circle r="@gear.Reach" fill="#fff" fill-opacity=".35"/>
+                                @if (ShowHint)
+                                {
+                                    <path d="@gear.Path" class="hint"/>
+                                }
+                                <circle r="16" fill="#8a5629"/>
+                                <circle r="7" fill="#d9a86c"/>
+                            </g>
+                        }
+                        else
+                        {
+                            <g class="@(gear.Clockwise ? "gear" : "gear back")" style="--teeth:@gear.Teeth">
+                                <path d="@gear.Path" fill="@(_filled.Contains(i) ? "#ff9f43" : Colour(gear.Teeth))"/>
+                                <circle r="@(gear.Teeth * 6)" fill="#fff" fill-opacity=".3"/>
+                                <path d="M0 0 H@(gear.Teeth * 5) M0 0 L@(-gear.Teeth * 5 / 2) @(gear.Teeth * 13 / 3) M0 0 L@(-gear.Teeth * 5 / 2) @(-gear.Teeth * 13 / 3)" class="spokes"/>
+                                <circle r="16" fill="#3a2a63"/>
+                            </g>
+                        }
+                    </g>
+                }
+            </svg>
+
+            <div class="supply">
+                @foreach (var teeth in _sizes)
+                {
+                    <button type="button" class="@(ShowHint && _open.Count > 0 && teeth == _gears[_open[0]].Teeth ? "spare hint-glow" : "spare")" @key="teeth" data-drag="@teeth"
+                            data-tap-drop="@(_open.Count > 0 ? _open[0] : null)" style="--reach:@Gear.ReachOf(teeth)" aria-label="Tandhjul med @teeth tænder">
+                        <svg viewBox="@(-Gear.ReachOf(teeth)) @(-Gear.ReachOf(teeth)) @(2 * Gear.ReachOf(teeth)) @(2 * Gear.ReachOf(teeth))" aria-hidden="true">
+                            <path d="@Gear.Outline(teeth)" fill="#ff9f43"/>
+                            <circle r="@(teeth * 6)" fill="#fff" fill-opacity=".3"/>
+                            <circle r="16" fill="#3a2a63"/>
+                        </svg>
+                    </button>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

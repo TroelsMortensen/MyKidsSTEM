@@ -1,0 +1,17 @@
+.track { --wagon: min(24vh, 10.6vw, 11rem); display: flex; align-items: flex-end; justify-content: center; gap: .5rem; width: min(94vw, 90rem); padding-bottom: .7rem; border-bottom: .8rem dashed #8a5629; }
+.engine { font-size: calc(var(--wagon) * .92); line-height: 1; scale: -1 1; }
+
+.wagon { position: relative; display: grid; place-content: center; justify-items: center; width: var(--wagon); height: calc(var(--wagon) * .86); margin-bottom: .8rem; border-radius: 1rem 1rem .5rem .5rem; background: #fff; border: 5px solid var(--c2); line-height: 1.1; }
+.wagon::after { content: ''; position: absolute; left: 12%; right: 12%; top: 100%; height: 1.2rem; background: radial-gradient(circle at .6rem .6rem, #3a2a63 0 .55rem, transparent .6rem) left / 1.2rem 1.2rem no-repeat, radial-gradient(circle at .6rem .6rem, #3a2a63 0 .55rem, transparent .6rem) right / 1.2rem 1.2rem no-repeat; }
+.empty { border-style: dashed; border-color: var(--c1); background: rgb(255 255 255 / .5); color: var(--c2); font-size: calc(var(--wagon) * .5); font-weight: 700; }
+.next { background: #fff2bd; }
+.wagon .picture { font-size: calc(var(--wagon) * .46); }
+.wagon b { font-size: calc(var(--wagon) * .19); }
+
+.off { animation: leave 1.5s ease-in forwards; }
+@keyframes leave { 30% { translate: 0; } to { translate: -110vw; } }
+
+.choices { --choice: min(24vh, 13vw, 10rem); flex-wrap: nowrap; }
+.choice { place-content: center; gap: .3rem; font-size: calc(var(--choice) * .48); }
+.choice b { font-size: calc(var(--choice) * .18); }
+.used { visibility: hidden; }

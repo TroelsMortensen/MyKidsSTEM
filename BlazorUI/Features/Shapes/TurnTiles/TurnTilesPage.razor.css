@@ -1,0 +1,15 @@
+.board { --tile: min(calc(59vh / var(--rows)), calc(84vw / var(--columns)), 17rem); display: grid; grid-template-columns: repeat(var(--columns), var(--tile)); grid-auto-rows: var(--tile); gap: .5rem; padding: .7rem; border-radius: 1.8rem; background: rgb(255 255 255 / .75); transition: gap .3s; }
+.whole { gap: 0; }
+
+.tile { position: relative; overflow: hidden; border-radius: .7rem; }
+.tile:active { scale: .96; }
+.whole .tile { border-radius: 0; }
+
+/* The whole picture lies behind each tile, moved so that only the tile's own part shows. */
+.turning { position: absolute; inset: 0; overflow: hidden; transition: rotate .25s ease-out; }
+.picture { position: absolute; width: calc(var(--tile) * var(--columns)); height: calc(var(--tile) * var(--rows)); background: linear-gradient(#a5dcff 0 62%, #8edc77 62%); }
+
+.main { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--tile) * var(--rows) * .74); line-height: 1; }
+.corner { position: absolute; top: 3%; left: 2%; font-size: calc(var(--tile) * .36); line-height: 1; }
+.corner.right { left: auto; right: 2%; }
+.corner.low { top: auto; bottom: 3%; }

@@ -1,0 +1,20 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.6rem); }
+
+/* Two rings of size 1 that overlap by .38: the whole is 1.62 wide. */
+.rings { --ring: min(58vh, 40vw); --piece: calc(var(--ring) * .24); position: relative; flex: none; width: calc(var(--ring) * 1.62); height: var(--ring); }
+.ring { position: absolute; top: 0; width: var(--ring); height: var(--ring); border-radius: 50%; }
+.ring.first { left: 0; background: color-mix(in srgb, var(--hue) 22%, transparent); border: .7rem solid var(--hue); }
+.ring.second { right: 0; background: rgb(255 255 255 / .55); border: .7rem dashed #6b5c95; }
+
+.sign { position: absolute; top: -1%; z-index: 1; width: calc(var(--ring) * .2); height: calc(var(--ring) * .2); border: .4rem solid #fff; border-radius: 1.2rem; box-shadow: 0 .3rem .5rem rgb(58 42 99 / .3); pointer-events: none; }
+.sign.first { left: 0; }
+.sign.second { right: 0; padding: .3rem; background: #fff; }
+
+.zone { position: absolute; top: 14%; bottom: 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; border-radius: 2rem; }
+.zone.left { left: 5%; width: 32%; }
+.zone.both { left: 39.5%; width: 21%; }
+.zone.right { right: 5%; width: 32%; }
+.piece { width: var(--piece); height: var(--piece); }
+
+.supply { display: grid; grid-template-columns: repeat(2, auto); align-content: center; gap: .8rem; min-width: calc(2 * clamp(4.6rem, min(16vh, 8.4vw), 7.4rem) + .8rem); }
+.tile { width: clamp(4.6rem, min(16vh, 8.4vw), 7.4rem); height: clamp(4.6rem, min(16vh, 8.4vw), 7.4rem); padding: .6rem; border-radius: 1.4rem; background: #fff; border: 4px solid var(--c1); }

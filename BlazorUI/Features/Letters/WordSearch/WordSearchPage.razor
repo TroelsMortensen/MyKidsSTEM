@@ -1,0 +1,23 @@
+@page "/letters/word-search"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="column word" @onclick="SayPromptAsync" aria-label="Hør ordet igen">
+        <span class="glyph pop-in" @key="_play">@_glyph</span>
+        <span class="letters">
+            @for (var i = 0; i < _word.Length; i++)
+            {
+                <span class="@(_found.Contains(_cells[i]) ? "letter found" : "letter")">@_word[i]</span>
+            }
+        </span>
+    </button>
+
+    <div class="grid" style="--size:@_size" @key="_play">
+        @for (var i = 0; i < _grid.Length; i++)
+        {
+            var cell = i;
+            <button type="button" @onclick="() => TapAsync(cell)" aria-label="@_grid[cell]"
+                    class="cell @(_found.Contains(cell) ? "found" : "") @StateClass(cell.ToString(), !_found.Contains(cell) && cell == Next)">@_grid[cell]</button>
+        }
+    </div>
+</GameFrame>

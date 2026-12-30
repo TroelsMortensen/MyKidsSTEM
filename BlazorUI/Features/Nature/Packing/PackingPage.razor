@@ -1,0 +1,25 @@
+@page "/nature/packing"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <DragArea OnDrop="PackAsync" @key="_play">
+        <div class="layout">
+            <span class="trip pop-in">@_trip.Glyph</span>
+
+            <div class="things">
+                @foreach (var thing in _things)
+                {
+                    <button type="button" class="@(_packed.Contains(thing) ? "thing gone" : "thing") @StateClass(thing, !_packed.Contains(thing) && _needed.Contains(thing))"
+                            data-drag="@thing" data-tap-drop="suitcase" @key="thing" disabled="@_packed.Contains(thing)" aria-label="@thing">@thing</button>
+                }
+            </div>
+
+            <div class="suitcase" data-drop="suitcase">
+                @for (var i = 0; i < _needed.Length; i++)
+                {
+                    <span class="@(i < _packed.Count ? "room pop-in" : "room empty")" @key="@($"{i}-{i < _packed.Count}")">@(i < _packed.Count ? _packed[i] : "")</span>
+                }
+            </div>
+        </div>
+    </DragArea>
+</GameFrame>

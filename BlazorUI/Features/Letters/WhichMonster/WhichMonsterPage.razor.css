@@ -1,0 +1,3 @@
+.monsters { --door: min(54vh, calc(88vw / var(--count) - 2.4rem), 26rem); display: flex; justify-content: center; gap: clamp(.8rem, 2vw, 1.8rem); }
+.door { width: var(--door); height: var(--door); padding: .5rem; border-radius: 2rem; background: linear-gradient(#fff 82%, #f3dbe8 82%); border: 6px solid var(--c1); box-shadow: 0 .5rem 0 var(--c2); }
+.door:active { transform: translateY(.35rem); box-shadow: 0 .15rem 0 var(--c2); }

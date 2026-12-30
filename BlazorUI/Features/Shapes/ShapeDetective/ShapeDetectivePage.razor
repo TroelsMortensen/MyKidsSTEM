@@ -1,0 +1,22 @@
+@page "/shapes/shape-detective"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="window" @onclick="SayPromptAsync" aria-label="Hør formens gåde igen" @key="_play">
+        <svg viewBox="0 0 100 100" class="@(Locked ? "seen" : ShowHint ? "seen dim" : "")" aria-hidden="true">
+            <path d="@_answer.Path" fill="@_colour" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <span class="@(Locked ? "curtain open" : ShowHint ? "curtain thin" : "curtain")"></span>
+        <span class="@(Locked ? "curtain right open" : ShowHint ? "curtain right thin" : "curtain right")"></span>
+        <span class="detective">🕵️</span>
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.Name, option == _answer)" @onclick="() => PickAsync(option)" aria-label="@option.Name">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="@option.Path" fill="#8a63f0" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round"/></svg>
+            </button>
+        }
+    </div>
+</GameFrame>

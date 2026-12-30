@@ -1,0 +1,16 @@
+.machine { --card: clamp(4.6rem, min(17vh, 9vw), 8rem); flex: none; display: grid; gap: .5rem; padding: .8rem; border-radius: 2rem; background: rgb(255 255 255 / .65); }
+.line { display: flex; align-items: center; gap: .5rem; padding: .3rem .7rem; border-radius: 1.4rem; }
+.asked { background: #fff2bd; }
+.arrow { font-size: calc(var(--card) * .3); }
+
+.works { display: grid; place-items: center; width: calc(var(--card) * 1.1); height: calc(var(--card) * .92); border-radius: 1.2rem; background: linear-gradient(#8fd4ff, var(--c2)); border: 5px solid var(--c3); color: #fff; font-size: calc(var(--card) * .5); font-weight: 700; line-height: 1; }
+.running { animation: shake .3s linear 4; }
+@keyframes shake { 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+
+.card { display: grid; place-content: center; justify-items: center; gap: .2rem; width: var(--card); height: var(--card); border-radius: 1.2rem; background: #fff; font-size: calc(var(--card) * .46); font-weight: 700; line-height: 1; }
+.line .card { border: 4px solid var(--c1); }
+.line .open { border-style: dashed; color: var(--c2); font-size: calc(var(--card) * .6); }
+.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .16rem; width: calc(var(--card) * .74); height: calc(var(--card) * .28); align-content: flex-start; }
+.dots i { width: calc(var(--card) * .085); height: calc(var(--card) * .085); border-radius: 50%; background: var(--c2); }
+
+.choices { --choice: clamp(6rem, min(24vh, 13vw), 11rem); --card: calc(var(--choice) * .84); max-width: 32rem; }

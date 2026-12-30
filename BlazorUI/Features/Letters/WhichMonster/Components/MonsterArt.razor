@@ -1,0 +1,28 @@
+<svg class="@(Monster.Big ? "monster" : "monster little")" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M52 62 L34 18 L82 44 Z M148 62 L166 18 L118 44 Z" fill="@Dark"/>
+    <path d="M66 178 V194 M134 178 V194" stroke="@Dark" stroke-width="20" stroke-linecap="round"/>
+    <ellipse cx="100" cy="112" rx="74" ry="74" fill="@Colour"/>
+    @if (Monster.Striped)
+    {
+        <path d="M62 52 H138 M34 140 H166 M44 158 H156 M66 176 H134" stroke="@Dark" stroke-width="9" stroke-linecap="round"/>
+    }
+    else
+    {
+        <path d="M74 50 h.1 M126 50 h.1 M46 142 h.1 M154 142 h.1 M66 164 h.1 M134 164 h.1 M100 172 h.1 M100 46 h.1" stroke="@Dark" stroke-width="16" stroke-linecap="round"/>
+    }
+    <circle cx="74" cy="88" r="19" fill="#fff"/>
+    <circle cx="126" cy="88" r="19" fill="#fff"/>
+    <circle cx="76" cy="90" r="9" fill="#2b2440"/>
+    <circle cx="124" cy="90" r="9" fill="#2b2440"/>
+    @if (Monster.Happy)
+    {
+        <path d="M68 116 H132 Q128 150 100 150 Q72 150 68 116 Z" fill="#2b2440"/>
+        <path d="M84 117 h12 v10 h-12 Z M106 117 h12 v10 h-12 Z" fill="#fff"/>
+    }
+    else
+    {
+        <path d="M74 138 Q100 110 126 138" fill="none" stroke="#2b2440" stroke-width="8" stroke-linecap="round"/>
+        <path d="M54 66 L80 60 M146 66 L120 60" stroke="#2b2440" stroke-width="7" stroke-linecap="round"/>
+        <path d="M60 106 Q50 124 60 128 Q70 124 60 106 Z" fill="#5ec3ff" stroke="#fff" stroke-width="2"/>
+    }
+</svg>

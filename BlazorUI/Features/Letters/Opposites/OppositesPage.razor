@@ -1,0 +1,18 @@
+@page "/letters/opposites"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="card" @onclick="SayPromptAsync" aria-label="Hør ordet igen">
+        <span class="@(_word.Small ? "pop-in small" : "pop-in")" @key="_play">@_word.Glyph</span>
+        <span class="turn" aria-hidden="true">⇄</span>
+        <span class="@(_answer.Small ? "small" : "")">@(Locked ? _answer.Glyph : "❔")</span>
+    </button>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.Word, option == _answer)" @onclick="() => PickAsync(option)"
+                    aria-label="@option.Word"><span class="@(option.Small ? "small" : "")">@option.Glyph</span></button>
+        }
+    </div>
+</GameFrame>

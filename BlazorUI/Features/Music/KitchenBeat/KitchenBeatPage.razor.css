@@ -1,0 +1,18 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 2.4vw, 2rem); }
+
+.card { --cell: min(14vh, 8.6vw, 8rem); display: grid; justify-items: center; gap: .4rem; padding: .8rem 1rem 1rem; border-radius: 2rem; background: #fff; border: 6px solid var(--c1); }
+.chef { background: #fff2dc; border-color: #f0b45c; }
+.chef:active { scale: .98; }
+.who { font-size: clamp(2.6rem, 10vh, 5rem); line-height: 1.1; }
+
+.grid { display: grid; grid-template-columns: repeat(4, var(--cell)); grid-auto-rows: var(--cell); gap: .4rem; }
+.cell { display: grid; place-items: center; border-radius: 1.2rem; background: #f3e4e0; border: 3px solid transparent; font-size: calc(var(--cell) * .6); line-height: 1; }
+.chef .cell { background: #fbe0b5; }
+.cell > span { opacity: .16; filter: grayscale(1); }
+.cell.on { background: #ffd0c5; border-color: var(--c2); }
+.cell.on > span { opacity: 1; filter: none; }
+.cell.now { border-color: #6b5c95; }
+.cell.on.now { scale: 1.12; background: #ffe27a; }
+
+.tools { display: grid; justify-items: center; gap: 1.4rem; }
+.play:disabled { opacity: .4; cursor: default; }

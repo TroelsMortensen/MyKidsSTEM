@@ -1,0 +1,26 @@
+@page "/logic/fix-the-path"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="board @(WobbleKey == "board" ? "wobble" : "")" style="--columns:@_columns;--rows:@_rows" @key="_play">
+            @for (var i = 0; i < _ground.Length; i++)
+            {
+                var cell = i;
+                if (_signs.TryGetValue(cell, out var turns))
+                {
+                    <button type="button" class="@(ShowHint && turns % 4 != _right[cell] ? "cell sign hint-glow" : "cell sign")" @key="cell"
+                            @onclick="() => TurnAsync(cell)" aria-label="Skilt @(cell + 1)" data-turn="@(turns % 4)">
+                        <svg viewBox="0 0 100 100" style="rotate:@(turns * 90)deg" aria-hidden="true"><path d="M14 38 H52 V16 L90 50 L52 84 V62 H14 Z"/></svg>
+                    </button>
+                }
+                else
+                {
+                    <span class="cell" @key="cell">@(_ground[cell] switch { Goal => "🌰", Puddle => "💧", _ => "" })</span>
+                }
+            }
+            <span class="walker" style="left:@(100 * (_at % _columns) / _columns)%;top:@(100 * (_at / _columns) / _rows)%">🐿️</span>
+        </div>
+        <button type="button" class="check go" disabled="@_walking" @onclick="GoAsync" aria-label="Gå">▶</button>
+    </div>
+</GameFrame>

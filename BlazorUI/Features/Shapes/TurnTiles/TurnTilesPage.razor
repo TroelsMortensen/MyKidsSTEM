@@ -1,0 +1,23 @@
+@page "/shapes/turn-tiles"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="@(Locked ? "board whole" : "board")" style="--columns:@_columns;--rows:@_rows" @key="_play">
+        @for (var i = 0; i < _turns.Length; i++)
+        {
+            var tile = i;
+            <button type="button" class="@(Glows(tile) ? "tile hint-glow" : "tile")" @key="tile" @onclick="() => TurnAsync(tile)"
+                    aria-label="Drej brik @(tile + 1)" data-turn="@(_turns[tile] % 4)">
+                <span class="turning" style="rotate:@(_turns[tile] * 90)deg">
+                    <span class="picture" style="left:@(-100 * (tile % _columns))%;top:@(-100 * (tile / _columns))%">
+                        <span class="main">@_picture.Main</span>
+                        <span class="corner">@_picture.Sky</span>
+                        <span class="corner right">@_picture.Sky</span>
+                        <span class="corner low">@_picture.Ground</span>
+                        <span class="corner low right">@_picture.Ground</span>
+                    </span>
+                </span>
+            </button>
+        }
+    </div>
+</GameFrame>
