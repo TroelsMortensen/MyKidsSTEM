@@ -1,8 +1,8 @@
 # MyKidsSTEM — Games
 
-What each of the 104 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The shared rules, including landscape-only play, are in [srs.md](srs.md).
+What each of the 104 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The conventions every game follows, including landscape-only play, are in [rules.md](rules.md).
 
-Every built game speaks a Danish instruction, plays a few short rounds that mostly get harder, wobbles on a wrong answer, shows a hint after two misses, and gives a star and a sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed in [srs.md](srs.md).
+Built games follow [rules.md](rules.md): a Danish instruction, short rounds that mostly get harder, a wobble on a wrong answer, a hint after two misses, and a star and a sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed there too.
 
 ## Built
 

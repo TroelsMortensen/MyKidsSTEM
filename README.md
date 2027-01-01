@@ -12,6 +12,16 @@ Play it at <https://troelsmortensen.github.io/MyKidsSTEM/>.
 
 If speech is silent, or an English voice is reading Danish words, install the Danish voice data on the tablet. See [Danish voice](#danish-voice).
 
+## Install on the tablet
+
+The published app can be installed from Chrome, so it opens from the home screen without the address bar.
+
+1. Open <https://troelsmortensen.github.io/MyKidsSTEM/> in Chrome on the tablet, while the tablet is online.
+2. Open the Chrome menu and choose **Install app** or **Add to Home screen**.
+3. Launch **MyKidsSTEM** from the home screen.
+
+After that first online visit, the installed app can open without Wi-Fi. A newly published version is used the next time the app is fully closed and opened again. Stars and stickers stay in that browser's storage, including the installed app.
+
 ## Danish voice
 
 The app speaks with the tablet's own speech engine. Chrome on Android uses **Speech Recognition & Synthesis from Google**. The app asks that engine for a Danish voice. It does not ship a voice of its own.
@@ -57,14 +67,14 @@ Find the computer's IPv4 address with `ipconfig`, then open `http://<that addres
 
 ## Publish
 
-A push to `master` publishes the app to GitHub Pages. The workflow can also be started by hand from the Actions tab. Details are in [docs/architecture.md](docs/architecture.md).
+A push to `master` publishes the app to GitHub Pages. The workflow can also be started by hand from the Actions tab. The published build is a PWA: it includes the web app manifest, icons, and the offline service worker. Details are in [docs/architecture.md](docs/architecture.md).
 
 ## Docs
 
 | File | What it is |
 |------|------------|
 | [docs/srs.md](docs/srs.md) | What the app is for, and the task list |
+| [docs/rules.md](docs/rules.md) | What every game must follow |
 | [docs/architecture.md](docs/architecture.md) | How the code is organised, and how to add a game |
 | [docs/GameIdeas.md](docs/GameIdeas.md) | What each game does, and ideas not built yet |
 | [docs/todo.md](docs/todo.md) | Short notes of work still to do |
-| [docs/rules.md](docs/rules.md) | Short notes of rules still to apply |

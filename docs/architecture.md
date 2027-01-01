@@ -2,7 +2,7 @@
 
 Living architectural guide for the MyKidsSTEM Blazor WebAssembly app. Update this document when decisions change. Do not invent patterns in code that are not covered here without agreement first.
 
-How to play, run and publish the app is in the [README](../README.md). Product rules (landscape, hints, progress, speech) live in [srs.md](srs.md). What each game does is in [GameIdeas.md](GameIdeas.md).
+How to play, run and publish the app is in the [README](../README.md). What the app is for, and how progress is saved, is in [srs.md](srs.md). What every game must follow is in [rules.md](rules.md). What each game does is in [GameIdeas.md](GameIdeas.md).
 
 ## Ask-first rule
 
@@ -12,15 +12,17 @@ Silent invention of new layers, catalogs, persistence, or cross-cutting services
 
 ## What runs where
 
-The app is a static site. The browser downloads it once and runs the games on the device. There is no server code and no database.
+The app is a static site. The browser downloads it once and runs the games on the device. There is no server code and no database. After the first online visit, the published PWA can start from the service-worker cache.
 
 ```mermaid
 flowchart LR
   Browser[Tablet browser]
+  Cache[Service worker cache]
   App[Blazor app]
   Speech[Device Danish voice]
   Storage[Browser local storage]
-  Browser --> App
+  Browser --> Cache
+  Cache --> App
   App --> Speech
   App --> Storage
 ```
@@ -31,6 +33,7 @@ flowchart LR
 | Rules of one game | That game's folder under `Features/` | Which answer is right, how a round gets harder |
 | Shared game behaviour | `Shared/Components`, `Shared/Services`, `Shared/Models` | Rounds, speech, dragging, saved stars |
 | Browser work C# cannot do well | `wwwroot/js/` | Speech, sound effects, touch dragging, finger drawing |
+| Install and offline cache | `wwwroot/manifest.webmanifest`, service worker, icons | Home-screen install, start without Wi-Fi after the first visit |
 
 `Program.cs` registers the two shared services, loads saved progress, then starts the app:
 
@@ -50,6 +53,8 @@ flowchart LR
 Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub Pages serves the app from a sub-path.
 
 ## Adding a game
+
+Follow [rules.md](rules.md) for the conventions every game shares.
 
 1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The title and the tile emoji live there too. The emoji is drawn by the device; there is no icon file.
 2. Create `Features/{Subject}/{Game}/{Game}Page.razor` with `@page "/{id}"` and `@inherits GamePageBase`, and wrap the content in `<GameFrame Game="this">`.
@@ -112,6 +117,13 @@ BlazorUI/
     js/drag.js
     js/draw.js
     fonts/                # bundled, with their licences
+    manifest.webmanifest  # install name, colours, icons
+    service-worker.js     # development: no offline cache
+    service-worker.published.js
+    icon-192.png
+    icon-512.png
+    icon-512-maskable.png
+    favicon.png
 ```
 
 ## Ownership rules
@@ -201,6 +213,7 @@ flowchart TD
 ## Rules worth knowing
 
 - **Links and script imports are relative** (`href="stickers"`, `./js/audio.js`), because GitHub Pages serves the app from a sub-path.
+- **The service worker is registered with a relative URL** (`service-worker.js`), so it stays under `/<repository>/`. The manifest `start_url` and `scope` are `./` for the same reason.
 - **Do not use native HTML drag and drop.** It is unreliable on touch screens. Use `DragArea`.
 - **Touch is handled on purpose.** `drag.js` and `draw.js` stop the browser treating a drag as a scroll, which would otherwise swallow the next tap. Draggable items answer when the finger lifts. A normal `click` still covers the keyboard.
 - **Inside `Features/`, write `int.Max` or `System.Math`.** The `Features.Math` namespace hides `System.Math`.
@@ -224,10 +237,12 @@ flowchart TD
 
 The workflow:
 
-1. Publishes `BlazorUI` in Release. That build is trimmed.
-2. Sets `<base href>` to the repository path, so scripts and links resolve under `/<repository>/`.
+1. Sets `<base href>` in `wwwroot/index.html`, and `const base` in `service-worker.published.js`, to the repository path. This happens **before** publish so the service worker integrity hashes match the published files.
+2. Publishes `BlazorUI` in Release. That build is trimmed. Publish replaces `service-worker.js` with the contents of `service-worker.published.js` and writes `service-worker-assets.js`.
 3. Copies `index.html` to `404.html`, so opening or reloading a game address still loads the app. That address returns status 404 together with the page. This is expected on Pages.
 4. Adds `.nojekyll`, so Pages serves files whose names start with `_`, such as `_framework`.
+
+The published service worker caches the app for offline use. Development (`dotnet run`) registers the empty `service-worker.js`, so edits show up without fighting a cache. A new published version is used after every installed window is closed.
 
 Locally, `dotnet run --project BlazorUI` serves the app from `/`. How to open it on the tablet is in the [README](../README.md).
 

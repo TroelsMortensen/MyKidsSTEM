@@ -1,6 +1,6 @@
 # MyKidsSTEM — Software Requirements Specification
 
-Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to play, run and publish it is in the [README](../README.md).
+Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What to follow in every game is in [rules.md](rules.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to play, run and publish it is in the [README](../README.md).
 
 ## Purpose
 
@@ -13,7 +13,7 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 - Deliver short, enjoyable learning sessions in a browser, on a tablet held on its side.
 - Offer a large library of games across the six subjects. The library now has **104 games**.
 - Keep the child UI **symbol- and glyph-first**. Use Danish speech, and Danish text only where words are necessary.
-- Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md)).
+- Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md) and [rules.md](rules.md)).
 
 ## Non-goals (for now)
 
@@ -53,10 +53,10 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 |------|--------|
 | UI app | Blazor WebAssembly (`BlazorUI`) |
 | Runtime | .NET 10 |
-| Host | GitHub Pages (static files, no backend). Published at <https://troelsmortensen.github.io/MyKidsSTEM/>. See `.github/workflows/deploy-pages.yml`. |
+| Host | GitHub Pages (static files, no backend). Published at <https://troelsmortensen.github.io/MyKidsSTEM/>. See `.github/workflows/deploy-pages.yml`. The published app is an installable PWA and can run offline after the first online visit. |
 | Main device | Android tablet (Chrome), touch first, held on its side |
 | Speech | The device's own Danish voice |
-| Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. No icon files. |
+| Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. Game pictures are not icon files. The home-screen and browser icons come from `app-icon.png`. |
 | Docs | The [README](../README.md), and `docs/` (this SRS, architecture, game ideas, todo, rules) |
 
 ## Screens
@@ -70,36 +70,22 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 
 Every screen keeps the same slim top bar: home, the sticker book, and sound on or off.
 
-## How a game works
+## Playing a game
 
-1. The game speaks a Danish instruction. 🔊 repeats it.
-2. The child plays a short round. Most games have about five rounds, and later rounds are a little harder.
-3. A right answer brings confetti and the next round. A finished round is a star in the game bar.
-4. A wrong answer wobbles. Nothing is taken away, and the child may try again.
-5. After two misses in the same round, the game shows a hint.
-6. Finishing the last round gives one star for that game, up to three, and the next sticker. When the sticker book is full, the reward is a trophy.
-7. The reward screen offers play again, or home.
-
-Some games have nothing to get wrong, so the wobble and the hint do not apply: *Vendespil* and *Lydvendespil* never count a mistake, *Vandrøret*, *Trafikprop*, *Drej brikkerne* and *Solens skygge* have no wrong moves and show a hint after a number of moves instead, the swap games have no wrong moves, and *Skriv bogstaver*, *Labyrint*, *Slå takten*, the free-play tiles, *Xylofon*, *Tegn selv*, *Klisterbilledet* and *Lav en sang* have no wrong answers. *Tegn selv*, *Klisterbilledet* and *Lav en sang* are a single round, and the child decides when it is finished. The drawing, the sticker picture and the song are not saved.
+Every game follows the conventions in [rules.md](rules.md): a shown and spoken Danish instruction, 🔊 to hear it again, short rounds, gentle mistakes, hints, rewards, and landscape play. Games that have nothing to get wrong are listed there too.
 
 ## UX principles
 
 - Slim **top bar** with home, the sticker book and sound on or off.
 - Front page is a **tile layout**, grouped by subject. A tile opens that game and shows how many times it has been finished.
-- **Games are played in landscape only.** Held upright, a game is covered by a "turn your tablet" picture and keeps the round. Home stays available. The home page and the sticker book work both ways. A website cannot force the tablet to rotate, so Android auto-rotate must be on.
+- The home page and the sticker book work with the tablet held upright or on its side. Games are played on its side; see [rules.md](rules.md).
 - Large tap targets suitable for a young child.
 - Prefer symbols and glyphs over sentences.
-- **Wrong answer:** a gentle wobble, then try again. After two misses the game shows a hint. Unlimited tries.
-- **Choosing a number:** always ten numbers to choose from, so the answer cannot easily be guessed. They stand in counting order, except in *Lyt efter tallet*, where the child must recognise the number.
-- **Finished game:** one star for that game (three at most) and a new sticker for the sticker book. The book holds 60 stickers.
-- **Speech:** instructions are spoken in Danish. If sound is off, or the device has no Danish voice, the line is shown as text so a grown-up can read it aloud.
-- *Høj eller lav?*, *Hvilket instrument?*, *Hurtig eller langsom?*, *Lav en sang*, *Op eller ned?* and *Lydvendespil* need sound. With sound off they show a button that turns it on.
-- Browsers block sound until the first touch. A game opened by its address stays quiet until then, and then the instruction is spoken.
 
 ## Progress
 
 - Saved only in the browser that is playing, under `mykidsstem.progress.v1`.
-- Each finished game adds one star for that game, up to three, and one sticker, until the book of 60 is full.
+- Each finished game adds one star for that game, up to three, and one sticker, until the book of 60 is full. How a finished game rewards the child is in [rules.md](rules.md).
 - The sound setting is saved with them.
 - Unreadable saved data does not stop the app. It starts from zero.
 - Clearing the site's data, or playing in another browser or on another device, starts over.
@@ -114,11 +100,11 @@ Some games have nothing to get wrong, so the wobble and the hint do not apply: *
 
 ## Architecture
 
-Structural rules, folder layout, routing, and the ask-first living-document process live in [architecture.md](architecture.md). Follow that guide when implementing. If something is unclear, ask before inventing a pattern.
+Structural rules, folder layout, routing, and the ask-first living-document process live in [architecture.md](architecture.md). Conventions that every game must follow live in [rules.md](rules.md). Follow those guides when implementing. If something is unclear, ask before inventing a pattern.
 
 ## Task tracker
 
-Work is tracked as numbered tasks with nested checkboxes. When a new game or feature is planned, add a task subsection that describes **what** and **how it should work**, then break it into sub-tasks. Mark items `[x]` when done. Follow [architecture.md](architecture.md). If anything is unclear, ask first and update the docs.
+Work is tracked as numbered tasks with nested checkboxes. When a new game or feature is planned, add a task subsection that describes **what** and **how it should work**, then break it into sub-tasks. Mark items `[x]` when done. Follow [architecture.md](architecture.md) and [rules.md](rules.md). If anything is unclear, ask first and update the docs.
 
 ### Task 1 — Docs
 
@@ -257,6 +243,17 @@ Three or four possible answers made it too easy to guess.
 - [x] A layout for ten answers in `GameFrame`, still with large buttons
 - [ ] Check on the real Android tablet that the buttons are easy to hit
 
+### Task 13 — Installable / offline app
+
+Make the published app a PWA so a parent can install it from Chrome on the tablet. After the first online visit it can open without Wi-Fi. A new version is used after the installed app is fully closed.
+
+**Expected result:** Chrome offers Install app / Add to Home screen. Launching from the home screen opens without the address bar. Games still load under `/MyKidsSTEM/`.
+
+- [x] Manifest, icons from `app-icon.png`, and the official Blazor service worker
+- [x] GitHub Pages base path rewritten before publish, so the service worker integrity hashes stay valid
+- [x] Docs updated for install and offline use
+- [ ] Install and try offline on the real Android tablet
+
 ## Later / parked
 
 Not designed yet. Revisit when ready, and promote into a numbered task when we start:
@@ -265,6 +262,5 @@ Not designed yet. Revisit when ready, and promote into a numbered task when we s
 - Recorded voice in place of the browser voice
 - Letter sounds (phonics) in addition to letter names
 - Difficulty that adapts to the child (today each game simply gets harder round by round)
-- Installable / offline app
 - Parent page (reset progress, choose subjects, type the child's name for *My name*)
 - Playing games with the tablet held upright
