@@ -113,7 +113,7 @@ Some games have no wrong answers, so the hint checks do not apply: *Vendespil*, 
 
 | Game | Check in particular |
 |------|---------------------|
-| Bogstavfliser | All 29 letters are there, including Æ, Ø and Å. Letter names sound right, and case changes on every tap. |
+| Bogstavfliser | All 29 letters are there, including Æ, Ø and Å. Each tile shows both cases, like `A a`, in the same font. Letter names sound right, and font and colour change on every tap. |
 | Lyt efter bogstavet | Letters that sound alike (B/P/D, M/N) can be told apart on **your** tablet's voice. |
 | Første bogstav | The picture clearly shows the spoken word. Tapping it repeats the word. |
 | Store og små | Pairs work by dragging and by tapping. |
