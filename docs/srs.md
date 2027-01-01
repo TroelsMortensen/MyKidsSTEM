@@ -34,7 +34,7 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 
 ## Library
 
-The home page lists games from one place, `GameCatalog`. A tile shows an **emoji**, the Danish title, and up to three stars.
+The home page lists games from one place, `GameCatalog`. A tile shows an **emoji**, the Danish title, and, for a completable game, up to five stars.
 
 | Subject | Danish title | Games |
 |---------|--------------|------:|
@@ -64,11 +64,11 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 | Screen | Route | What it is |
 |--------|-------|------------|
 | Home | `/` | Greeting, mascot, and the six subjects with their game tiles |
-| Sticker book | `/stickers` | Won stickers, and empty places for the ones still to win. Tapping a won sticker makes a sound. |
+| Sticker book | `/stickers` | One slot per completable game, grouped by subject. Unearned stickers are question marks. Tapping a slot opens that game. |
 | A game | `/{subject}/{game}` | The game, with the shared game bar |
 | Missing page | any other address | A short "not found" page with a way home |
 
-Every screen keeps the same slim top bar: home, the sticker book, and sound on or off.
+Every screen keeps the same slim top bar: home, the sticker book, and sound on or off. On a game page the centre of that bar also shows the game's home-tile emoji and Danish title, so a grown-up can see which game is open when the browser tab is hidden.
 
 ## Playing a game
 
@@ -76,16 +76,16 @@ Every game follows the conventions in [rules.md](rules.md): a shown and spoken D
 
 ## UX principles
 
-- Slim **top bar** with home, the sticker book and sound on or off.
-- Front page is a **tile layout**, grouped by subject. A tile opens that game and shows how many times it has been finished.
+- Slim **top bar** with home, the sticker book and sound on or off. On a game page the centre shows the same emoji and Danish title as the home tile. Tapping that name does nothing.
+- Front page is a **tile layout**, grouped by subject. A tile opens that game. A completable game shows how many times it has been finished, up to five stars.
 - The home page and the sticker book work with the tablet held upright or on its side. Games are played on its side; see [rules.md](rules.md).
 - Large tap targets suitable for a young child.
 - Prefer symbols and glyphs over sentences.
 
 ## Progress
 
-- Saved only in the browser that is playing, under `mykidsstem.progress.v1`.
-- Each finished game adds one star for that game, up to three, and one sticker, until the book of 60 is full. How a finished game rewards the child is in [rules.md](rules.md).
+- Saved only in the browser that is playing, under `mykidsstem.progress.v2`.
+- Each finished completable game adds one star for that game, up to five, and upgrades that game's sticker ring. How a finished game rewards the child is in [rules.md](rules.md).
 - The sound setting is saved with them.
 - Unreadable saved data does not stop the app. It starts from zero.
 - Clearing the site's data, or playing in another browser or on another device, starts over.
@@ -253,6 +253,32 @@ Make the published app a PWA so a parent can install it from Chrome on the table
 - [x] GitHub Pages base path rewritten before publish, so the service worker integrity hashes stay valid
 - [x] Docs updated for install and offline use
 - [ ] Install and try offline on the real Android tablet
+
+### Task 14 — Game name in the top bar
+
+The app is often played with the browser chrome hidden, or as an installed PWA, so the game's name is not visible in a tab.
+
+**Expected result:** on each game page, the centre of the top bar shows that game's home-tile emoji and Danish title. Home, the sticker book and sound stay as they are. Tapping the name does nothing. Home, the sticker book and the not-found page show no game name.
+
+- [x] Look up the current address in `GameCatalog` from `MainLayout`
+- [x] Show the matching tile emoji and Danish title in the centre of the top bar, with no tap action
+- [x] Leave the home, sticker-book and sound controls unchanged
+- [x] Update the living docs
+- [ ] Check on the real Android tablet, including a long title such as *Hurtig eller langsom?*
+
+### Task 15 — A sticker for each completable game
+
+The old book of 60 unrelated stickers filled quickly. Each completable game now has its own sticker, pictured with the home-tile emoji.
+
+**Expected result:** finishing a completable game adds a star, up to five, and upgrades that game's sticker ring: bronze, silver, gold, glitter, then shimmer in the subject colour. The reward card shows the previous look, then morphs to the new one. Games with nothing to complete keep their ✓ ending and earn neither a star nor a sticker. Saved progress starts over under a new storage key.
+
+- [x] One sticker per completable game, question mark until first earned
+- [x] Five home stars and five sticker rings
+- [x] Reward card morphs from the previous sticker look to the new one
+- [x] *Tegn selv*, *Klisterbilledet* and *Lav en sang* have no sticker and no stars
+- [x] New save format `mykidsstem.progress.v2`; old progress is not read
+- [x] Living docs updated, including the rule that every new completable game brings a sticker slot
+- [ ] Check the rings, the morph and five stars on the real Android tablet
 
 ## Later / parked
 

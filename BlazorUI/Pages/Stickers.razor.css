@@ -1,16 +1,34 @@
 .book { max-width: 70rem; margin: 1.2rem auto 5rem; padding: 1.4rem; }
 h1 { margin-bottom: 1rem; text-align: center; font-size: 2.2rem; }
 
+.subject { margin-bottom: 1.4rem; }
+
+h2 {
+    display: inline-block;
+    margin-bottom: .7rem;
+    padding: .3rem 1.2rem .4rem .8rem;
+    border-radius: 2rem;
+    background: #fff;
+    color: var(--c3);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
 .sheet {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
     gap: 1.1rem;
     padding: 1.6rem;
     border-radius: 2.6rem;
-    border: 8px solid #ff9ac6;
+    border: 8px solid var(--c1);
     background: #fffaf0;
 }
 
-.slot { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: 4px dashed #dccff5; color: #dccff5; font-size: 2.4rem; line-height: 1; }
-.slot.won { border: 0; background: radial-gradient(circle, #fff 50%, #ffeb8a); box-shadow: 0 .3rem .6rem rgb(58 42 99 / .2); font-size: 3.7rem; }
-.slot.won:active { animation: wobble .5s; }
+.slot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.slot:active { animation: wobble .5s; }

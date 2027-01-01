@@ -68,12 +68,12 @@ public static class GameCatalog
             new("shapes/build-picture", "Byg et billede", "🏡"),
             new("shapes/jigsaw", "Puslespil", "🖼️"),
             new("shapes/bead-board", "Perleplade", "📿"),
-            new("shapes/free-drawing", "Tegn selv", "🖍️"),
+            new("shapes/free-drawing", "Tegn selv", "🖍️", HasSticker: false),
             new("shapes/fitting-piece", "Hvilken brik passer?", "🗝️"),
             new("shapes/colour-by-number", "Mal efter tal", "👩‍🎨"),
             new("shapes/shape-detective", "Formdetektiven", "🕵️"),
             new("shapes/turn-tiles", "Drej brikkerne", "🔄"),
-            new("shapes/sticker-scene", "Klisterbilledet", "🏞️")
+            new("shapes/sticker-scene", "Klisterbilledet", "🏞️", HasSticker: false)
         ]),
         new("logic", "Tænk", "💡",
         [
@@ -122,7 +122,7 @@ public static class GameCatalog
             new("music/drum-beat", "Slå takten", "🥁"),
             new("music/high-low", "Høj eller lav?", "🐭"),
             new("music/instruments", "Hvilket instrument?", "🎺"),
-            new("music/song-maker", "Lav en sang", "🎼"),
+            new("music/song-maker", "Lav en sang", "🎼", HasSticker: false),
             new("music/knock-knock", "Bank, bank!", "🚪"),
             new("music/fast-slow", "Hurtig eller langsom?", "🐢"),
             new("music/up-down", "Op eller ned?", "🎢"),
@@ -131,6 +131,17 @@ public static class GameCatalog
         ])
     ];
 
+    public static IEnumerable<GameInfo> StickerGames =>
+        Subjects.SelectMany(subject => subject.Games).Where(game => game.HasSticker);
+
     public static GameInfo Get(string gameId) =>
         Subjects.SelectMany(subject => subject.Games).First(game => game.Id == gameId);
+
+    /// <summary>Finds the game whose route matches a base-relative path, or null when the address is not a game.</summary>
+    public static GameInfo? FindByRoute(string relativePath)
+    {
+        var path = relativePath.Split('?', '#')[0].Trim('/');
+        return Subjects.SelectMany(subject => subject.Games)
+            .FirstOrDefault(game => game.Id.Equals(path, StringComparison.OrdinalIgnoreCase));
+    }
 }

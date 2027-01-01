@@ -42,7 +42,16 @@
         <div class="reward" role="dialog" aria-label="Du klarede det">
             <div class="reward-card pop-in">
                 <div class="reward-buddy"><Mascot Mood="Mood.Cheer"/></div>
-                <div class="sticker">@(Game.Reward ?? "🏆")</div>
+                @if (Game.Reward is not null)
+                {
+                    <div class="sticker @(Upgraded ? "upgraded" : "")">
+                        <StickerBadge Glyph="@Game.Reward.Glyph" Level="ShownLevel" Large="true"/>
+                    </div>
+                }
+                else
+                {
+                    <div class="cheer" aria-hidden="true">@Game.Info.Glyph</div>
+                }
                 <div class="actions">
                     <button type="button" class="again" @onclick="Game.Restart" aria-label="Spil igen">🔄</button>
                     <a class="leave" href="" aria-label="Hjem">🏠</a>

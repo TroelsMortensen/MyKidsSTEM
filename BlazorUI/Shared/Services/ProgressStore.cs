@@ -8,16 +8,16 @@ namespace BlazorUI.Shared.Services;
 /// <summary>Stars, stickers and the sound setting, kept in this browser's local storage only.</summary>
 public sealed class ProgressStore(IJSRuntime js)
 {
-    public const int MaxStars = 3;
-    private const string StorageKey = "mykidsstem.progress.v1";
+    public const int MaxStars = StickerBook.MaxLevel;
+    private const string StorageKey = "mykidsstem.progress.v2";
 
     private ProgressData _data = new();
-
-    public int StickerCount => int.Clamp(_data.Stickers, 0, StickerBook.All.Count);
 
     public bool Muted => _data.Muted;
 
     public int StarsFor(string gameId) => int.Clamp(_data.Stars.GetValueOrDefault(gameId), 0, MaxStars);
+
+    public int EarnedStickerCount => GameCatalog.StickerGames.Count(game => StarsFor(game.Id) > 0);
 
     public async Task LoadAsync()
     {
@@ -35,20 +35,14 @@ public sealed class ProgressStore(IJSRuntime js)
         }
     }
 
-    /// <summary>Records a finished game and returns the sticker it unlocked, or null when the book is full.</summary>
-    public async Task<string?> RecordFinishAsync(string gameId)
+    /// <summary>Records a finished sticker game and returns the sticker before and after this finish.</summary>
+    public async Task<StickerReward> RecordFinishAsync(string gameId)
     {
-        _data.Stars[gameId] = int.Min(StarsFor(gameId) + 1, MaxStars);
-
-        string? sticker = null;
-        if (StickerCount < StickerBook.All.Count)
-        {
-            sticker = StickerBook.All[StickerCount];
-            _data.Stickers = StickerCount + 1;
-        }
-
+        var from = StarsFor(gameId);
+        var to = int.Min(from + 1, MaxStars);
+        _data.Stars[gameId] = to;
         await SaveAsync();
-        return sticker;
+        return new StickerReward(GameCatalog.Get(gameId).Glyph, from, to);
     }
 
     public async Task SetMutedAsync(bool muted)
@@ -74,7 +68,6 @@ public sealed class ProgressStore(IJSRuntime js)
 public sealed class ProgressData
 {
     public Dictionary<string, int> Stars { get; set; } = [];
-    public int Stickers { get; set; }
     public bool Muted { get; set; }
 }
 

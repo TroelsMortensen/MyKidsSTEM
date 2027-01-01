@@ -14,7 +14,43 @@ public partial class GameFrame : IDisposable
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
+    private bool _rewardReady;
+    private bool _disposed;
+    private int _shownLevel;
+    private bool _upgraded;
+
+    private int ShownLevel => _shownLevel;
+    private bool Upgraded => _upgraded;
+
     protected override void OnInitialized() => Audio.Changed += OnAudioChanged;
+
+    protected override void OnParametersSet()
+    {
+        if (!Game.Finished)
+        {
+            _rewardReady = false;
+            _shownLevel = 0;
+            _upgraded = false;
+            return;
+        }
+
+        if (Game.Reward is not { } reward || _rewardReady) return;
+
+        _rewardReady = true;
+        _shownLevel = reward.FromLevel;
+        _upgraded = false;
+        if (reward.ToLevel > reward.FromLevel)
+            _ = MorphAsync(reward.ToLevel);
+    }
+
+    private async Task MorphAsync(int toLevel)
+    {
+        await Task.Delay(750);
+        if (_disposed || !Game.Finished) return;
+        _shownLevel = toLevel;
+        _upgraded = true;
+        await InvokeAsync(StateHasChanged);
+    }
 
     private bool IsDone(int round) => round < Game.Round || (round == Game.Round && Game.Locked);
 
@@ -22,5 +58,9 @@ public partial class GameFrame : IDisposable
 
     private void OnAudioChanged() => InvokeAsync(StateHasChanged);
 
-    public void Dispose() => Audio.Changed -= OnAudioChanged;
+    public void Dispose()
+    {
+        _disposed = true;
+        Audio.Changed -= OnAudioChanged;
+    }
 }

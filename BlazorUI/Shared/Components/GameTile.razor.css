@@ -18,6 +18,6 @@
 .glyph { font-size: 4.2rem; line-height: 1.1; filter: drop-shadow(0 .25rem 0 rgb(58 42 99 / .18)); }
 .tile:hover .glyph { animation: bob .8s ease-in-out infinite; }
 .name { font-size: 1.1rem; font-weight: 700; line-height: 1.15; text-shadow: 0 2px 0 var(--c3); }
-.stars { font-size: 1.35rem; line-height: 1; letter-spacing: .12rem; }
+.stars { font-size: 1.05rem; line-height: 1; letter-spacing: .04rem; }
 .star { color: rgb(255 255 255 / .4); }
 .star.won { color: #fff04d; text-shadow: 0 2px 0 var(--c3); }

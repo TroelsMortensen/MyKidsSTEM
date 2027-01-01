@@ -45,8 +45,8 @@ public abstract class GamePageBase : ComponentBase, IDisposable
     /// <summary>Danish line spoken at the start of the round and when the speaker button is tapped.</summary>
     public string Prompt { get; protected set; } = "";
 
-    /// <summary>Sticker won by finishing, or null when the book is full.</summary>
-    public string? Reward { get; private set; }
+    /// <summary>Sticker upgrade from this finish, or null when the game has no sticker.</summary>
+    public StickerReward? Reward { get; private set; }
 
     public bool ShowHint => Misses >= MissesBeforeHint && !Locked;
 
@@ -70,6 +70,7 @@ public abstract class GamePageBase : ComponentBase, IDisposable
     {
         Round = 0;
         Finished = false;
+        Reward = null;
         BeginRound();
         StateHasChanged();
     }
@@ -169,7 +170,9 @@ public abstract class GamePageBase : ComponentBase, IDisposable
 
     private async Task FinishAsync()
     {
-        Reward = await Progress.RecordFinishAsync(GameId);
+        if (Info.HasSticker)
+            Reward = await Progress.RecordFinishAsync(GameId);
+
         Finished = true;
         await Audio.PlayAsync(Sound.Win);
         _ = Audio.SpeakAsync(Reward is null ? "Hurra! Du klarede det!" : "Hurra! Du har fået et klistermærke!");

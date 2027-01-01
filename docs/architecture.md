@@ -44,10 +44,10 @@ flowchart LR
 ## UI shell
 
 - **Layout** (`MainLayout`): a painted sky, a slim top bar, then the page. There is no sidebar.
-- **Top bar**: home (`/`), sticker book (`/stickers`) and sound on or off. The sound button also updates when a game turns sound on.
+- **Top bar**: home (`/`), sticker book (`/stickers`) and sound on or off. The sound button also updates when a game turns sound on. On a game page, `MainLayout` looks up the current address in `GameCatalog` and shows that game's tile emoji and Danish title in the centre. The label is not a link.
 - **Front page** (`Pages/Home.razor`): a greeting and one tile per game, grouped by subject. The tiles come from `GameCatalog`.
-- **Sticker book** (`Pages/Stickers.razor`): the stickers won so far. The count is the child's progress; the stickers themselves are the first N pictures in `StickerBook`.
-- **Game pages**: the same top bar stays visible. Each game wraps its content in `GameFrame`.
+- **Sticker book** (`Pages/Stickers.razor`): one slot per completable game, grouped by subject. The slot shows a question mark until that game has been finished, then the game's tile emoji with the ring for its star count. Tapping a slot opens the game.
+- **Game pages**: the same top bar stays visible, with the game's name and icon in the centre. Each game wraps its content in `GameFrame`.
 - **Missing address**: `Pages/NotFound.razor`.
 
 Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub Pages serves the app from a sub-path.
@@ -56,7 +56,7 @@ Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub
 
 Follow [rules.md](rules.md) for the conventions every game shares.
 
-1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The title and the tile emoji live there too. The emoji is drawn by the device; there is no icon file.
+1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The title and the tile emoji live there too. The emoji is drawn by the device; there is no icon file. A completable game gets a sticker automatically. Set `HasSticker: false` only when the child decides the end, so the game has nothing to complete.
 2. Create `Features/{Subject}/{Game}/{Game}Page.razor` with `@page "/{id}"` and `@inherits GamePageBase`, and wrap the content in `<GameFrame Game="this">`.
 3. In the code-behind, set `GameId`, override `TotalRounds` if it is not 5, and set up each round and its Danish `Prompt` in `SetupRound()`.
 4. Report answers with `CorrectAsync()` and `WrongAsync(key)`. Use `StateClass(key, isAnswer)` on answer elements to get the wobble, hint and confirmation styling.
@@ -77,7 +77,7 @@ A game-local component needs an `_Imports.razor` in that game's folder, so the p
 2. The prompt is spoken. When it has finished, `AfterPromptAsync()` runs. Games that must be heard override that, instead of waiting a guessed number of seconds. Voices differ in speed.
 3. A right answer locks the round, plays the reward sound, speaks praise, and either starts the next round or finishes the game.
 4. A wrong answer increases `Misses`. From two misses, `ShowHint` is true until the next round.
-5. Finishing records a star and a sticker through `ProgressStore`, then `GameFrame` shows the reward.
+5. Finishing a completable game records a star through `ProgressStore`, then `GameFrame` shows that game's sticker. The card starts on the previous ring, or on a question mark, and morphs to the new ring. A game with `HasSticker: false` still shows the reward screen, with no star and no sticker.
 6. Leaving the game cancels anything still waiting. The lifetime token is cancelled and not disposed, because delayed work may still look at it.
 
 `Locked` is true from a correct answer until the next round. Games ignore further taps while it is set, so a fast child cannot finish the same round twice.
@@ -103,7 +103,7 @@ BlazorUI/
   Shared/
     Components/           # UI used by more than one game
     Services/             # GameCatalog, ProgressStore, AudioService
-    Models/               # GameInfo, Danish, Chance, Deck, StickerBook, sorting types
+    Models/               # GameInfo, Danish, Chance, Deck, StickerBook, StickerReward, sorting types
   Layout/
     MainLayout.razor      # sky, top bar, page
   Pages/
@@ -192,11 +192,12 @@ flowchart TD
 |-------|-------------|
 | `GamePageBase` | Every game. Rounds, spoken prompt, retry, hint, reward. |
 | `GameFrame` | Every game. Speaker, round stars, mascot, caption, confetti, reward, turn-the-tablet cover. |
+| `StickerBadge` | A circular sticker: question mark, or the game emoji with its bronze, silver, gold, glitter or shimmer ring. |
 | `AudioService` + `js/audio.js` | Speech and sounds. Effects and instruments are generated; there are no audio files. |
 | `DragArea` + `js/drag.js` | Anything the child drags. A tap, then a tap on the target, always works too. |
 | `DrawSurface` + `js/draw.js` | The child traces or draws on an SVG, as in *Skriv bogstaver*, *Labyrint*, *Prik til prik*, *Tegn selv* and *Trafikprop*. |
-| `ProgressStore` | Reading or recording stars, stickers and the sound setting. |
-| `GameCatalog` | The list of subjects and games. The home page is built from it. |
+| `ProgressStore` | Reading or recording stars and the sound setting. A completable game's star count is also its sticker level. |
+| `GameCatalog` | The list of subjects and games. The home page and the sticker book are built from it. |
 | `Danish` | Spoken number words, letter names and praise. |
 | `Chance`, `Deck<T>` | Random round setup, and dealing without repeats. |
 | `OrderBoard` | Put distinct items into order. The first item starts in place. |
@@ -206,7 +207,7 @@ flowchart TD
 | `ExploreTiles` | Tap every tile to hear it. The round ends when all have been heard. |
 | `BrickEquation` | Build the missing part of a sum with bricks. |
 | `SoundNeeded` | A game that cannot be played by eye. Shows "Slå lyden til" only while sound is off. |
-| `StickerBook` | The sticker pictures, in the order they are won. |
+| `StickerBook` | The five sticker levels, and the CSS name for each ring. |
 
 `SortBoard` takes `SortBin` and `SortItem`. Each item's emoji must be unique on that board, because the drag id is the emoji.
 
@@ -218,14 +219,14 @@ flowchart TD
 - **Touch is handled on purpose.** `drag.js` and `draw.js` stop the browser treating a drag as a scroll, which would otherwise swallow the next tap. Draggable items answer when the finger lifts. A normal `click` still covers the keyboard.
 - **Inside `Features/`, write `int.Max` or `System.Math`.** The `Features.Math` namespace hides `System.Math`.
 - **New types stored as JSON** must be added to the source-generated `ProgressJson` context, or the trimmed published build may fail to read them.
-- **Changing the saved format** needs a new version in the storage key (`mykidsstem.progress.v1`), or code that still reads the old one. Saved data is a star count per game id, the number of stickers won, and whether sound is muted.
+- **Changing the saved format** needs a new version in the storage key (`mykidsstem.progress.v2`), or code that still reads the old one. Saved data is a star count per game id, up to five, and whether sound is muted. The sticker ring is that same star count.
 - **Sounds a child must hear** start in `AfterPromptAsync()`. Do not guess with a fixed delay.
 - **A number is chosen among ten.** Use `Chance.TenNumbers(answer)`. With `SideBySide`, ten answers are laid out like the keys of a telephone.
 - **Design games for landscape only.** Use `SideBySide` when a question and its answers would otherwise stack. Limit large sizes by both height and width.
 - **Decimals in SVG or CSS** must use the invariant culture. On a Danish device `1.5` otherwise becomes `1,5`, which the browser rejects. Use whole numbers, or `DrawPoint.ToString()`.
 - **SVG `<text>` does not work in Razor**, which has its own `<text>` tag. Use HTML inside `foreignObject`.
 - **`OrderBoard` items must be distinct**, so *Byg ordet* cannot use a word with a repeated letter.
-- **Add stickers only at the end** of `StickerBook`. The saved number decides which stickers the child already has.
+- **A new completable game gets a sticker** from its `GameCatalog` line. Do not add a separate sticker list. Games with nothing to complete set `HasSticker: false`.
 - **Emoji**: stay with Emoji 12 (2019) or older, so older Android tablets can show them. Tile pictures and most game pictures are emoji, drawn by the device, so their look differs between Android, Windows and iPhone.
 - **Fonts** are bundled in `wwwroot/fonts` with their licences. Nothing is loaded from other sites.
 - **Bootstrap is not used.** The template's Bootstrap files were removed.

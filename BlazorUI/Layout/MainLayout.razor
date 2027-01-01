@@ -10,11 +10,25 @@
 </div>
 
 <nav class="top-bar">
-    <a class="bar-button" href="" aria-label="Hjem">🏠</a>
-    <span class="spacer"></span>
-    <a class="bar-button" href="stickers" aria-label="Klistermærker">📒</a>
-    <button type="button" class="bar-button" @onclick="ToggleSoundAsync"
-            aria-label="@(Audio.Muted ? "Slå lyd til" : "Slå lyd fra")">@(Audio.Muted ? "🔇" : "🔔")</button>
+    <div class="bar-side">
+        <a class="bar-button" href="" aria-label="Hjem">🏠</a>
+    </div>
+    @if (CurrentGame is not null)
+    {
+        <p class="game-name">
+            <span aria-hidden="true">@CurrentGame.Glyph</span>
+            @CurrentGame.Title
+        </p>
+    }
+    else
+    {
+        <span></span>
+    }
+    <div class="bar-side end">
+        <a class="bar-button" href="stickers" aria-label="Klistermærker">📒</a>
+        <button type="button" class="bar-button" @onclick="ToggleSoundAsync"
+                aria-label="@(Audio.Muted ? "Slå lyd til" : "Slå lyd fra")">@(Audio.Muted ? "🔇" : "🔔")</button>
+    </div>
 </nav>
 
 <main>@Body</main>

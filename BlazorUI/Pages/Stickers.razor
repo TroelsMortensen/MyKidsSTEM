@@ -3,19 +3,23 @@
 <PageTitle>Klistermærker</PageTitle>
 
 <div class="book">
-    <h1><span aria-hidden="true">📒</span> @Progress.StickerCount / @StickerBook.All.Count</h1>
-    <div class="sheet">
-        @for (var i = 0; i < StickerBook.All.Count; i++)
-        {
-            var sticker = StickerBook.All[i];
-            if (i < Progress.StickerCount)
-            {
-                <button type="button" class="slot won" @onclick="PopAsync" aria-label="Klistermærke">@sticker</button>
-            }
-            else
-            {
-                <span class="slot" aria-hidden="true">?</span>
-            }
-        }
-    </div>
+    <h1><span aria-hidden="true">📒</span> @Progress.EarnedStickerCount / @GameCatalog.StickerGames.Count()</h1>
+    @foreach (var subject in GameCatalog.Subjects)
+    {
+        var games = subject.Games.Where(game => game.HasSticker).ToList();
+        if (games.Count == 0) continue;
+
+        <section class="subject subject-@subject.Id">
+            <h2><span aria-hidden="true">@subject.Glyph</span> @subject.Title</h2>
+            <div class="sheet">
+                @foreach (var game in games)
+                {
+                    var level = Progress.StarsFor(game.Id);
+                    <a class="slot" href="@game.Id" aria-label="@game.Title">
+                        <StickerBadge Glyph="@game.Glyph" Level="level"/>
+                    </a>
+                }
+            </div>
+        </section>
+    }
 </div>

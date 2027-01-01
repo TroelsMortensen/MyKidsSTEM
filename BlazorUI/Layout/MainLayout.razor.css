@@ -2,7 +2,8 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: .8rem;
     height: var(--bar-height);
@@ -11,7 +12,22 @@
     border-bottom: 5px dotted #ffd93b;
 }
 
-.spacer { flex: 1; }
+.bar-side { display: flex; align-items: center; gap: .8rem; }
+.bar-side.end { justify-content: flex-end; }
+
+.game-name {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    max-width: min(52vw, 28rem);
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.game-name span { font-size: 1.7rem; line-height: 1; }
 
 .bar-button {
     display: grid;

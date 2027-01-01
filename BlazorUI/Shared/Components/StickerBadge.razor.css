@@ -1,0 +1,89 @@
+.badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 50%, #fff6d6);
+    font-size: 3.2rem;
+    line-height: 1;
+    box-shadow: 0 .3rem .6rem rgb(58 42 99 / .2);
+}
+
+.badge.large { font-size: 5.4rem; }
+
+.badge.unknown {
+    border: 4px dashed #dccff5;
+    background: transparent;
+    color: #dccff5;
+    font-size: 2.4rem;
+    box-shadow: none;
+}
+
+.badge.large.unknown { font-size: 4.2rem; }
+
+.badge.bronze { box-shadow: 0 0 0 .28rem #c4843c, 0 .3rem .6rem rgb(58 42 99 / .2); }
+
+.badge.silver {
+    box-shadow:
+        0 0 0 .32rem #c5ced8,
+        0 0 .7rem .12rem rgb(232 238 245 / .95),
+        0 .3rem .6rem rgb(58 42 99 / .2);
+}
+
+.badge.gold {
+    box-shadow:
+        0 0 0 .36rem #e0b023,
+        0 0 .85rem .18rem rgb(255 227 138 / .9),
+        0 .3rem .6rem rgb(58 42 99 / .2);
+}
+
+.badge.glitter {
+    box-shadow:
+        0 0 0 .38rem #f0c94a,
+        0 0 1rem .22rem rgb(255 236 150 / .95),
+        0 .3rem .6rem rgb(58 42 99 / .2);
+}
+
+.badge.glitter::before {
+    content: '';
+    position: absolute;
+    inset: -.15rem;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 28%, #fff 0 .12rem, transparent .14rem),
+        radial-gradient(circle at 78% 22%, #fff8c8 0 .1rem, transparent .12rem),
+        radial-gradient(circle at 70% 76%, #fff 0 .11rem, transparent .13rem),
+        radial-gradient(circle at 26% 72%, #ffe9a0 0 .09rem, transparent .11rem);
+    animation: twinkle 1.1s ease-in-out infinite alternate;
+}
+
+.badge.shimmer {
+    box-shadow:
+        0 0 0 .4rem var(--c1),
+        0 0 1.1rem .28rem var(--c2),
+        0 .3rem .6rem rgb(58 42 99 / .2);
+}
+
+.badge.shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 28%, rgb(255 255 255 / .75) 48%, transparent 68%);
+    background-size: 220% 100%;
+    animation: sheen 1.8s linear infinite;
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes sheen {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}

@@ -2,7 +2,7 @@
 
 What each of the 104 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The conventions every game follows, including landscape-only play, are in [rules.md](rules.md).
 
-Built games follow [rules.md](rules.md): a Danish instruction, short rounds that mostly get harder, a wobble on a wrong answer, a hint after two misses, and a star and a sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed there too.
+Built games follow [rules.md](rules.md): a Danish instruction, short rounds that mostly get harder, a wobble on a wrong answer, a hint after two misses, and, when the game can be completed, a star and that game's sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed there too. *Tegn selv*, *Klisterbilledet* and *Lav en sang* have nothing to complete, so they earn no star and no sticker.
 
 ## Built
 
@@ -327,7 +327,8 @@ Of the 147 ideas, 34 are still open, 51 are partly covered and 62 are covered.
 - I want a game, where a colour is shown, and the user has to try to mix colours to get that same colour.
 - I want a larger, more difficult labyrinth. When the player drags from the middle of a path, delete the path from the point forth, keeping the path between start and click. There is another labyrinth game, be inspired by it.
 - a 4x4 sudoku game.
-- a game similar to lightbot. There is a robot in a maze, and the player must program its movement, so it reaches the end of the maze. Movements can be move forward, turn left, turn right, and turn around. Harder levels may have a key which must be picked up first, to go through a door. There should be some kind of play button, and reset button.
+- a game similar to lightbot. Maybe I need a "programming" category? There is a robot in a maze, and the player must program its movement, so it reaches the end of the maze. Movements can be move forward, turn left, turn right, and turn around. Harder levels may have a key which must be picked up first, to go through a door. There should be some kind of play button, and reset button.
 - a game similar to the one above, but the player just directly controls the robot, using forward, back, turn left, turn right, movement keys.
 - find five differences between two pictures.
 - A game where the voice says a letter, and the player must find it in a grid of letters. Randomize the font as in other letter games. Though, we might need to limit to a smaller set of , which are not too obscure. I will need recommendations here. The point is to see letters in different shapes, e.g. with or without the serifs (?), or just a bit different, but not to confuse, so no wild fonts.
+- some kind of memory game, the game show tiles, face up, after 10 seconds (show a circular count down), swap them over, and the kid has to select pairs.

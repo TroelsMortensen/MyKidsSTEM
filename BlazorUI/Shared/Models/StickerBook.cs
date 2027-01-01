@@ -1,16 +1,24 @@
 namespace BlazorUI.Shared.Models;
 
-/// <summary>Stickers in the order they are unlocked, one per finished game.</summary>
+/// <summary>Sticker levels: one ring that improves as the same game is finished again.</summary>
 public static class StickerBook
 {
-    public static IReadOnlyList<string> All { get; } =
-    [
-        "🦄", "🚀", "🦖", "🌈", "🐙", "🍦", "🦋", "🚒", "🐼", "🎈",
-        "🦁", "🍓", "🐳", "🏰", "🦊", "⚽", "🐧", "🍩", "🦜", "🚜",
-        "🐢", "🎸", "🦒", "🌻", "🐝", "🚁", "🐨", "🍉", "🦕", "⛵",
-        "🐯", "🧁", "🦉", "🎠", "🐬", "🍄", "🐞", "👑", "🌟", "🏆",
-        // Only ever add at the end: the saved number decides which stickers a child already has.
-        "🦩", "🎡", "🐘", "🍭", "🚂", "🦔", "🛸", "🌺", "🐸", "🎨",
-        "🦥", "🍕", "🐠", "🏖️", "🦓", "🎂", "🐿️", "🪐", "🧸", "💎"
-    ];
+    public const int MaxLevel = 5;
+
+    /// <summary>CSS level name for a finish count, or empty when the sticker is not yet earned.</summary>
+    public static string LevelClass(int level) => level switch
+    {
+        1 => "bronze",
+        2 => "silver",
+        3 => "gold",
+        4 => "glitter",
+        5 => "shimmer",
+        _ => ""
+    };
 }
+
+/// <summary>What the reward card needs to show a sticker upgrade.</summary>
+/// <param name="Glyph">The game's tile emoji.</param>
+/// <param name="FromLevel">Level before this finish, 0 when the sticker was still a question mark.</param>
+/// <param name="ToLevel">Level after this finish, at most <see cref="StickerBook.MaxLevel"/>.</param>
+public sealed record StickerReward(string Glyph, int FromLevel, int ToLevel);

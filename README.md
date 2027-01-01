@@ -7,8 +7,9 @@ Play it at <https://troelsmortensen.github.io/MyKidsSTEM/>.
 ## Play
 
 - Open the address in Chrome, turn the tablet on its side, and tap a game.
+- The top bar shows the game's name and icon while it is open.
 - 🔊 repeats the instruction. 🔔 turns sound off.
-- Finishing a game gives a star and a sticker. Progress stays in that browser only.
+- Finishing a completable game gives a star, up to five, and upgrades that game's sticker. Progress stays in that browser only.
 
 If speech is silent, or an English voice is reading Danish words, install the Danish voice data on the tablet. See [Danish voice](#danish-voice).
 
@@ -20,7 +21,7 @@ The published app can be installed from Chrome, so it opens from the home screen
 2. Open the Chrome menu and choose **Install app** or **Add to Home screen**.
 3. Launch **MyKidsSTEM** from the home screen.
 
-After that first online visit, the installed app can open without Wi-Fi. A newly published version is used the next time the app is fully closed and opened again. Stars and stickers stay in that browser's storage, including the installed app.
+After that first online visit, the installed app can open without Wi-Fi. A newly published version is used the next time the app is fully closed and opened again. Stars and stickers stay in that browser's storage, including the installed app. The current save is `mykidsstem.progress.v2`; progress from the older sticker book is not carried over.
 
 ## Danish voice
 

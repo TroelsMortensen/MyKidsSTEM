@@ -59,16 +59,21 @@
 
 .reward-buddy { height: 7rem; }
 
-.sticker {
+.sticker, .cheer {
     display: grid;
     place-items: center;
     width: 10rem;
     height: 10rem;
+    animation: bob 1.4s ease-in-out infinite;
+}
+
+.sticker.upgraded { animation: bob 1.4s ease-in-out infinite, cheer .6s ease-out; }
+
+.cheer {
     border-radius: 50%;
     background: radial-gradient(circle, #fff 45%, var(--glow));
     font-size: 6rem;
     line-height: 1;
-    animation: bob 1.4s ease-in-out infinite;
 }
 
 .actions { display: flex; gap: 1.6rem; }
