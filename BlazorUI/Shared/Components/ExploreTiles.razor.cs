@@ -21,13 +21,13 @@ public partial class ExploreTiles
     [Parameter, EditorRequired] public IReadOnlyList<string> Symbols { get; set; } = [];
     [Parameter, EditorRequired] public Func<string, string> Speak { get; set; } = null!;
 
-    /// <summary>Letters also switch between upper and lower case.</summary>
+    /// <summary>Letters show both cases together, for example <c>A a</c>.</summary>
     [Parameter] public bool VaryCase { get; set; }
 
     [Parameter] public EventCallback OnAllHeard { get; set; }
 
     protected override void OnInitialized() =>
-        _tiles = Symbols.Select((symbol, i) => new Tile(symbol, Pastels[i % Pastels.Length])).ToArray();
+        _tiles = Symbols.Select((symbol, i) => new Tile(symbol, Pastels[i % Pastels.Length], VaryCase)).ToArray();
 
     private async Task TapAsync(Tile tile)
     {
@@ -36,7 +36,7 @@ public partial class ExploreTiles
         tile.Font = Chance.NextFont(tile.Font);
         if (VaryCase)
         {
-            tile.Shown = tile.Taps % 2 == 1 ? tile.Symbol.ToLowerInvariant() : tile.Symbol;
+            tile.Shown = BothCases(tile.Symbol);
             tile.Background = Pastels[Random.Shared.Next(Pastels.Length)];
         }
 
@@ -47,10 +47,12 @@ public partial class ExploreTiles
         await OnAllHeard.InvokeAsync();
     }
 
-    private sealed class Tile(string symbol, string background)
+    private static string BothCases(string symbol) => $"{symbol} {symbol.ToLowerInvariant()}";
+
+    private sealed class Tile(string symbol, string background, bool bothCases)
     {
         public string Symbol { get; } = symbol;
-        public string Shown { get; set; } = symbol;
+        public string Shown { get; set; } = bothCases ? BothCases(symbol) : symbol;
         public string Background { get; set; } = background;
         public int Font { get; set; } = Chance.NextFont();
         public int Taps { get; set; }

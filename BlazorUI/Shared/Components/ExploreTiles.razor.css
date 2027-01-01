@@ -13,5 +13,10 @@
     line-height: 1;
 }
 
+.explore.both-cases {
+    width: clamp(5.6rem, 16vmin, 8.6rem);
+    font-size: clamp(1.55rem, 4.6vmin, 2.5rem);
+    white-space: nowrap;
+}
 .explore:active { transform: translateY(.25rem); box-shadow: 0 .15rem 0 var(--c2); }
 .heard::after { content: '⭐'; position: absolute; top: -.6rem; right: -.6rem; font-size: 1.4rem; }
