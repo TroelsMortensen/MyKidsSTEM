@@ -1,0 +1,3 @@
+- better voices. Maybe just record google translate.
+- Make PWA
+- 

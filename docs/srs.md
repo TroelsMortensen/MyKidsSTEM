@@ -53,7 +53,7 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 |------|--------|
 | UI app | Blazor WebAssembly (`BlazorUI`) |
 | Runtime | .NET 10 |
-| Host | GitHub Pages (static files, no backend). See `.github/workflows/deploy-pages.yml`. |
+| Host | GitHub Pages (static files, no backend). Published at <https://troelsmortensen.github.io/MyKidsSTEM/>. See `.github/workflows/deploy-pages.yml`. |
 | Main device | Android tablet (Chrome), touch first, held on its side |
 | Speech | The device's own Danish voice |
 | Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. No icon files. |
@@ -184,9 +184,9 @@ Build the app in one go: shared foundation plus 27 games. How each game plays is
 - [x] Danish speech and sound effects, touch drag and drop, local progress, central game list
 - [x] Math (11), Letters (6), Shapes (2), Logic (4), Nature (2), Music (2)
 - [x] Sticker book and sound on/off in the top bar
-- [x] GitHub Pages deployment workflow (started by hand)
+- [x] GitHub Pages deployment workflow
 - [ ] Test on the real Android tablet, see [testing.md](testing.md)
-- [ ] First deployment to GitHub Pages
+- [x] First deployment to GitHub Pages
 
 ### Task 7 — More games
 

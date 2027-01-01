@@ -220,7 +220,7 @@ flowchart TD
 
 ## Hosting
 
-`.github/workflows/deploy-pages.yml` publishes to GitHub Pages when started by hand from the Actions tab. Nothing goes public on a push.
+`.github/workflows/deploy-pages.yml` publishes to GitHub Pages on every push to `master`. It can also be started by hand from the Actions tab. The published app is at <https://troelsmortensen.github.io/MyKidsSTEM/>.
 
 The workflow:
 

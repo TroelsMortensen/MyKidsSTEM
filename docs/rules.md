@@ -1,0 +1,1 @@
+- all games should have a text explaining the game. Most have. The voice is also reading it aloud in most games, we need that. And a small button to read it aloud again.

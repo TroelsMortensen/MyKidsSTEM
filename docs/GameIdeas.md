@@ -325,3 +325,8 @@ Of the 147 ideas, 34 are still open, 51 are partly covered and 62 are covered.
 
 - I want a larger colour mixing cauldron, which can take more colours.
 - I want a game, where a colour is shown, and the user has to try to mix colours to get that same colour.
+- I want a larger, more difficult labyrinth. When the player drags from the middle of a path, delete the path from the point forth, keeping the path between start and click. There is another labyrinth game, be inspired by it.
+- a 4x4 sudoku game.
+- a game similar to lightbot. There is a robot in a maze, and the player must program its movement, so it reaches the end of the maze. Movements can be move forward, turn left, turn right, and turn around. Harder levels may have a key which must be picked up first, to go through a door. There should be some kind of play button, and reset button.
+- a game similar to the one above, but the player just directly controls the robot, using forward, back, turn left, turn right, movement keys.
+- find five differences between two pictures.

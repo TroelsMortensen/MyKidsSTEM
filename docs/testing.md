@@ -232,8 +232,8 @@ Use the device toolbar in Chrome (F12, then Ctrl+Shift+M):
 The published build is trimmed and runs from a sub-path, so it can fail where the local one works.
 
 1. In the GitHub repository settings, under **Pages**, set the source to **GitHub Actions**. This is only needed once.
-2. Run **Deploy to GitHub Pages** from the **Actions** tab.
-3. Check the public address:
+2. Push to `master`. The **Deploy to GitHub Pages** workflow runs by itself. It can also be started by hand from the **Actions** tab.
+3. Check <https://troelsmortensen.github.io/MyKidsSTEM/>:
    - [ ] The home page loads with colours, fonts and the mascot.
    - [ ] Open a game and reload the page: the same game comes back. The browser tools show status 404 for that address, which is normal on GitHub Pages.
    - [ ] Finish a game and reload: the star is saved.
