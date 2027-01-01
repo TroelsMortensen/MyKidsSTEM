@@ -41,7 +41,7 @@ Every built game speaks a Danish instruction, plays a few short rounds that most
 
 | Game | Route | How it plays |
 |------|-------|--------------|
-| Bogstavfliser | `letters/letter-tiles` | Tap A–Å to hear them. Font, case and colour change on every tap. |
+| Bogstavfliser | `letters/letter-tiles` | Tap A–Å to hear them. Each tile shows both cases, like `A a`, in one font. Font and colour change on every tap. |
 | Lyt efter bogstavet | `letters/hear-the-letter` | A letter is said until the matching tile is tapped. |
 | Første bogstav | `letters/first-letter` | Which letter does the picture's word begin with? |
 | Store og små | `letters/match-cases` | Drag each lower-case letter to its capital. |
@@ -330,3 +330,4 @@ Of the 147 ideas, 34 are still open, 51 are partly covered and 62 are covered.
 - a game similar to lightbot. There is a robot in a maze, and the player must program its movement, so it reaches the end of the maze. Movements can be move forward, turn left, turn right, and turn around. Harder levels may have a key which must be picked up first, to go through a door. There should be some kind of play button, and reset button.
 - a game similar to the one above, but the player just directly controls the robot, using forward, back, turn left, turn right, movement keys.
 - find five differences between two pictures.
+- A game where the voice says a letter, and the player must find it in a grid of letters. Randomize the font as in other letter games. Though, we might need to limit to a smaller set of , which are not too obscure. I will need recommendations here. The point is to see letters in different shapes, e.g. with or without the serifs (?), or just a bit different, but not to confuse, so no wild fonts.
