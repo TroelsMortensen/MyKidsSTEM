@@ -1,6 +1,6 @@
 # MyKidsSTEM — Software Requirements Specification
 
-Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to check the app is in [testing.md](testing.md).
+Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to check the app is in [testing.md](testing.md). How to play, run and publish it is in the [README](../README.md).
 
 ## Purpose
 
@@ -57,7 +57,7 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 | Main device | Android tablet (Chrome), touch first, held on its side |
 | Speech | The device's own Danish voice |
 | Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. No icon files. |
-| Docs | `docs/` (this SRS, architecture, game ideas, testing) |
+| Docs | The [README](../README.md), and `docs/` (this SRS, architecture, game ideas, testing, todo, rules) |
 
 ## Screens
 

@@ -2,7 +2,7 @@
 
 Living architectural guide for the MyKidsSTEM Blazor WebAssembly app. Update this document when decisions change. Do not invent patterns in code that are not covered here without agreement first.
 
-Product rules (landscape, hints, progress, speech) live in [srs.md](srs.md). What each game does is in [GameIdeas.md](GameIdeas.md).
+How to play, run and publish the app is in the [README](../README.md). Product rules (landscape, hints, progress, speech) live in [srs.md](srs.md). What each game does is in [GameIdeas.md](GameIdeas.md).
 
 ## Ask-first rule
 
