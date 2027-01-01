@@ -66,6 +66,5 @@ A push to `master` publishes the app to GitHub Pages. The workflow can also be s
 | [docs/srs.md](docs/srs.md) | What the app is for, and the task list |
 | [docs/architecture.md](docs/architecture.md) | How the code is organised, and how to add a game |
 | [docs/GameIdeas.md](docs/GameIdeas.md) | What each game does, and ideas not built yet |
-| [docs/testing.md](docs/testing.md) | How to check the app by hand |
 | [docs/todo.md](docs/todo.md) | Short notes of work still to do |
 | [docs/rules.md](docs/rules.md) | Short notes of rules still to apply |

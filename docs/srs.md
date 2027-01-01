@@ -1,6 +1,6 @@
 # MyKidsSTEM — Software Requirements Specification
 
-Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to check the app is in [testing.md](testing.md). How to play, run and publish it is in the [README](../README.md).
+Living product and requirements document for MyKidsSTEM. Update this file as goals and tasks change. How the code is organised is in [architecture.md](architecture.md). What each game does is in [GameIdeas.md](GameIdeas.md). How to play, run and publish it is in the [README](../README.md).
 
 ## Purpose
 
@@ -57,7 +57,7 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 | Main device | Android tablet (Chrome), touch first, held on its side |
 | Speech | The device's own Danish voice |
 | Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. No icon files. |
-| Docs | The [README](../README.md), and `docs/` (this SRS, architecture, game ideas, testing, todo, rules) |
+| Docs | The [README](../README.md), and `docs/` (this SRS, architecture, game ideas, todo, rules) |
 
 ## Screens
 
@@ -178,14 +178,14 @@ Remove template demo pages/assets that conflict with the kid app shell and home-
 
 ### Task 6 — First full game library
 
-Build the app in one go: shared foundation plus 27 games. How each game plays is listed in [GameIdeas.md](GameIdeas.md); how to check them is in [testing.md](testing.md).
+Build the app in one go: shared foundation plus 27 games. How each game plays is listed in [GameIdeas.md](GameIdeas.md).
 
 - [x] Shared round flow, hints, rewards and mascot (`GamePageBase`, `GameFrame`)
 - [x] Danish speech and sound effects, touch drag and drop, local progress, central game list
 - [x] Math (11), Letters (6), Shapes (2), Logic (4), Nature (2), Music (2)
 - [x] Sticker book and sound on/off in the top bar
 - [x] GitHub Pages deployment workflow
-- [ ] Test on the real Android tablet, see [testing.md](testing.md)
+- [ ] Test on the real Android tablet
 - [x] First deployment to GitHub Pages
 
 ### Task 7 — More games

@@ -58,7 +58,7 @@ Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub
 5. Give components that hold their own round state a `@key` that changes every round.
 6. Design the layout for a tablet on its side. If the game has a question and a set of answers, use `<GameFrame Game="this" SideBySide="true">`.
 7. If the child must hear something, play it from `AfterPromptAsync()`, which runs once the instruction has finished.
-8. Add the game to [GameIdeas.md](GameIdeas.md) and a check to [testing.md](testing.md).
+8. Add the game to [GameIdeas.md](GameIdeas.md).
 
 A new subject also needs a `.subject-{id}` colour block in `wwwroot/css/app.css`. The id in the route and the id in `GameCatalog` must match.
 
@@ -229,7 +229,7 @@ The workflow:
 3. Copies `index.html` to `404.html`, so opening or reloading a game address still loads the app. That address returns status 404 together with the page. This is expected on Pages.
 4. Adds `.nojekyll`, so Pages serves files whose names start with `_`, such as `_framework`.
 
-Locally, `dotnet run --project BlazorUI` serves the app from `/`. How to open it on the tablet is in [testing.md](testing.md).
+Locally, `dotnet run --project BlazorUI` serves the app from `/`. How to open it on the tablet is in the [README](../README.md).
 
 ## Out of scope (document when introduced)
 
