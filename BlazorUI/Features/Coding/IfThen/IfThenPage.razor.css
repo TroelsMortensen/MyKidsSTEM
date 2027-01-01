@@ -1,0 +1,17 @@
+.factory { --toy: clamp(3rem, min(10vh, 6vw), 5rem); display: flex; align-items: stretch; justify-content: center; gap: clamp(.8rem, 2vw, 1.8rem); }
+
+.bin { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem; width: calc(var(--toy) * 2.6 + 1.6rem); min-height: calc(var(--toy) * 3.6); padding: .8rem; border: .8rem solid #8a6a45; border-top: 0; border-radius: .6rem .6rem 1.6rem 1.6rem; background: #fff3dc; }
+.bin.rest { background: #eef1f6; border-color: #7f8ca8; }
+.toy { display: block; width: var(--toy); height: var(--toy); animation: pop-in .3s; }
+.toy.wish { opacity: .28; animation: none; }
+.toy.mistake { border-radius: 1rem; box-shadow: 0 0 0 4px #f0604f; }
+
+.machine { display: grid; align-content: space-between; justify-items: center; gap: 1rem; }
+.belt { display: flex; align-items: center; justify-content: center; gap: .5rem; width: calc(var(--toy) * 6 + 5rem); min-height: calc(var(--toy) + 1.6rem); padding: .6rem; border-radius: 1.2rem; background: #fff; border-bottom: 1rem solid #55496f; }
+
+.rule { display: flex; align-items: center; gap: 1.2rem; padding: .8rem 1.4rem; border-radius: 1.8rem; background: var(--c2); box-shadow: 0 .5rem 0 var(--c3); }
+.arrow { font-size: clamp(2.4rem, 7vh, 4rem); line-height: 1; }
+.slot { display: grid; place-items: center; width: clamp(5rem, 16vh, 8rem); height: clamp(5rem, 16vh, 8rem); padding: .9rem; border-radius: 1.4rem; background: #fff; }
+.slot.empty { border: 5px dashed var(--c3); font-size: 3.4rem; font-weight: 700; line-height: 1; }
+
+.sign { display: block; width: 62%; height: 62%; }

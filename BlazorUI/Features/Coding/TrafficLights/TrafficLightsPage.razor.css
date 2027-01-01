@@ -1,0 +1,3 @@
+.light { display: grid; place-items: center; width: clamp(5.5rem, 18vh, 8rem); height: clamp(5.5rem, 18vh, 8rem); border-radius: 1.4rem; background: #2b2440; font-size: clamp(3rem, 10vh, 4.6rem); }
+.road { display: flex; gap: .4rem; }
+.cell { display: grid; place-items: center; width: clamp(3.6rem, min(12vh, 9vw), 5.6rem); height: clamp(3.6rem, min(12vh, 9vw), 5.6rem); border-radius: .7rem; background: #fff; font-size: 1.8rem; }

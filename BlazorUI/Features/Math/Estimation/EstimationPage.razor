@@ -1,0 +1,24 @@
+@page "/math/estimation"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="jar @(_showing ? "" : "shut")">
+        @if (_showing)
+        {
+            @for (var i = 0; i < _balls; i++)
+            {
+                <span class="ball">🔵</span>
+            }
+        }
+        else
+        {
+            <span class="lid">❓</span>
+        }
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice bucket @StateClass("few", _bucket == "few")" @onclick="@(() => PickAsync("few"))" aria-label="Få">3️⃣</button>
+        <button type="button" class="choice bucket @StateClass("some", _bucket == "some")" @onclick="@(() => PickAsync("some"))" aria-label="Nogle">🔟</button>
+        <button type="button" class="choice bucket @StateClass("lots", _bucket == "lots")" @onclick="@(() => PickAsync("lots"))" aria-label="Mange">🧺</button>
+    </div>
+</GameFrame>

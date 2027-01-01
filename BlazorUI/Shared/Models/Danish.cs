@@ -17,7 +17,13 @@ public static class Danish
     public static IReadOnlyList<string> Alphabet { get; } =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ".Select(letter => letter.ToString()).ToArray();
 
-    public static string Number(int value) => NumberWords[value];
+    public static string Number(int value) => value switch
+    {
+        >= 0 and <= 20 => NumberWords[value],
+        30 => "tredive",
+        40 => "fyrre",
+        _ => value.ToString()
+    };
 
     /// <summary>A lower-case letter is read as its name; some voices say "capital A" for upper case.</summary>
     public static string Letter(string letter) => letter.ToLowerInvariant();

@@ -1,0 +1,29 @@
+@if (Toy is { } toy)
+{
+    <svg viewBox="0 0 100 100" role="img" aria-label="Legetøj">
+        <path d="@Outline(toy.Shape)" fill="@ToyRule.Colours[toy.Colour].Css" stroke="#3a2a63" stroke-width="@(toy.Big ? 5 : 9)" stroke-linejoin="round"
+              transform="@(toy.Big ? null : "translate(24 24) scale(.52)")"/>
+    </svg>
+}
+else if (Rule is { } rule)
+{
+    <svg viewBox="0 0 100 100" role="img" aria-label="@rule.Name">
+        @if (rule.IsColour)
+        {
+            <path d="M50 8Q66 22 84 24Q96 42 86 58Q90 80 66 84Q50 98 36 84Q10 82 16 58Q4 42 18 24Q36 22 50 8Z" fill="@ToyRule.Colours[rule.Value].Css"/>
+        }
+        else if (rule.IsShape)
+        {
+            <path d="@Outline(rule.Value)" fill="#fff" stroke="#3a2a63" stroke-width="7" stroke-linejoin="round"/>
+        }
+        else
+        {
+            <circle cx="36" cy="54" r="32" fill="@(rule.Value == "big" ? "#3a2a63" : "#d9d3e6")"/>
+            <circle cx="84" cy="74" r="12" fill="@(rule.Value == "small" ? "#3a2a63" : "#d9d3e6")"/>
+        }
+        @if (rule.Not)
+        {
+            <path d="M12 12L88 88M88 12L12 88" stroke="#e0322f" stroke-width="10" stroke-linecap="round"/>
+        }
+    </svg>
+}

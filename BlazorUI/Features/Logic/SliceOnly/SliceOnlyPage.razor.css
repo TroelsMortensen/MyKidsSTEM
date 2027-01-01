@@ -1,0 +1,3 @@
+.board { display: grid; grid-template-columns: repeat(4, auto); gap: clamp(.8rem, 2.6vmin, 1.5rem); padding: 1.2rem; border-radius: 2.4rem; background: #fff6d6; border: 8px solid #fff; }
+.thing { display: grid; place-items: center; width: clamp(5rem, min(18vh, 14vw), 8.5rem); height: clamp(5rem, min(18vh, 14vw), 8.5rem); border-radius: 1.6rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(2.8rem, 9vh, 4.6rem); line-height: 1; }
+.thing.cut { background: #d9ffe3; opacity: .45; }

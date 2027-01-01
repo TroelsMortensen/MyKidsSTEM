@@ -1,0 +1,9 @@
+@page "/coding/robot-program"
+@inherits RobotGameBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <RobotBoard @key="_play" World="World" Robot="Robot" Crashed="Crashed" Trail="Trail" Class="@StateClass("board", false)"/>
+        <ProgramPanel Program="Program" Cards="_cards" Step="Step" Busy="@(Running || Locked)" OnRun="RunProgramAsync" OnReset="ResetAsync"/>
+    </div>
+</GameFrame>

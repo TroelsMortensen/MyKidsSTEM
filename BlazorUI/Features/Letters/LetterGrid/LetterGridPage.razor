@@ -1,0 +1,24 @@
+@page "/letters/letter-grid"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="caller">
+            <button type="button" class="speaker" @onclick="SayPromptAsync" aria-label="Hør bogstavet igen">🦜</button>
+            <div class="found" role="img" aria-label="@($"{_found.Count} fundet af {Calls}")">
+                @for (var i = 0; i < Calls; i++)
+                {
+                    <span class="@(i < _found.Count ? "mark on" : "mark")">★</span>
+                }
+            </div>
+        </div>
+
+        <div class="field" style="--columns:@_columns;--rows:@((_letters.Length + _columns - 1) / _columns)" @key="_play">
+            @foreach (var letter in _letters)
+            {
+                <button type="button" class="letter font-@_fonts[letter] @(_found.Contains(letter) ? "is-right" : WobbleKey == letter ? "wobble" : _misses >= 2 && letter == Wanted ? "hint-glow" : "")"
+                        @onclick="() => PickAsync(letter)">@(_lower ? letter.ToLowerInvariant() : letter)</button>
+            }
+        </div>
+    </div>
+</GameFrame>

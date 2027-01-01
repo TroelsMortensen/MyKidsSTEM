@@ -1,0 +1,32 @@
+@page "/letters/word-hunt"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="words">
+            @foreach (var (glyph, word) in _words)
+            {
+                <button type="button" class="@(_foundWords.Contains(word) ? "word found" : "word")" @onclick="() => Audio.SpeakAsync(word)" aria-label="@word">
+                    <span>@glyph</span><strong>@word.ToUpperInvariant()</strong>
+                </button>
+            }
+        </div>
+
+        <div class="@(WobbleKey == "grid" ? "sheet wobble" : "sheet")">
+            <DrawSurface @key="_play" Width="@(_size * Cell)" Height="@(_size * Cell)" Class="letters" Label="Bogstaver" OnDraw="MarkAsync">
+                @foreach (var line in _foundLines.Append(_marked).Where(line => line.Length > 0))
+                {
+                    <polyline points="@($"{Centre(line[0])} {Centre(line[^1])}")" stroke="@(line == _marked ? "#ffd93b" : "#9be8b4")" stroke-width="16" stroke-linecap="round"/>
+                }
+                @if (HintCell >= 0)
+                {
+                    <circle cx="@(HintCell % _size * Cell + Cell / 2)" cy="@(HintCell / _size * Cell + Cell / 2)" r="9" fill="#fff3a8" stroke="#ffb400" stroke-width="2"/>
+                }
+                @for (var i = 0; i < _grid.Length; i++)
+                {
+                    <foreignObject x="@(i % _size * Cell)" y="@(i / _size * Cell)" width="@Cell" height="@Cell"><div class="letter">@_grid[i]</div></foreignObject>
+                }
+            </DrawSurface>
+        </div>
+    </div>
+</GameFrame>

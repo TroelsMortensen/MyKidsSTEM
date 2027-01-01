@@ -1,0 +1,5 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1.4rem, 5vw, 4rem); width: 100%; }
+
+.program { display: grid; grid-template-columns: repeat(2, auto); gap: .8rem; padding: 1rem; border-radius: 1.8rem; background: rgb(255 255 255 / .8); }
+.chip { width: clamp(4rem, min(14vh, 8vw), 6rem); height: clamp(4rem, min(14vh, 8vw), 6rem); padding: .8rem; border-radius: 1.2rem; background: var(--c1); transition: scale .12s; }
+.chip.active { background: var(--good); scale: 1.14; }

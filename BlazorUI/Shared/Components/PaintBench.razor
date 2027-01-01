@@ -1,0 +1,39 @@
+<div class="bench">
+    <div class="cauldron @Class">
+        <div class="liquid" style="height:@(Drops.Length == 0 ? 0 : 22 + 66 * Drops.Length / Room)%;background:@(Drops.Length == 0 ? "transparent" : PaintMixer.Mix(Drops))">
+            <span class="bubble"></span><span class="bubble late"></span><span class="bubble later"></span>
+        </div>
+    </div>
+
+    <div class="drops">
+        @for (var i = 0; i < Room; i++)
+        {
+            var place = i;
+            if (place < Drops.Length)
+            {
+                var paint = PaintMixer.Paints.First(p => p.Code == Drops[place]);
+                <button type="button" class="drop pop-in" style="background:@paint.Colour" @onclick="() => OnRemove.InvokeAsync(place)"
+                        aria-label="@($"Fjern {paint.Name}")"></button>
+            }
+            else
+            {
+                <span class="drop empty"></span>
+            }
+        }
+    </div>
+
+    <div class="jars">
+        @foreach (var paint in PaintMixer.Paints)
+        {
+            <button type="button" class="jar @(Recipe.Contains(paint.Code) ? "hint-glow" : "")" style="--paint:@paint.Colour"
+                    @onclick="() => OnPour.InvokeAsync(paint)" aria-label="@paint.Name">
+                <span class="lid"></span>
+                @if (Recipe.Contains(paint.Code))
+                {
+                    <span class="count">@Recipe.Count(code => code == paint.Code)</span>
+                }
+            </button>
+        }
+        <button type="button" class="empty-pot" disabled="@(Drops.Length == 0)" @onclick="OnEmpty" aria-label="Tøm gryden">🧽</button>
+    </div>
+</div>

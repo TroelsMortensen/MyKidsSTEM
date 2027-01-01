@@ -1,0 +1,33 @@
+<div class="panel">
+    @ChildContent
+
+    <div class="@(Loop ? "program loop" : "program")" aria-label="Programmet">
+        @if (Loop)
+        {
+            <span class="again" aria-hidden="true">🔁</span>
+        }
+        @for (var i = 0; i < Program.Count; i++)
+        {
+            var place = i;
+            <button type="button" class="chip @(place == Step ? "active" : "")" disabled="@Busy" @onclick="() => RemoveAsync(place)"
+                    aria-label="@($"{Program[place].Name}. Tryk for at fjerne")"><CardArt Card="Program[place]"/></button>
+        }
+        @for (var i = Program.Count; i < int.Max(Slots, 1); i++)
+        {
+            <span class="chip blank"></span>
+        }
+    </div>
+
+    <div class="cards">
+        @foreach (var card in Cards)
+        {
+            <button type="button" class="card @(card == HintCard ? "hint-glow" : "")" disabled="@(Busy || Program.Count >= Limit)"
+                    @onclick="() => AddAsync(card)" aria-label="@card.Name"><CardArt Card="card"/></button>
+        }
+    </div>
+
+    <div class="run">
+        <button type="button" class="reset" disabled="@(Program.Count == 0)" @onclick="OnReset" aria-label="Begynd forfra">🧽</button>
+        <button type="button" class="check go" disabled="@(Busy || Program.Count == 0)" @onclick="OnRun" aria-label="Kør programmet">▶</button>
+    </div>
+</div>

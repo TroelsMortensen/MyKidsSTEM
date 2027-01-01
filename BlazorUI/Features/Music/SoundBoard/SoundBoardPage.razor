@@ -1,0 +1,24 @@
+@page "/music/sound-board"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <div class="groups">
+        @foreach (var group in Groups)
+        {
+            <button type="button" class="group @(group == _group ? "chosen" : "")" @onclick="() => _group = group">@group</button>
+        }
+    </div>
+    <div class="cards">
+        @foreach (var card in Cards.Where(card => card.Group == _group))
+        {
+            <button type="button" class="card @(_heard.Contains(card.Word) ? "heard" : "")" @onclick="() => PlayAsync(card)" aria-label="@card.Word">
+                <span>@card.Glyph</span>
+                @if (Audio.NeedsCaptions)
+                {
+                    <small>@card.Word</small>
+                }
+            </button>
+        }
+    </div>
+</GameFrame>

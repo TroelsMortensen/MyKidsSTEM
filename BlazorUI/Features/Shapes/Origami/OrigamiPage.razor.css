@@ -1,0 +1,2 @@
+.sheet { font-size: 1.4rem; font-weight: 700; }
+.paper { display: grid; place-items: center; width: clamp(12rem, 48vh, 22rem); height: clamp(12rem, 48vh, 22rem); border-radius: 1.4rem; background: #fff; border: 8px solid var(--c1); box-shadow: 0 .55rem 0 var(--c2); font-size: clamp(6rem, 28vh, 12rem); line-height: 1; }

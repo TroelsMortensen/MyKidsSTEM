@@ -1,0 +1,14 @@
+@page "/music/piano-echo"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <div class="lanterns" role="img" aria-label="@($"{_heard} af {_tune.Length}")">
+        @for (var i = 0; i < _tune.Length; i++)
+        {
+            <span class="@(i < _heard ? "lantern on" : "lantern")">🏮</span>
+        }
+    </div>
+    <button type="button" class="again" @onclick="ShowAsync" aria-label="Hør mønsteret igen">🔊</button>
+    <Piano Count="8" Lit="_lit" Next="@(ShowHint ? _tune[int.Min(_heard, _tune.Length - 1)] : -1)" OnKey="PlayAsync"/>
+</GameFrame>

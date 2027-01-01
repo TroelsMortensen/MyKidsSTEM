@@ -1,0 +1,17 @@
+@page "/coding/traffic-lights"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <button type="button" class="light @(_green ? "go" : "stop") @StateClass("light", false)" @onclick="ToggleAsync" @key="_play" aria-label="@(_green ? "Grønt" : "Rødt")">
+        @(_green ? "🟢" : "🔴")
+    </button>
+
+    <div class="road">
+        @for (var i = 0; i <= _goal; i++)
+        {
+            <span class="cell">@(i == _at ? "🤖" : i == _goal ? "🔋" : "")</span>
+        }
+    </div>
+
+    <button type="button" class="check" @onclick="GoAsync" aria-label="Kør">▶</button>
+</GameFrame>

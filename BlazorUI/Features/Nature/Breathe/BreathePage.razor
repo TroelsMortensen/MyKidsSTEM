@@ -1,0 +1,9 @@
+@page "/nature/breathe"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <button type="button" class="bubble @_phase" @onclick="BreatheAsync" @key="_play" aria-label="Træk vejret">
+        <span>🫧</span>
+    </button>
+    <p class="count">@_breath / 3</p>
+</GameFrame>

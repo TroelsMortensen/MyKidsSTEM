@@ -1,0 +1,19 @@
+@page "/logic/unscrew"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="stack" @key="_play">
+        @for (var b = 0; b < _boards.Count; b++)
+        {
+            var board = _boards[b];
+            var gone = board.Screws.All(_removed.Contains);
+            <div class="board @(gone ? "gone" : "") @(b == Top ? "top" : "")" style="--plank:@board.Colour;--lift:@b">
+                @foreach (var screw in board.Screws)
+                {
+                    <button type="button" class="screw @(_removed.Contains(screw) ? "out" : "") @StateClass(screw.ToString(), CanUnscrew(screw))"
+                            disabled="@_removed.Contains(screw)" @onclick="() => UnscrewAsync(screw)" aria-label="Skrue">🔩</button>
+                }
+            </div>
+        }
+    </div>
+</GameFrame>

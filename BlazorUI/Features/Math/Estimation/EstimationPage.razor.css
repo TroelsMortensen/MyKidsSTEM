@@ -1,0 +1,5 @@
+.jar { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: .2rem; width: clamp(12rem, 42vh, 22rem); height: clamp(14rem, 48vh, 26rem); padding: 1rem; border-radius: 2rem 2rem 3rem 3rem; background: rgb(255 255 255 / .7); border: 8px solid #fff; box-shadow: 0 .5rem 0 var(--c2); }
+.jar.shut { place-content: center; }
+.ball { font-size: clamp(1.4rem, 5vh, 2.4rem); line-height: 1; }
+.lid { font-size: 5rem; }
+.bucket { font-size: calc(var(--choice) * .42); }

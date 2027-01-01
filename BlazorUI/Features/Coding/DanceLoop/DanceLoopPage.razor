@@ -1,0 +1,30 @@
+@page "/coding/dance-loop"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="floor">
+            <div class="dance" aria-label="Dansen">
+                @for (var i = 0; i < _dance.Length; i++)
+                {
+                    <span class="@(i < _danced ? "move done" : "move")">@_dance[i].Glyph</span>
+                }
+            </div>
+            <div class="@(WobbleKey == "robot" ? "dancer wobble" : "dancer")">
+                <span @key="_beat" class="figure @_move?.Id">🤖</span>
+                <span class="doing">@_move?.Glyph</span>
+            </div>
+        </div>
+
+        <ProgramPanel Program="_program" Cards="Moves" Slots="3" Loop="true" Step="_step" Busy="@(_running || Locked)" HintCard="HintCard"
+                      OnChanged="StateHasChanged" OnRun="RunAsync" OnReset="ResetAsync">
+            <div class="times">
+                @foreach (var times in Times)
+                {
+                    <button type="button" class="@(times == _times ? "time chosen" : "time") @(ShowHint && times == _rightTimes ? "hint-glow" : "")"
+                            disabled="@(_running || Locked)" @onclick="() => ChooseAsync(times)" aria-label="@($"Gentag {times} gange")" aria-pressed="@(times == _times ? "true" : "false")">×@times</button>
+                }
+            </div>
+        </ProgramPanel>
+    </div>
+</GameFrame>

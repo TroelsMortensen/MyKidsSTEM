@@ -1,0 +1,2 @@
+.cook { display: flex; align-items: end; font-size: clamp(5rem, 20vh, 9rem); line-height: 1; animation: bob 1.8s ease-in-out infinite; }
+.cook span { margin-left: .4rem; padding: .6rem .8rem; border-radius: 2rem; background: #fff; font-size: .55em; line-height: 1; }

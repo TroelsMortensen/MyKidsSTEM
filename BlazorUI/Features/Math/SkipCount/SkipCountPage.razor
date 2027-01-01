@@ -1,0 +1,20 @@
+@page "/math/skip-count"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="hops">
+        @for (var i = 0; i < _shown.Length; i++)
+        {
+            <span class="square @(i == _missing ? "gap" : "")">@(i == _missing ? "?" : _shown[i])</span>
+        }
+        <span class="kid" aria-hidden="true">🧒</span>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option.ToString(), option == _answer)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

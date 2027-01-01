@@ -1,0 +1,7 @@
+@page "/shapes/origami"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="sheet" @key="_play">@_step / 3</div>
+    <button type="button" class="paper pop-in" @onclick="FoldAsync" @key="Paper" aria-label="Fold">@Paper</button>
+</GameFrame>

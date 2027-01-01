@@ -1,0 +1,4 @@
+.line { display: flex; align-items: center; gap: .8rem; }
+.desk { font-size: clamp(3rem, 12vh, 5.5rem); }
+.animal { display: grid; place-items: center; width: clamp(5rem, min(16vh, 12vw), 8rem); height: clamp(5rem, min(16vh, 12vw), 8rem); border-radius: 1.4rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(2.6rem, 9vh, 4.2rem); line-height: 1; }
+.animal.front { background: #fff3a8; }

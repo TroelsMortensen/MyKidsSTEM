@@ -1,0 +1,26 @@
+@page "/coding/filters"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="toys" @key="_play">
+            @foreach (var toy in _toys)
+            {
+                <button type="button" class="@(_picked.Contains(toy) ? "toy picked" : "toy") @(Locked && _picked.Contains(toy) ? "through" : "") @(ShowHint && _picked.Contains(toy) != Passes(toy) ? "hint-glow" : "")"
+                        @onclick="() => ToggleAsync(toy)" aria-label="Legetøj" aria-pressed="@(_picked.Contains(toy) ? "true" : "false")"><ToyArt Toy="toy"/></button>
+            }
+        </div>
+
+        <div class="@(WobbleKey == "gates" ? "gates wobble" : "gates")">
+            @foreach (var rule in _rules)
+            {
+                <span class="flow" aria-hidden="true">➜</span>
+                <button type="button" class="gate" @onclick="() => Audio.SpeakAsync(rule.Name)" aria-label="@rule.Name"><ToyArt Rule="rule"/></button>
+            }
+            <span class="flow" aria-hidden="true">➜</span>
+            <span class="present">🎁</span>
+        </div>
+
+        <button type="button" class="check" disabled="@(_picked.Count == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+    </div>
+</GameFrame>

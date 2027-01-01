@@ -1,0 +1,20 @@
+@page "/logic/peek-memory"
+@using System.Globalization
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    @if (_looking)
+    {
+        <div class="look">
+            <svg class="ring" viewBox="0 0 36 36" role="img" aria-label="@($"{_left} sekunder")">
+                <circle cx="18" cy="18" r="15" fill="none" stroke="#d9e8f5" stroke-width="4"/>
+                <circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="#ff8f3d" stroke-width="4"
+                        stroke-linecap="round" transform="rotate(-90 18 18)"
+                        stroke-dasharray="94.2" stroke-dashoffset="@string.Create(CultureInfo.InvariantCulture, $"{94.2 * (1 - _left / 10d)}")"/>
+            </svg>
+            <button type="button" class="ready" @onclick="Ready" aria-label="Jeg er klar">👀</button>
+        </div>
+    }
+
+    <PairBoard @key="_play" Game="this" Cards="_cards" ShowAll="_looking"/>
+</GameFrame>

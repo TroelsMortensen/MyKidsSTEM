@@ -1,0 +1,33 @@
+@page "/shapes/dress-up"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <svg class="@(WobbleKey == "child" ? "child wobble" : "child")" viewBox="20 0 160 300" role="img" aria-label="Et barn">
+            <path d="M84 100H116V122H84Z" fill="#f3c19b"/>
+            <path d="M34 160L54 176L44 190Q30 190 26 176ZM166 160L146 176L156 190Q170 190 174 176Z" fill="#f3c19b"/>
+            <circle cx="100" cy="70" r="40" fill="#f9d0ac" stroke="#3a2a63" stroke-width="3"/>
+            <path d="M62 62Q56 100 66 104Q70 80 76 60ZM138 62Q144 100 134 104Q130 80 124 60Z" fill="#8a5a33"/>
+            <circle cx="86" cy="74" r="4.5" fill="#3a2a63"/>
+            <circle cx="114" cy="74" r="4.5" fill="#3a2a63"/>
+            <path d="M84 88Q100 102 116 88" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linecap="round"/>
+            @foreach (var garment in Garments)
+            {
+                <path d="@garment.Path" fill="@(_worn.TryGetValue(garment, out var colour) ? colour.Css : "#ffffff")" role="button" aria-label="@garment.Name"
+                      class="@(_worn.ContainsKey(garment) ? "garment" : "garment blank") @(ShowHint && _wanted.TryGetValue(garment, out var right) && _worn.GetValueOrDefault(garment) != right ? "hinted" : "")"
+                      @onclick="() => WearAsync(garment)"/>
+            }
+        </svg>
+
+        <div class="tools">
+            <div class="paints">
+                @foreach (var colour in Colours)
+                {
+                    <button type="button" class="@(colour == _chosen ? "paint chosen" : "paint")" style="--paint:@colour.Css" @onclick="() => ChooseAsync(colour)"
+                            aria-label="@colour.One" aria-pressed="@(colour == _chosen ? "true" : "false")"></button>
+                }
+            </div>
+            <button type="button" class="check" disabled="@(_worn.Count == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

@@ -1,6 +1,6 @@
 # MyKidsSTEM
 
-A free learning app for a child around 4 years old. Short games in Danish speech, played in a browser on a tablet held on its side. The subjects are math, letters, shapes and colours, logic, nature and music.
+A free learning app for a child around 4 years old. Short games in Danish speech, played in a browser on a tablet held on its side. The subjects are math, letters, shapes and colours, logic, nature, music and coding.
 
 Play it at <https://troelsmortensen.github.io/MyKidsSTEM/>.
 

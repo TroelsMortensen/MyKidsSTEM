@@ -1,0 +1,15 @@
+@page "/coding/where-does-it-end"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <RobotBoard @key="_play" World="Floor" Robot="_robot" Class="tappable" OnCell="GuessAsync" CellClass="ClassOf"/>
+
+        <div class="program" aria-label="Programmet">
+            @for (var i = 0; i < _program.Length; i++)
+            {
+                <span class="@(i == _step ? "chip active" : "chip")"><CardArt Card="_program[i]"/></span>
+            }
+        </div>
+    </div>
+</GameFrame>

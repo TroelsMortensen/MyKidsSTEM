@@ -1,0 +1,1 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3.4rem); width: 100%; }

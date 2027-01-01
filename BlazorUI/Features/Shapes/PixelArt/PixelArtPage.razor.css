@@ -1,0 +1,11 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); width: 100%; }
+
+.model { flex: none; width: min(34vh, 23vw); border-radius: .8rem; border: 7px solid #fff; background: #fff; box-shadow: 0 .5rem 0 var(--c1); }
+.sheet { flex: none; border-radius: 1rem; border: 7px solid var(--c2); background: #fff; overflow: hidden; }
+.sheet ::deep .pixels { width: min(62vh, 44vw); height: min(62vh, 44vw); }
+
+.tools { display: grid; justify-items: center; gap: 1.4rem; }
+.palette { display: grid; grid-template-columns: repeat(2, auto); gap: .9rem; padding: .9rem; border-radius: 2rem; background: rgb(255 255 255 / .7); }
+.paint { display: grid; place-items: center; width: clamp(3.6rem, 11vh, 5.2rem); height: clamp(3.6rem, 11vh, 5.2rem); border-radius: 1.1rem; background: var(--paint); border: 5px solid #fff; font-size: 2rem; line-height: 1; }
+.paint.eraser { background: #efe9fb; }
+.paint.chosen { outline: 6px solid var(--ink); scale: 1.06; }

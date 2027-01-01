@@ -1,0 +1,8 @@
+.row { --slot: clamp(5rem, min(18vh, 13vw), 9rem); position: relative; width: calc(var(--count) * var(--slot)); height: clamp(13rem, 42vh, 26rem); border-bottom: 1rem solid #55496f; }
+
+.bar { position: absolute; bottom: 0; left: calc(var(--at) * var(--slot) + .5rem); display: grid; place-items: start center; width: calc(var(--slot) - 1rem); padding-top: .6rem; border-radius: 1.2rem 1.2rem 0 0; background: linear-gradient(90deg, rgb(255 255 255 / .35), transparent 45%), var(--bar); color: #fff; font-size: 2.8rem; font-weight: 700; line-height: 1; text-shadow: 0 3px 0 rgb(58 42 99 / .35); transition: left .4s ease-in-out; }
+.bar.sorted { animation: cheer .6s ease-out; }
+
+.window { position: absolute; top: -.8rem; bottom: -1.6rem; left: calc(var(--at) * var(--slot)); width: calc(2 * var(--slot)); border-radius: 1.6rem; background: rgb(255 243 168 / .75); border: 7px solid #ffb400; transition: left .3s ease-in-out; }
+
+.choices { margin-top: 1rem; gap: 3rem; }

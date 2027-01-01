@@ -1,0 +1,10 @@
+@page "/coding/loop-robot"
+@inherits RobotGameBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <RobotBoard @key="_play" World="World" Robot="Robot" Crashed="Crashed" Class="@StateClass("board", false)"/>
+        <ProgramPanel Program="Program" Cards="Cards" Slots="_slots" Loop="true" Step="Step" Busy="@(Running || Locked)" HintCard="HintCard"
+                      OnChanged="StateHasChanged" OnRun="RunProgramAsync" OnReset="ResetAsync"/>
+    </div>
+</GameFrame>

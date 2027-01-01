@@ -1,0 +1,23 @@
+@page "/letters/spell-word"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <button type="button" class="picture" @onclick="() => Audio.SpeakAsync(_word.ToLowerInvariant())" aria-label="Hør ordet"><span class="pop-in" @key="_word">@_glyph</span></button>
+
+    <div class="column">
+        <div class="word">
+            @for (var i = 0; i < _word.Length; i++)
+            {
+                <span class="@(i < _spelled ? "place filled" : i == _spelled ? "place next" : "place")">@(i < _spelled ? _word[i] : ' ')</span>
+            }
+        </div>
+        <div class="tray">
+            @for (var i = 0; i < _tiles.Length; i++)
+            {
+                var tile = i;
+                <button type="button" class="tile @(WobbleKey == tile.ToString() ? "wobble" : "") @(tile == HintTile ? "hint-glow" : "")" style="visibility:@(_used.Contains(tile) ? "hidden" : "visible")"
+                        @onclick="() => PickAsync(tile)">@_tiles[tile]</button>
+            }
+        </div>
+    </div>
+</GameFrame>

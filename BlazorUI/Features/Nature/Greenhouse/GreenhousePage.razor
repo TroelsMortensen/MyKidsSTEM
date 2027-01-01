@@ -1,0 +1,25 @@
+@page "/nature/greenhouse"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="garden" @key="_play">
+        <div class="plant @StateClass("plant", Happy)">@Plant</div>
+        <div class="gauges">
+            @foreach (var gauge in new[] { ("water", "💧", _water), ("sun", "☀️", _sun), ("soil", "🪱", _soil) })
+            {
+                <div class="gauge">
+                    <button type="button" @onclick="() => AdjustAsync(gauge.Item1, -1)" aria-label="Mindre">➖</button>
+                    <div class="meter" aria-label="@gauge.Item2">
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            <span class="pip @(i == gauge.Item3 ? "on" : "") @(i == 2 ? "happy" : "")"></span>
+                        }
+                    </div>
+                    <button type="button" @onclick="() => AdjustAsync(gauge.Item1, 1)" aria-label="Mere">➕</button>
+                    <span>@gauge.Item2</span>
+                </div>
+            }
+        </div>
+        <button type="button" class="check" @onclick="DayAsync" aria-label="Næste dag">✓</button>
+    </div>
+</GameFrame>

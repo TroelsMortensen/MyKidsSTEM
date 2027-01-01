@@ -1,0 +1,17 @@
+<div class="piano">
+    @for (var i = 0; i < Count; i++)
+    {
+        var index = i;
+        var key = PianoKeys.All[index];
+        <button type="button" class="key @(index == Lit ? "lit" : "") @(index == Next ? "next" : "") @KeyClass?.Invoke(index)" style="--key:@key.Colour"
+                @onpointerdown="() => OnKey.InvokeAsync(index)" aria-label="@($"Tone {key.Letter}")">
+            <span class="rider">
+                @if (index == RiderAt)
+                {
+                    <span class="hop" @key="RiderHops">@Rider</span>
+                }
+            </span>
+            <span class="name">@(Names switch { KeyNames.Letters => key.Letter, KeyNames.Solfege => key.Solfege, _ => "" })</span>
+        </button>
+    }
+</div>

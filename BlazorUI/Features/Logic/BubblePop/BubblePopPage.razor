@@ -1,0 +1,12 @@
+@page "/logic/bubble-pop"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="sea" @key="_play">
+        @foreach (var bubble in _bubbles)
+        {
+            <button type="button" class="bubble @(_popped.Contains(bubble.Id) ? "popped" : "") @StateClass(bubble.Id.ToString(), Matches(bubble))"
+                    disabled="@_popped.Contains(bubble.Id)" @onclick="() => PopAsync(bubble)" aria-label="@bubble.Face">@bubble.Face</button>
+        }
+    </div>
+</GameFrame>

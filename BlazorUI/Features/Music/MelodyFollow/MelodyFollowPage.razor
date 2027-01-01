@@ -1,0 +1,17 @@
+@page "/music/melody-follow"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+
+    <div class="tools">
+        @foreach (var instrument in Instrument.All.Take(3))
+        {
+            <button type="button" class="tool @(instrument.Id == _instrument ? "chosen" : "")" @onclick="() => _instrument = instrument.Id" aria-label="@instrument.Name">@instrument.Glyph</button>
+        }
+        <button type="button" class="tool" @onclick="ToggleNames" aria-label="Skift navne på tangenterne">@(_names == KeyNames.Letters ? "C" : "Do")</button>
+    </div>
+
+    <Piano Count="8" Lit="_lit" Next="Next" Names="_names" Rider="🐞" RiderAt="Next" RiderHops="_hops" OnKey="PlayAsync"
+           KeyClass="key => StateClass(key.ToString(), key == Next)"/>
+</GameFrame>

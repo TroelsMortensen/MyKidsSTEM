@@ -1,0 +1,5 @@
+.scene { display: grid; grid-template-columns: repeat(3, auto); gap: .8rem; padding: 1.2rem; border-radius: 2.2rem; background: var(--tint); border: 8px solid #fff; }
+.spot { position: relative; display: grid; place-items: center; width: clamp(6.5rem, min(24vh, 18vw), 11rem); height: clamp(6.5rem, min(24vh, 18vw), 11rem); border-radius: 1.4rem; background: rgb(255 255 255 / .18); font-size: clamp(3rem, 10vh, 5rem); line-height: 1; }
+.animal { position: absolute; }
+.faint { opacity: .55; }
+.found { background: rgb(255 255 255 / .7); }

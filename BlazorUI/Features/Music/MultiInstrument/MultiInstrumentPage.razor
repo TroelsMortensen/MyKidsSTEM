@@ -1,0 +1,15 @@
+@page "/music/multi-instrument"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <div class="band">
+        @foreach (var instrument in Instrument.All)
+        {
+            <button type="button" class="tool @(instrument.Id == _instrument ? "chosen" : "")" @onclick="() => _instrument = instrument.Id" aria-label="@instrument.Name">@instrument.Glyph</button>
+        }
+        <button type="button" class="tool @(_instrument == "drum" ? "chosen" : "")" @onclick="@(() => _instrument = "drum")" aria-label="Tromme">🥁</button>
+    </div>
+    <Piano Count="8" Lit="_lit" Names="KeyNames.Letters" OnKey="PlayAsync"/>
+    <button type="button" class="check" @onclick="FinishAsync" aria-label="Færdig">✓</button>
+</GameFrame>

@@ -1,0 +1,22 @@
+@page "/shapes/colour-cauldron"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <PaintBench @key="_play" Drops="@_drops" Room="Room" OnPour="PourAsync" OnRemove="RemoveAsync" OnEmpty="EmptyAsync"/>
+
+        <div class="shelf" role="img" aria-label="@($"{_found.Count} af {Wanted} nye farver fundet")">
+            @for (var i = 0; i < Wanted; i++)
+            {
+                if (i < _found.Count)
+                {
+                    <span class="bottle pop-in" @key="_found[i].Name" style="--colour:@_found[i].Colour"><small>@_found[i].Name</small></span>
+                }
+                else
+                {
+                    <span class="bottle empty"></span>
+                }
+            }
+        </div>
+    </div>
+</GameFrame>

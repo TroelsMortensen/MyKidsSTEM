@@ -1,0 +1,8 @@
+.picture { display: grid; place-items: center; width: clamp(8rem, min(36vh, 26vw), 17rem); height: clamp(8rem, min(36vh, 26vw), 17rem); border-radius: 2.4rem; background: #fff; border: 6px solid var(--c1); font-size: clamp(5rem, min(24vh, 17vw), 12rem); line-height: 1; }
+.picture:active { scale: .96; }
+
+.word { display: flex; gap: .5rem; }
+.letter { display: grid; place-items: center; width: clamp(3.6rem, min(13vh, 7vw), 6rem); height: clamp(4rem, min(15vh, 8vw), 7rem); border-radius: 1.1rem; background: #fff; font-size: clamp(2.6rem, min(10vh, 5.4vw), 4.8rem); font-weight: 700; line-height: 1; }
+.letter.gap { background: #fff6bd; border: 5px dashed var(--c2); }
+.letter.filled { background: #d9ffe3; border: 5px solid var(--good); animation: pop-in .35s; }
+.option { font-weight: 700; }

@@ -1,0 +1,21 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3.4rem); width: 100%; }
+
+.floor { display: grid; justify-items: center; gap: clamp(1rem, 4vh, 2.4rem); width: min(50vw, 44rem); }
+.dance { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: .8rem; border-radius: 1.6rem; background: #fff; border: 5px solid var(--c1); }
+.move { display: grid; place-items: center; width: clamp(2.8rem, 4.6vw, 4.4rem); height: clamp(2.8rem, 4.6vw, 4.4rem); border-radius: 1rem; background: #eefaf8; font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1; }
+.move.done { background: #b9f5cb; }
+
+.dancer { position: relative; display: grid; place-items: center; width: min(40vh, 26vw); height: min(40vh, 26vw); border-radius: 50%; background: radial-gradient(#fff6bd, #ffd93b 70%); border: 8px solid #fff; }
+.figure { font-size: min(24vh, 15vw); line-height: 1; }
+.doing { position: absolute; top: -.6rem; right: -.6rem; font-size: 4rem; line-height: 1; }
+.clap { animation: cheer .4s; }
+.hop { animation: jump .45s ease-out; }
+.spin { animation: spin .45s; }
+.wave { animation: wobble .45s; }
+
+.times { display: flex; gap: .7rem; }
+.time { width: 4.2rem; height: 3.8rem; border-radius: 1.2rem; background: #fff; border: 5px solid var(--c1); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+.time.chosen { background: #ffe27a; border-color: #ffb400; scale: 1.1; }
+
+@keyframes jump { 50% { translate: 0 -3rem; } }
+@keyframes spin { to { rotate: 360deg; } }

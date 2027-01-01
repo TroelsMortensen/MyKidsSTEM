@@ -1,0 +1,7 @@
+@page "/coding/recipe"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="cook" aria-hidden="true">🤖<span>@_recipe.Glyph</span></div>
+    <OrderBoard @key="_play" Items="_steps" Speak="LineFor" Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="FinishAsync"/>
+</GameFrame>

@@ -1,0 +1,18 @@
+@page "/coding/magic-button"
+@inherits RobotGameBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <RobotBoard @key="_play" World="World" Robot="Robot" Crashed="Crashed" Trail="Trail" Class="@StateClass("board", false)"/>
+        <ProgramPanel Program="Program" Cards="_cards" Slots="_slots" Step="Step" Busy="@(Running || Locked)" OnRun="RunProgramAsync" OnReset="ResetAsync">
+            <div class="recipe" role="img" aria-label="Det kan trylleknappen">
+                <span class="ball">🔮</span>
+                <span class="equals">=</span>
+                @foreach (var card in _meaning)
+                {
+                    <span class="small"><CardArt Card="card"/></span>
+                }
+            </div>
+        </ProgramPanel>
+    </div>
+</GameFrame>

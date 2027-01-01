@@ -1,0 +1,2 @@
+.scene { display: flex; align-items: flex-end; gap: .4rem; font-size: clamp(3.4rem, 14vh, 7rem); line-height: 1; }
+.word { width: auto; min-width: var(--choice); padding: 0 .8rem; font-size: clamp(1.2rem, 3.2vw, 1.8rem); }

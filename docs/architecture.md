@@ -93,6 +93,7 @@ BlazorUI/
     Logic/                # Tænk
     Nature/               # Natur
     Music/                # Musik
+    Coding/               # Kodning
       <Game>/
         <Game>Page.razor
         <Game>Page.razor.cs
@@ -103,7 +104,7 @@ BlazorUI/
   Shared/
     Components/           # UI used by more than one game
     Services/             # GameCatalog, ProgressStore, AudioService
-    Models/               # GameInfo, Danish, Chance, Deck, StickerBook, StickerReward, sorting types
+    Models/               # GameInfo, Danish, Chance, Deck, MazeMap, RobotWorld, PaintMixer, PianoKeys, Toy, stickers
   Layout/
     MainLayout.razor      # sky, top bar, page
   Pages/
@@ -130,7 +131,7 @@ BlazorUI/
 
 | Area | Owns | Must not |
 |------|------|----------|
-| `Features/{Subject}/` | One curriculum subject | Hold UI that another subject also needs |
+| `Features/{Subject}/` | One curriculum subject, including coding | Hold UI that another subject also needs |
 | `Features/{Subject}/{Game}/` | One game: its page, and optional local components, models or helpers | Reference another game's folder |
 | `Shared/` | UI, services and models used by more than one game | Collect one-off game logic |
 | `Pages/Home.razor` | The front page and its tiles | Host game play |
@@ -208,6 +209,13 @@ flowchart TD
 | `BrickEquation` | Build the missing part of a sum with bricks. |
 | `SoundNeeded` | A game that cannot be played by eye. Shows "Slå lyden til" only while sound is off. |
 | `StickerBook` | The five sticker levels, and the CSS name for each ring. |
+| `PairBoard` | Turn two cards at a time and find the pairs. Two different cards are never a mistake. `ShowAll` leaves every card face up, as in *Kig først*. |
+| `Piano` | White piano keys. The page plays the sound, so any instrument can be used. |
+| `PaintBench` | A cauldron that takes several drops of paint. |
+| `RobotBoard` | A room for the coding robots: walls, a key, a door and a battery. |
+| `ProgramPanel` | Cards chosen so far, cards to choose from, clear and run. |
+| `CardArt` | The picture of one program card. |
+| `ToyArt` | A toy, or a rule about toys, for the sorting machines. |
 
 `SortBoard` takes `SortBin` and `SortItem`. Each item's emoji must be unique on that board, because the drag id is the emoji.
 

@@ -1,0 +1,26 @@
+@page "/math/bridge-planks"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="ravine" @key="_play">
+        <span class="bank">🌳</span>
+        <div class="gap" style="--gap:@_gap">
+            @foreach (var plank in _laid)
+            {
+                <span class="plank" style="--len:@plank">@plank</span>
+            }
+            <span class="rest" style="--len:@(_gap - Length)"></span>
+        </div>
+        <span class="bank">🏠</span>
+    </div>
+
+    <div class="yard">
+        @foreach (var plank in new[] { 1, 2, 3 })
+        {
+            <button type="button" class="choice plank-btn @(ShowHint && Length + plank <= _gap && (_gap - Length == plank || _gap - Length > 3) ? "hint-glow" : "")"
+                    @onclick="() => LayAsync(plank)" aria-label="@($"Planke {plank}")">@plank</button>
+        }
+        <button type="button" class="undo" disabled="@(_laid.Count == 0)" @onclick="UndoAsync" aria-label="Tag den sidste planke væk">↩️</button>
+        <button type="button" class="check @StateClass("bridge", Length == _gap)" disabled="@(_laid.Count == 0)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+    </div>
+</GameFrame>

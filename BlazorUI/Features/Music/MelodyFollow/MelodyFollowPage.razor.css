@@ -1,0 +1,3 @@
+.tools { display: flex; gap: .8rem; }
+.tool { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 1.2rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .35rem 0 var(--c2); font-size: 2.2rem; font-weight: 700; line-height: 1; }
+.tool.chosen { background: #fff3a8; border-color: var(--glow); }

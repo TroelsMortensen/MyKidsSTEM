@@ -1,0 +1,1 @@
+.bird { display: grid; place-items: center; width: clamp(5.5rem, 16vh, 8rem); height: clamp(5.5rem, 16vh, 8rem); border-radius: 50%; background: #fff; border: 6px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(3rem, 10vh, 4.6rem); line-height: 1; }

@@ -1,0 +1,5 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 5vw, 4rem); width: 100%; outline: none; }
+
+.pad { display: grid; flex: none; grid-template-areas: ". forward ." "left . right" ". back ."; gap: .5rem; }
+.stick { width: clamp(4.6rem, min(16vh, 9vw), 7.4rem); height: clamp(4.6rem, min(16vh, 9vw), 7.4rem); padding: 1rem; border-radius: 1.6rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .45rem 0 var(--c2); }
+.stick:active { transform: translateY(.3rem); box-shadow: 0 .1rem 0 var(--c2); }

@@ -1,5 +1,5 @@
-using BlazorUI.Features.Logic.Maze.Models;
-using BlazorUI.Shared.Components;
+﻿using BlazorUI.Shared.Components;
+using BlazorUI.Shared.Models;
 using BlazorUI.Shared.Services;
 
 namespace BlazorUI.Features.Logic.Maze;

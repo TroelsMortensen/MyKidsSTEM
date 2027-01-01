@@ -1,0 +1,1 @@
+.ear { display: grid; place-items: center; width: clamp(8rem, 36vh, 16rem); height: clamp(8rem, 36vh, 16rem); border-radius: 50%; background: #fff; border: 8px solid var(--c1); box-shadow: 0 .55rem 0 var(--c2); font-size: clamp(4.5rem, 22vh, 9rem); line-height: 1; }

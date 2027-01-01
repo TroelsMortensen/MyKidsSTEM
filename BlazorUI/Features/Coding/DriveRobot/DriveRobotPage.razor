@@ -1,0 +1,15 @@
+@page "/coding/drive-robot"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout" tabindex="0" @ref="_layout" @onkeydown="PressAsync">
+        <RobotBoard @key="_play" World="_world" Robot="_robot" Crashed="_crashed" Trail="Trail" Class="@StateClass("board", false)"/>
+
+        <div class="pad">
+            <button type="button" class="stick" style="grid-area:forward" @onclick="() => DriveAsync(CodeCard.Forward)" aria-label="Frem"><CardArt Card="CodeCard.Forward"/></button>
+            <button type="button" class="stick" style="grid-area:left" @onclick="() => DriveAsync(CodeCard.Left)" aria-label="Drej til venstre"><CardArt Card="CodeCard.Left"/></button>
+            <button type="button" class="stick" style="grid-area:right" @onclick="() => DriveAsync(CodeCard.Right)" aria-label="Drej til højre"><CardArt Card="CodeCard.Right"/></button>
+            <button type="button" class="stick" style="grid-area:back" @onclick="() => DriveAsync(CodeCard.Back)" aria-label="Tilbage"><CardArt Card="CodeCard.Back"/></button>
+        </div>
+    </div>
+</GameFrame>

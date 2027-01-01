@@ -1,6 +1,4 @@
-using BlazorUI.Shared.Models;
-
-namespace BlazorUI.Features.Logic.Maze.Models;
+﻿namespace BlazorUI.Shared.Models;
 
 public readonly record struct MazeCell(int Row, int Column);
 

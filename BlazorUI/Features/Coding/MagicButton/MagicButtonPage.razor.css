@@ -1,0 +1,6 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3.4rem); width: 100%; }
+
+.recipe { display: flex; align-items: center; gap: .45rem; padding: .5rem 1rem; border-radius: 1.4rem; background: #efe3ff; border: 5px solid #b69bff; }
+.ball { font-size: 2.6rem; line-height: 1; }
+.equals { font-size: 2rem; font-weight: 700; }
+.small { width: 2.5rem; height: 2.5rem; padding: .35rem; border-radius: .7rem; background: #fff; }

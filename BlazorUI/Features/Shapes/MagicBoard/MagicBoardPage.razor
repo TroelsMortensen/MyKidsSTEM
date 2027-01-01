@@ -1,0 +1,42 @@
+@page "/shapes/magic-board"
+@using BlazorUI.Features.Shapes.MagicBoard.Models
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="side">
+            @foreach (var (brush, glyph, name) in Brushes)
+            {
+                <button type="button" class="@(_stamp is null && brush == _brush ? "tool chosen" : "tool")" @onclick="() => ChooseBrush(brush)" aria-label="@name">@glyph</button>
+            }
+            @foreach (var stamp in Stamps)
+            {
+                <button type="button" class="@(stamp == _stamp ? "tool chosen" : "tool")" @onclick="() => _stamp = stamp" aria-label="@($"Stempel {stamp}")">@stamp</button>
+            }
+        </div>
+
+        <div class="board">
+            <DrawSurface @key="_play" Width="160" Height="100" Class="slate" Label="Tryllebræt" OnDraw="DrawAsync">
+                @foreach (var mark in _marks)
+                {
+                    <MarkArt @key="mark" Mark="mark"/>
+                }
+                @if (_mirror)
+                {
+                    <path d="M80 0V100" stroke="#ffffff" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="2 2"/>
+                }
+            </DrawSurface>
+        </div>
+
+        <div class="side">
+            @foreach (var colour in Colours)
+            {
+                <button type="button" class="@(colour == _colour ? "light chosen" : "light")" style="--light:@colour" disabled="@(_stamp is not null || _brush == Brush.Rainbow)"
+                        @onclick="() => _colour = colour" aria-label="Farve"></button>
+            }
+            <button type="button" class="@(_mirror ? "tool chosen" : "tool")" @onclick="() => _mirror = !_mirror" aria-label="Spejl" aria-pressed="@(_mirror ? "true" : "false")">🦋</button>
+            <button type="button" class="tool" disabled="@(_marks.Count == 0)" @onclick="UndoAsync" aria-label="Fjern det sidste">↩️</button>
+            <button type="button" class="check" disabled="@(_marks.Count == 0)" @onclick="FinishBoardAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

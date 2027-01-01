@@ -34,7 +34,11 @@ public static class GameCatalog
             new("math/tens-and-ones", "Tiere og enere", "🧮"),
             new("math/odd-even", "Går det op?", "🍓"),
             new("math/doubles", "Dobbelt op", "✌️"),
-            new("math/shopping-list", "Huskesedlen", "🧾")
+            new("math/shopping-list", "Huskesedlen", "🧾"),
+            new("math/number-pairs", "Tal og mængde", "🍎"),
+            new("math/skip-count", "Hop i takt", "🧒"),
+            new("math/estimation", "Hvor mange?", "🫙"),
+            new("math/bridge-planks", "Broen", "🪵")
         ]),
         new("letters", "Bogstaver", "🔤",
         [
@@ -57,7 +61,16 @@ public static class GameCatalog
             new("letters/opposites", "Modsat", "🌗"),
             new("letters/one-or-many", "En eller flere?", "🦆"),
             new("letters/word-search", "Find ordet", "🔍"),
-            new("letters/which-monster", "Hvilket monster?", "👾")
+            new("letters/which-monster", "Hvilket monster?", "👾"),
+            new("letters/letter-grid", "Find bogstavet", "🦜"),
+            new("letters/spell-word", "Stav ordet", "🐝"),
+            new("letters/missing-letter", "Hvilket bogstav?", "❓"),
+            new("letters/word-hunt", "Find ordene", "📰"),
+            new("letters/hear-and-match", "Hør og find", "🃏"),
+            new("letters/last-letter", "Sidste bogstav", "🏁"),
+            new("letters/sentence-scramble", "Sæt sætningen", "📜"),
+            new("letters/picture-book", "Billedbogen", "📖"),
+            new("letters/between-where", "Imellem", "↔️")
         ]),
         new("shapes", "Former og farver", "🎨",
         [
@@ -73,7 +86,15 @@ public static class GameCatalog
             new("shapes/colour-by-number", "Mal efter tal", "👩‍🎨"),
             new("shapes/shape-detective", "Formdetektiven", "🕵️"),
             new("shapes/turn-tiles", "Drej brikkerne", "🔄"),
-            new("shapes/sticker-scene", "Klisterbilledet", "🏞️", HasSticker: false)
+            new("shapes/sticker-scene", "Klisterbilledet", "🏞️", HasSticker: false),
+            new("shapes/colour-cauldron", "Farvegryden", "🧪"),
+            new("shapes/match-colour", "Samme farve", "🎯"),
+            new("shapes/pixel-art", "Pixelbilleder", "🟦"),
+            new("shapes/colouring-book", "Malebogen", "📘"),
+            new("shapes/magic-board", "Tryllebrættet", "✨", HasSticker: false),
+            new("shapes/dress-up", "Klæd på", "👗"),
+            new("shapes/colour-by-letter", "Mal efter bogstav", "🔤"),
+            new("shapes/origami", "Fold papiret", "📄")
         ]),
         new("logic", "Tænk", "💡",
         [
@@ -94,7 +115,15 @@ public static class GameCatalog
             new("logic/two-rings", "To ringe", "⭕"),
             new("logic/fix-the-path", "Ret vejen", "🐿️"),
             new("logic/number-machine", "Talmaskinen", "🏭"),
-            new("logic/gears", "Tandhjul", "⚙️")
+            new("logic/gears", "Tandhjul", "⚙️"),
+            new("logic/big-maze", "Den store labyrint", "🐰"),
+            new("logic/number-sudoku", "Talsudoku", "🔢"),
+            new("logic/five-differences", "Fem forskelle", "👀"),
+            new("logic/peek-memory", "Kig først", "⏱️"),
+            new("logic/unscrew", "Skruerne løs", "🔩"),
+            new("logic/bubble-pop", "Boblerne", "🫧"),
+            new("logic/slice-only", "Kun frugt!", "🍉"),
+            new("logic/nonogram", "Pusle-prik", "❤️")
         ]),
         new("nature", "Natur", "🌱",
         [
@@ -113,7 +142,11 @@ public static class GameCatalog
             new("nature/crossing", "Over vejen", "🚸"),
             new("nature/shade", "Solens skygge", "⛱️"),
             new("nature/packing", "Pak kufferten", "🧳"),
-            new("nature/weekdays", "Ugedagstoget", "📅")
+            new("nature/weekdays", "Ugedagstoget", "📅"),
+            new("nature/camouflage", "Gemt i naturen", "🦎"),
+            new("nature/planets", "Planeterne", "🪐"),
+            new("nature/greenhouse", "Drivhuset", "🪴"),
+            new("nature/breathe", "Træk vejret", "🫧")
         ]),
         new("music", "Musik", "🎵",
         [
@@ -127,7 +160,40 @@ public static class GameCatalog
             new("music/fast-slow", "Hurtig eller langsom?", "🐢"),
             new("music/up-down", "Op eller ned?", "🎢"),
             new("music/sound-memory", "Lydvendespil", "🎁"),
-            new("music/kitchen-beat", "Køkkenrytmer", "🍳")
+            new("music/kitchen-beat", "Køkkenrytmer", "🍳"),
+            new("music/melody-follow", "Melodi-følgeren", "🐞"),
+            new("music/orchestra", "Orkestret", "🎺", HasSticker: false),
+            new("music/pitch-piano", "Ram tonen", "🐦"),
+            new("music/sound-suitcase", "Lydkufferten", "🧳"),
+            new("music/piano-echo", "Gentag melodien", "🏮"),
+            new("music/noise-or-music", "Støj eller musik?", "👂"),
+            new("music/multi-instrument", "Mange instrumenter", "🎹", HasSticker: false),
+            new("music/sound-board", "Lydbilleder", "🖼️"),
+            new("music/flags", "Flag", "🇩🇰"),
+            new("music/loud-fast", "Højt og hurtigt", "📢")
+        ]),
+        new("coding", "Kodning", "💻",
+        [
+            new("coding/robot-program", "Robotten koder", "🤖"),
+            new("coding/drive-robot", "Kør robotten", "🕹️"),
+            new("coding/loop-robot", "Gentag", "🔁"),
+            new("coding/magic-button", "Trylleknappen", "🔮"),
+            new("coding/bug-hunt", "Find fejlen", "🐛"),
+            new("coding/where-does-it-end", "Hvor ender den?", "📍"),
+            new("coding/drawing-robot", "Tegnerobotten", "✏️"),
+            new("coding/dance-loop", "Dansen", "💃"),
+            new("coding/if-then", "Hvis så", "🏭"),
+            new("coding/filters", "Portene", "🚪"),
+            new("coding/recipe", "Opskriften", "📋"),
+            new("coding/lamps", "Lamperne", "💡"),
+            new("coding/computer-numbers", "Computerens tal", "💾"),
+            new("coding/secret-code", "Hemmelig kode", "🔐"),
+            new("coding/sorting-machine", "Sorteringsmaskinen", "📊"),
+            new("coding/paint-robot", "Lys-robotten", "💛"),
+            new("coding/star-run", "Stjerne-ruten", "⭐"),
+            new("coding/queue", "Køen", "🧍"),
+            new("coding/stack", "Stakken", "🍽️"),
+            new("coding/traffic-lights", "Trafiklys", "🚦")
         ])
     ];
 

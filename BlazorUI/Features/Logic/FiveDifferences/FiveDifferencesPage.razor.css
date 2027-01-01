@@ -1,0 +1,9 @@
+.pictures { --cell: min(46vh / var(--rows), 38vw / var(--columns), 20vh); display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.4rem); }
+
+.picture { display: grid; grid-template-columns: repeat(var(--columns), calc(var(--cell))); align-content: center; padding: .7rem; border-radius: 2.2rem; background: linear-gradient(#d6f1ff 55%, #c5efae 55%); border: 8px solid #fff; box-shadow: 0 .6rem 0 var(--c2); }
+.thing { display: grid; place-items: center; width: calc(var(--cell)); height: calc(var(--cell)); border-radius: 50%; font-size: calc(var(--cell) * .62); line-height: 1; }
+.thing.found { background: rgb(255 255 255 / .75); box-shadow: inset 0 0 0 6px var(--good); }
+
+.marks { display: flex; gap: .5rem; padding: .2rem 1.2rem; border-radius: 2rem; background: rgb(255 255 255 / .7); font-size: 2.4rem; line-height: 1.2; }
+.mark { color: #b9d3e6; }
+.mark.on { color: #ffb400; animation: pop-in .35s; }

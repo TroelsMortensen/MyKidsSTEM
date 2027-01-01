@@ -1,0 +1,11 @@
+.picture { display: grid; place-items: center; flex: none; width: clamp(9rem, min(46vh, 30vw), 22rem); height: clamp(9rem, min(46vh, 30vw), 22rem); border-radius: 2.4rem; background: #fff; border: 6px solid var(--c1); font-size: clamp(6rem, min(31vh, 20vw), 15rem); line-height: 1; }
+.picture:active { scale: .96; }
+
+.word, .tray { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.5rem, 1.2vw, 1rem); }
+.tray { max-width: 34rem; padding: 1.1rem; border-radius: 2rem; background: rgb(255 255 255 / .6); }
+.place, .tile { display: grid; place-items: center; width: clamp(4rem, min(15vh, 7.6vw), 7rem); height: clamp(4rem, min(15vh, 7.6vw), 7rem); border-radius: 1.3rem; font-size: clamp(2.4rem, min(9vh, 4.6vw), 4.4rem); font-weight: 700; line-height: 1; }
+.place { border: 5px dashed var(--c2); background: rgb(255 255 255 / .55); }
+.place.next { background: #fff6bd; }
+.place.filled { border: 5px solid var(--good); background: #d9ffe3; animation: pop-in .3s; }
+.tile { color: #fff; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 .45rem 0 var(--c3); text-shadow: 0 3px 0 var(--c3); }
+.tile:active { transform: translateY(.3rem); box-shadow: 0 .1rem 0 var(--c3); }

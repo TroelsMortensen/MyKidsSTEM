@@ -1,0 +1,9 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.6rem); width: 100%; }
+
+.crayons { display: grid; grid-template-columns: repeat(2, auto); gap: clamp(.6rem, 1.8vh, 1rem); }
+.crayon { width: clamp(3.4rem, 10vh, 5rem); height: clamp(3.4rem, 10vh, 5rem); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .6) 0 12%, transparent 13%), var(--crayon); border: 5px solid #fff; }
+.crayon.chosen { outline: 6px solid var(--ink); scale: 1.08; }
+
+.page { width: min(60vw, 94vh); border-radius: 1.6rem; border: 8px solid #fff; background: #fff; box-shadow: 0 .6rem 0 var(--c1); cursor: pointer; }
+.area { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; transition: fill .25s; }
+.details { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; pointer-events: none; }

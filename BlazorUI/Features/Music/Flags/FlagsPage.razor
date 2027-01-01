@@ -1,0 +1,18 @@
+@page "/music/flags"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <div class="flags">
+        @foreach (var flag in All)
+        {
+            <button type="button" class="flag @(_heard.Contains(flag.Country) ? "heard" : "")" @onclick="() => HearAsync(flag)" aria-label="@flag.Country">
+                <span>@flag.Glyph</span>
+                @if (Audio.NeedsCaptions)
+                {
+                    <small>@flag.Country</small>
+                }
+            </button>
+        }
+    </div>
+</GameFrame>

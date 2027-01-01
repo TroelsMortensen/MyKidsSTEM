@@ -1,0 +1,14 @@
+@page "/music/loud-fast"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <Piano Count="8" Lit="_lit" Names="KeyNames.None"/>
+
+    <div class="dials">
+        <button type="button" class="dial @(_loud ? "on" : "")" @onclick="() => _loud = !_loud" aria-label="@(_loud ? "Højt" : "Stille")">@(_loud ? "📢" : "🤫")</button>
+        <button type="button" class="dial @(_fast ? "on" : "")" @onclick="() => _fast = !_fast" aria-label="@(_fast ? "Hurtigt" : "Langsomt")">@(_fast ? "🐇" : "🐢")</button>
+        <button type="button" class="play" @onclick="PlayAsync" aria-label="Spil melodien">▶</button>
+        <button type="button" class="check @StateClass("play", _loud == _wantLoud && _fast == _wantFast)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+    </div>
+</GameFrame>

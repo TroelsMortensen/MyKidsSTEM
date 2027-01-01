@@ -1,0 +1,10 @@
+.goal { padding: .3rem 1.8rem; border-radius: 2rem; background: #fff; border: 6px solid var(--c1); font-size: clamp(3rem, 11vh, 5rem); font-weight: 700; line-height: 1.2; }
+
+.cards { display: flex; justify-content: center; gap: clamp(.8rem, 2.4vw, 2rem); }
+.card { display: grid; grid-template-rows: 1fr auto; justify-items: center; width: clamp(7rem, min(30vh, 19vw), 13rem); height: clamp(9rem, min(38vh, 24vw), 16rem); padding: 1rem; border-radius: 1.6rem; background: repeating-linear-gradient(45deg, #4b4373 0 1rem, #554c82 1rem 2rem); border: 6px solid #fff; box-shadow: 0 .5rem 0 var(--c3); color: #fff; }
+.card.up { background: #fff; border-color: var(--c2); color: var(--ink); }
+.dots { display: grid; grid-template-columns: repeat(var(--across), auto); align-content: center; gap: .6rem; opacity: .14; }
+.up .dots { opacity: 1; }
+.dot { width: clamp(1.3rem, min(5vh, 3vw), 2.2rem); aspect-ratio: 1; border-radius: 50%; background: #ff8f3d; }
+.card:not(.up) .dot { background: #fff; }
+.digit { font-size: 2.6rem; font-weight: 700; line-height: 1; }

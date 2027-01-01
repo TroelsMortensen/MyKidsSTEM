@@ -1,0 +1,18 @@
+@page "/music/orchestra"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+
+    <div class="stage">
+        @foreach (var player in Players)
+        {
+            <button type="button" class="player @(_on.Contains(player.Id) ? "on" : "")" @onclick="() => ToggleAsync(player.Id)"
+                    aria-label="@player.Name" aria-pressed="@(_on.Contains(player.Id) ? "true" : "false")">
+                <span>@player.Glyph</span>
+            </button>
+        }
+    </div>
+
+    <button type="button" class="check" disabled="@(_on.Count == 0)" @onclick="FinishConcertAsync" aria-label="Færdig">✓</button>
+</GameFrame>

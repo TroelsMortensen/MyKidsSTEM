@@ -1,0 +1,11 @@
+.cards { --card: min(calc(58vh / var(--rows)), calc(62vw / var(--columns)), 10.5rem); display: grid; grid-template-columns: repeat(var(--columns), auto); gap: clamp(.6rem, 2vmin, 1.2rem); }
+.card { width: var(--card); height: var(--card); perspective: 40rem; }
+.inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .35s; }
+.up .inner { transform: rotateY(180deg); }
+
+.back, .front { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; border-radius: 1.5rem; border: 5px solid #fff; backface-visibility: hidden; font-size: calc(var(--card) * .6); font-weight: 700; line-height: 1; }
+.back { color: #ffe45c; background: repeating-linear-gradient(45deg, var(--c1) 0 1rem, var(--c2) 1rem 2rem); box-shadow: 0 .4rem 0 var(--c3); }
+.front { background: #fff; transform: rotateY(180deg); border-color: var(--c1); }
+.front.many { padding: 8%; font-size: calc(var(--card) * .23); line-height: 1.15; word-break: break-all; text-align: center; }
+.front small { font-size: calc(var(--card) * .2); }
+.matched .front { background: #d9ffe3; border-color: var(--good); }

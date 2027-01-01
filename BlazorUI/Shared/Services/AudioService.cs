@@ -57,6 +57,17 @@ public sealed class AudioService(IJSRuntime js)
 
     public Task DrumAsync() => CallAsync("drum");
 
+    /// <summary>One note on an instrument from <see cref="Models.Instrument"/>.</summary>
+    /// <param name="volume">1 is normal.</param>
+    public Task NoteAsync(string instrument, double frequency, int milliseconds, double volume = 1) =>
+        CallAsync("playNote", instrument, frequency, milliseconds, volume);
+
+    /// <summary>A sound from everyday life, such as <c>siren</c> or <c>rain</c>; see js/audio.js.</summary>
+    public Task EffectAsync(string name) => CallAsync("effect", name);
+
+    /// <summary>Keeps these players going in time with each other until called again. None stops the music.</summary>
+    public Task OrchestraAsync(params string[] players) => CallAsync("setOrchestra", (object)players);
+
     private async Task RefreshVoiceStatusAsync()
     {
         if (_module is null) return;

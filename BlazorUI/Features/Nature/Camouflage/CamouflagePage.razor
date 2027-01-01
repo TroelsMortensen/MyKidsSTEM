@@ -1,0 +1,23 @@
+@page "/nature/camouflage"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="scene" style="--tint:@_hide.Tint" @key="_play">
+        @for (var i = 0; i < 6; i++)
+        {
+            var cell = i;
+            <button type="button" class="spot @(_found && cell == _spot ? "found" : "") @StateClass(cell.ToString(), cell == _spot)"
+                    @onclick="() => TapAsync(cell)" aria-label="Kig her">
+                <span class="cover">@_hide.Cover</span>
+                @if (_found && cell == _spot)
+                {
+                    <span class="animal pop-in">@_hide.Animal</span>
+                }
+                else if (ShowHint && cell == _spot)
+                {
+                    <span class="animal faint">@_hide.Animal</span>
+                }
+            </button>
+        }
+    </div>
+</GameFrame>

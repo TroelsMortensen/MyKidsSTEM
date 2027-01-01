@@ -1,0 +1,32 @@
+@page "/logic/number-sudoku"
+@using BlazorUI.Features.Logic.NumberSudoku.Models
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout" @key="_play">
+        <div class="grid">
+            @for (var i = 0; i < NumberGrid.Size * NumberGrid.Size; i++)
+            {
+                var cell = i;
+                if (_grid.IsFilled(cell))
+                {
+                    <span class="@(_grid.Given[cell] ? "cell" : "cell solved pop-in")">@_grid.NumberAt(cell)</span>
+                }
+                else
+                {
+                    <button type="button" class="cell open @StateClass(cell.ToString(), cell == _grid.NextCell)"
+                            @onclick="() => PlaceAsync(cell)" aria-label="Tom plads"></button>
+                }
+            }
+        </div>
+
+        <div class="numbers">
+            @for (var n = 1; n <= NumberGrid.Size; n++)
+            {
+                var number = n;
+                <button type="button" class="choice @(number == _chosen ? "picked" : "") @(number == HintNumber ? "hint-glow" : "")"
+                        @onclick="() => ChooseAsync(number)" aria-label="@Danish.Number(number)" aria-pressed="@(number == _chosen ? "true" : "false")">@number</button>
+            }
+        </div>
+    </div>
+</GameFrame>

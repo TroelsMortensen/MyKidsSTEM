@@ -1,0 +1,11 @@
+@page "/music/noise-or-music"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <SoundNeeded/>
+    <button type="button" class="ear" @onclick="PlayAsync" aria-label="Hør lyden igen">👂</button>
+    <div class="choices">
+        <button type="button" class="choice @StateClass("music", _clip.Music)" @onclick="() => PickAsync(true)" aria-label="Musik">🎵</button>
+        <button type="button" class="choice @StateClass("noise", !_clip.Music)" @onclick="() => PickAsync(false)" aria-label="Hverdagslyd">🔑</button>
+    </div>
+</GameFrame>

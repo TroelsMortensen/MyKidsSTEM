@@ -1,0 +1,17 @@
+.lamps, .switches { display: flex; justify-content: center; gap: clamp(1rem, 3.4vw, 3rem); }
+.lamps { padding: 1.4rem 2.4rem; border-radius: 2.4rem; background: #2f2850; }
+
+.lamp { display: grid; justify-items: center; }
+.bulb { width: clamp(5rem, min(20vh, 11vw), 9rem); height: clamp(5rem, min(20vh, 11vw), 9rem); border-radius: 50%; background: color-mix(in srgb, var(--light) 22%, #4b4373); border: 5px solid color-mix(in srgb, var(--light) 60%, #4b4373); transition: background .2s, box-shadow .2s; }
+.lamp.on .bulb { background: radial-gradient(circle at 40% 35%, #fff, var(--light) 65%); box-shadow: 0 0 2.4rem .6rem var(--light); }
+.foot { width: 2.6rem; height: 1.6rem; border-radius: 0 0 .8rem .8rem; background: #a9a3c4; }
+
+.switch { display: grid; justify-items: center; align-content: space-between; gap: .8rem; width: clamp(6rem, min(24vh, 13vw), 10rem); height: clamp(7rem, min(26vh, 15vw), 11rem); padding: 1rem .6rem; border-radius: 1.6rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .5rem 0 var(--c2); }
+.switch:active { transform: translateY(.3rem); box-shadow: 0 .1rem 0 var(--c2); }
+.wires { display: flex; gap: .3rem; }
+.dot { width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--light); }
+.dot.off { background: #ece9f5; }
+.knob { position: relative; width: 72%; height: 2.6rem; border-radius: 1.3rem; background: #d6d1e6; }
+.knob::after { content: ''; position: absolute; top: .3rem; left: .3rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); transition: left .15s; }
+.down .knob { background: var(--c1); }
+.down .knob::after { left: calc(100% - 2.3rem); }

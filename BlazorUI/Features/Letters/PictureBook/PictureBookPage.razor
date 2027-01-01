@@ -1,0 +1,21 @@
+@page "/letters/picture-book"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="book" @key="_play">
+        <div class="picture" aria-hidden="true">@Current.Picture</div>
+        <p class="line">@Current.Before <span class="gap">?</span> @Current.After</p>
+        <p class="page">@(_page + 1) / @_book.Length</p>
+    </div>
+
+    <div class="choices">
+        @foreach (var chip in _options)
+        {
+            <button type="button" class="choice chip @StateClass(chip.Word, chip == Current.Answer)"
+                    @onclick="() => PickAsync(chip)" aria-label="@chip.Word">
+                <span>@chip.Glyph</span>
+                <small>@chip.Word</small>
+            </button>
+        }
+    </div>
+</GameFrame>

@@ -1,0 +1,13 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 9vw, 8rem); width: 100%; }
+
+.child { height: min(68vh, 66vw); }
+.garment { stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; cursor: pointer; transition: fill .2s; }
+.garment.blank { stroke-dasharray: 7 6; }
+.garment.hinted { stroke: #ffb400; stroke-width: 7; animation: beckon .7s ease-in-out infinite alternate; }
+
+.tools { display: grid; justify-items: center; gap: clamp(1.4rem, 5vh, 3rem); }
+.paints { display: grid; grid-template-columns: repeat(2, auto); gap: clamp(.9rem, 2.6vh, 1.6rem); padding: 1.1rem; border-radius: 2rem; background: rgb(255 255 255 / .7); }
+.paint { width: clamp(5rem, min(17vh, 10vw), 8rem); height: clamp(5rem, min(17vh, 10vw), 8rem); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .6) 0 12%, transparent 13%), var(--paint); border: 6px solid #fff; }
+.paint.chosen { outline: 7px solid var(--ink); scale: 1.06; }
+
+@keyframes beckon { from { stroke-opacity: .25; } }

@@ -1,0 +1,26 @@
+@if (Card.Glyph is not null)
+{
+    <span class="glyph">@Card.Glyph</span>
+}
+else
+{
+    <svg viewBox="0 0 100 100" aria-hidden="true" style="@(Card.Steps[0] == RobotCommand.Left ? "scale:-1 1" : "")">
+        @switch (Card.Steps[0])
+        {
+            case RobotCommand.Forward:
+                <path class="solid" d="M50 10L88 52H64V90H36V52H12Z"/>
+                break;
+            case RobotCommand.Back:
+                <path class="solid" d="M50 90L88 48H64V10H36V48H12Z"/>
+                break;
+            case RobotCommand.Around:
+                <path class="line" d="M26 88V44Q26 18 48 18Q70 18 70 44V58"/>
+                <path class="solid" d="M48 58H92L70 86Z"/>
+                break;
+            default:
+                <path class="line" d="M26 88V56Q26 34 48 34H62"/>
+                <path class="solid" d="M60 12L90 34L60 56Z"/>
+                break;
+        }
+    </svg>
+}

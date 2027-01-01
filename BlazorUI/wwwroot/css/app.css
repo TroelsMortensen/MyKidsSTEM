@@ -78,6 +78,7 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .subject-logic   { --c1: #6fc8ff; --c2: #2f98ea; --c3: #1b68ab; }
 .subject-nature  { --c1: #8ee07a; --c2: #45b94f; --c3: #2b8135; }
 .subject-music   { --c1: #ff9d8a; --c2: #f0604f; --c3: #b23a2c; }
+.subject-coding  { --c1: #6fe0d0; --c2: #22b3a2; --c3: #14766b; }
 
 /* ---- Fonts for "same symbol, different look" (Chance.FontCount) ---- */
 .font-0 { font-family: 'Fredoka'; font-weight: 700; }

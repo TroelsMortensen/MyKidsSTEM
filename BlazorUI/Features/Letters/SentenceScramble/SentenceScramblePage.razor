@@ -1,0 +1,27 @@
+@page "/letters/sentence-scramble"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="scene" aria-hidden="true">@_line.Picture</div>
+
+    <div class="line" @key="_play">
+        @for (var i = 0; i < _line.Cards.Length; i++)
+        {
+            var slot = i;
+            <span class="slot @(slot < _placed.Count ? "filled" : "") @(ShowHint && slot == Next ? "hint-glow" : "")">
+                @(slot < _placed.Count ? _line.Cards[_placed[slot]].Word : "")
+            </span>
+        }
+    </div>
+
+    <div class="tray">
+        @foreach (var card in _tray)
+        {
+            <button type="button" class="chip @(_placed.Contains(card) ? "used" : "") @StateClass(card.ToString(), card == Next)"
+                    disabled="@_placed.Contains(card)" @onclick="() => PickAsync(card)" aria-label="@_line.Cards[card].Word">
+                <span>@_line.Cards[card].Glyph</span>
+                <small>@_line.Cards[card].Word</small>
+            </button>
+        }
+    </div>
+</GameFrame>

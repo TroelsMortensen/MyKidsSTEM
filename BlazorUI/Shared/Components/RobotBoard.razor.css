@@ -1,0 +1,40 @@
+.board {
+    --cell: min(calc(60vh / var(--rows)), calc(52vw / var(--columns)), 8.5rem);
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(var(--columns), var(--cell));
+    grid-auto-rows: var(--cell);
+    border: 8px solid #fff;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: #e4f7f3;
+    box-shadow: 0 .6rem 0 var(--c1);
+}
+
+.cell { display: grid; place-items: center; border: 2px dashed #b5ddd5; font-size: calc(var(--cell) * .6); line-height: 1; }
+.cell:disabled { cursor: default; }
+.cell.wall { border: 0; background: linear-gradient(#7f8ca8 0 78%, #5c6785 78%); box-shadow: inset 0 0 0 2px #5c6785; }
+.cell.hint-glow { background: #fff6bd; }
+.cell.is-right { background: #b9f5cb; }
+
+.goal { animation: bob 1.2s ease-in-out infinite; }
+.door { transition: opacity .3s; }
+.door.open { opacity: .3; }
+.trail { width: 26%; height: 26%; border-radius: 50%; background: var(--glow); border: 4px solid #f0a92e; }
+
+.robot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--cell);
+    height: var(--cell);
+    transform: translate(calc(var(--column) * 100%), calc(var(--row) * 100%));
+    transition: transform .35s ease-in-out;
+    pointer-events: none;
+}
+
+.robot svg { width: 84%; height: 84%; transition: rotate .3s ease-in-out; }
+.ouch { position: absolute; font-size: calc(var(--cell) * .5); line-height: 1; }

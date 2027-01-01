@@ -4,14 +4,14 @@ Living product and requirements document for MyKidsSTEM. Update this file as goa
 
 ## Purpose
 
-MyKidsSTEM is a free, gamified learning app for a child around **4 years old**. It covers **math, letters, shapes and colours, logic, nature and music**, and more subjects can be added.
+MyKidsSTEM is a free, gamified learning app for a child around **4 years old**. It covers **math, letters, shapes and colours, logic, nature, music and coding**, and more subjects can be added.
 
 Inspiration: short, playful learning sessions in the spirit of apps like [Albert](https://hejalbert.dk/). A mix of simple challenges and game feel, suitable for preschool attention spans.
 
 ## Goals
 
 - Deliver short, enjoyable learning sessions in a browser, on a tablet held on its side.
-- Offer a large library of games across the six subjects. The library now has **104 games**.
+- Offer a large library of games across the seven subjects. The library now has **167 games**.
 - Keep the child UI **symbol- and glyph-first**. Use Danish speech, and Danish text only where words are necessary.
 - Keep the codebase structured so new subjects and games can be added cleanly (see [architecture.md](architecture.md) and [rules.md](rules.md)).
 
@@ -38,12 +38,13 @@ The home page lists games from one place, `GameCatalog`. A tile shows an **emoji
 
 | Subject | Danish title | Games |
 |---------|--------------|------:|
-| Math | Tal | 26 |
-| Letters | Bogstaver | 20 |
-| Shapes and colours | Former og farver | 13 |
-| Logic | Tænk | 18 |
-| Nature | Natur | 16 |
-| Music | Musik | 11 |
+| Math | Tal | 31 |
+| Letters | Bogstaver | 30 |
+| Shapes and colours | Former og farver | 22 |
+| Logic | Tænk | 27 |
+| Nature | Natur | 21 |
+| Music | Musik | 22 |
+| Coding | Kodning | 21 |
 
 More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, those partly covered, and those already covered.
 
@@ -63,7 +64,7 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 
 | Screen | Route | What it is |
 |--------|-------|------------|
-| Home | `/` | Greeting, mascot, and the six subjects with their game tiles |
+| Home | `/` | Greeting, mascot, and the seven subjects with their game tiles |
 | Sticker book | `/stickers` | One slot per completable game, grouped by subject. Unearned stickers are question marks. Tapping a slot opens that game. |
 | A game | `/{subject}/{game}` | The game, with the shared game bar |
 | Missing page | any other address | A short "not found" page with a way home |
@@ -279,6 +280,23 @@ The old book of 60 unrelated stickers filled quickly. Each completable game now 
 - [x] New save format `mykidsstem.progress.v2`; old progress is not read
 - [x] Living docs updated, including the rule that every new completable game brings a sticker slot
 - [ ] Check the rings, the morph and five stars on the real Android tablet
+
+### Task 16 — Games from the latest idea list
+
+Build the ideas at the bottom of [GameIdeas.md](GameIdeas.md), add a coding subject, and grow the library with more programming games.
+
+**Expected result:** 167 games, a seventh subject *Kodning*, and the living docs brought up to date.
+
+- [x] Finish and wire the games that were already started: colour mixing, letter grid, robot programming, and the other unfinished folders
+- [x] Math: *Tal og mængde*, *Hop i takt*, *Hvor mange?*, *Broen*
+- [x] Letters: *Find bogstavet*, *Stav ordet*, *Hvilket bogstav?*, *Find ordene*, *Hør og find*, *Sidste bogstav*, *Sæt sætningen*, *Billedbogen*, *Imellem*
+- [x] Shapes: *Farvegryden*, *Samme farve*, *Pixelbilleder*, *Malebogen*, *Tryllebrættet*, *Klæd på*, *Mal efter bogstav*, *Fold papiret*
+- [x] Logic: *Den store labyrint*, *Talsudoku*, *Fem forskelle*, *Kig først*, *Skruerne løs*, *Boblerne*, *Kun frugt!*, *Pusle-prik*
+- [x] Nature: *Gemt i naturen*, *Planeterne*, *Drivhuset*, *Træk vejret*
+- [x] Music: the piano, orchestra, suitcase, sound-board, flags and loud/fast games from the idea list
+- [x] Coding subject with robot programming, driving, loops, if-then, filters, recipes, lamps, binary cards, secret codes, sorting, painting, stars, queues, stacks and traffic lights
+- [x] Living docs updated
+- [ ] Try the new games on the real Android tablet, with sound
 
 ## Later / parked
 

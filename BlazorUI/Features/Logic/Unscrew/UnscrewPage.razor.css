@@ -1,0 +1,6 @@
+.stack { display: flex; flex-direction: column-reverse; align-items: center; gap: .8rem; }
+.board { display: flex; align-items: center; justify-content: space-evenly; width: min(72vw, 42rem); height: clamp(4.6rem, 12vh, 7rem); border-radius: 1.4rem; background: color-mix(in srgb, var(--plank) 35%, #c98d55); border: 6px solid #8a5a32; box-shadow: 0 .45rem 0 #6b4224; translate: 0 calc(var(--lift) * .15rem); transition: translate .35s, opacity .35s; }
+.board.top { outline: 5px solid var(--glow); }
+.board.gone { opacity: 0; translate: 0 -2rem; pointer-events: none; }
+.screw { display: grid; place-items: center; width: clamp(3.6rem, 11vh, 5.4rem); height: clamp(3.6rem, 11vh, 5.4rem); border-radius: 50%; background: #fff; font-size: clamp(2rem, 7vh, 3.2rem); line-height: 1; }
+.screw.out { visibility: hidden; }

@@ -1,0 +1,21 @@
+@page "/coding/bug-hunt"
+@inherits RobotGameBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <RobotBoard @key="_play" World="World" Robot="Robot" Crashed="Crashed" Class="@StateClass("board", false)"/>
+
+        <div class="side">
+            <span class="bug" aria-hidden="true">🐛</span>
+            <div class="program" aria-label="Programmet">
+                @for (var i = 0; i < Program.Count; i++)
+                {
+                    var place = i;
+                    <button type="button" disabled="@(Running || Locked)" @onclick="() => ChangeAsync(place)" aria-label="@($"Kort {place + 1}: {Program[place].Name}. Tryk for at bytte")"
+                            class="chip @(place == Step ? "active" : "") @(ShowHint && !Running && place == _bug ? "hint-glow" : "")"><CardArt Card="Program[place]"/></button>
+                }
+            </div>
+            <button type="button" class="check go" disabled="@(Running || Locked)" @onclick="RunProgramAsync" aria-label="Kør programmet">▶</button>
+        </div>
+    </div>
+</GameFrame>

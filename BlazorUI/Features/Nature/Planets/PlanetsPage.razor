@@ -1,0 +1,6 @@
+@page "/nature/planets"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <OrderBoard @key="_play" Items="Order" Speak="Speak" Hint="ShowHint" WobbleKey="@WobbleKey" OnWrong="WrongAsync" OnComplete="FinishAsync"/>
+</GameFrame>

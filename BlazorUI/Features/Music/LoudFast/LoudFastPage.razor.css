@@ -1,0 +1,4 @@
+.dials { display: flex; align-items: center; gap: 1rem; }
+.dial, .play { display: grid; place-items: center; width: clamp(4.8rem, 14vh, 6.6rem); height: clamp(4.8rem, 14vh, 6.6rem); border-radius: 1.4rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(2.2rem, 8vh, 3.2rem); line-height: 1; }
+.dial.on { background: #fff3a8; }
+.play { border-radius: 50%; background: var(--c1); }

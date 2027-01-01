@@ -1,0 +1,12 @@
+@page "/logic/slice-only"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="board" @key="_play">
+        @foreach (var thing in _things)
+        {
+            <button type="button" class="thing @(_done.Contains(thing.Id) ? "cut" : "") @StateClass(thing.Id.ToString(), thing.Wanted)"
+                    disabled="@_done.Contains(thing.Id)" @onclick="() => SliceAsync(thing)" aria-label="@thing.Glyph">@thing.Glyph</button>
+        }
+    </div>
+</GameFrame>

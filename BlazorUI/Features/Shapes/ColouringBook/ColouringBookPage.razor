@@ -1,0 +1,26 @@
+@page "/shapes/colouring-book"
+@using BlazorUI.Features.Shapes.ColouringBook.Models
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="crayons">
+            @foreach (var crayon in Crayons)
+            {
+                <button type="button" class="@(crayon.Colour == _colour ? "crayon chosen" : "crayon")" style="--crayon:@crayon.Colour" @onclick="() => ChooseAsync(crayon.Name, crayon.Colour)"
+                        aria-label="@crayon.Name" aria-pressed="@(crayon.Colour == _colour ? "true" : "false")"></button>
+            }
+        </div>
+
+        <svg class="page" viewBox="0 0 300 200" role="img" aria-label="@_page.Name" @key="_play">
+            @for (var i = 0; i < _page.Areas.Length; i++)
+            {
+                var index = i;
+                <path class="area" d="@_page.Areas[index]" fill="@_fills[index]" @onclick="() => FillAsync(index)"/>
+            }
+            <path class="details" d="@_page.Details"/>
+        </svg>
+
+        <button type="button" class="check" disabled="@_fills.Contains(Blank)" @onclick="FinishPageAsync" aria-label="Færdig">✓</button>
+    </div>
+</GameFrame>

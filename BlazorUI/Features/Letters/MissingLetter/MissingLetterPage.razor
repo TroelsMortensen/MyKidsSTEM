@@ -1,0 +1,21 @@
+@page "/letters/missing-letter"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <button type="button" class="picture" @onclick="() => Audio.SpeakAsync(_word.ToLowerInvariant())" aria-label="Hør ordet"><span class="pop-in" @key="_word">@_glyph</span></button>
+        <div class="word">
+            @for (var i = 0; i < _word.Length; i++)
+            {
+                <span class="@(i == _gap ? Locked ? "letter filled" : "letter gap" : "letter")">@(i != _gap || Locked ? _word[i] : ' ')</span>
+            }
+        </div>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice option @StateClass(option, option == Answer)" @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

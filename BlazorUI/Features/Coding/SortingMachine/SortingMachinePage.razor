@@ -1,0 +1,17 @@
+@page "/coding/sorting-machine"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="row" style="--count:@_bars.Length">
+        <span class="window @(WobbleKey == "window" ? "wobble" : "")" style="--at:@_at"></span>
+        @foreach (var bar in _bars.Order())
+        {
+            <span class="@(Locked ? "bar sorted" : "bar")" @key="bar" style="--at:@Array.IndexOf(_bars, bar);height:@(22 + bar * 8)%;--bar:@Colours[bar % Colours.Length]">@bar</span>
+        }
+    </div>
+
+    <div class="choices">
+        <button type="button" class="choice @StateClass("swap", MustSwap)" @onclick="() => DecideAsync(true)" aria-label="Byt de to">🔀</button>
+        <button type="button" class="choice @StateClass("keep", !MustSwap)" @onclick="() => DecideAsync(false)" aria-label="Lad dem stå">👍</button>
+    </div>
+</GameFrame>

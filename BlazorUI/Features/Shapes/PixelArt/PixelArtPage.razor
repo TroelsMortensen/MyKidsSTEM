@@ -1,0 +1,44 @@
+@page "/shapes/pixel-art"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <svg class="model" viewBox="0 0 @(_size * 10) @(_size * 10)" role="img" aria-label="@_picture.Name">
+            @for (var i = 0; i < _goal.Length; i++)
+            {
+                <rect x="@(i % _size * 10)" y="@(i / _size * 10)" width="10" height="10" fill="@ColourOf(_goal[i])" stroke="#e3dcf3" stroke-width=".4"/>
+            }
+        </svg>
+
+        <div class="@(WobbleKey == "sheet" ? "sheet wobble" : "sheet")">
+            <DrawSurface @key="_play" Width="@(_size * 10)" Height="@(_size * 10)" Class="pixels" Label="Dit billede" OnDraw="PaintAsync">
+                @for (var i = 0; i < _pixels.Length; i++)
+                {
+                    <rect x="@(i % _size * 10)" y="@(i / _size * 10)" width="10" height="10" fill="@ColourOf(_pixels[i])" stroke="#cfc4ea" stroke-width=".5"/>
+                }
+                @if (ShowHint)
+                {
+                    @for (var i = 0; i < _pixels.Length; i++)
+                    {
+                        if (_pixels[i] != _goal[i])
+                        {
+                            <circle cx="@(i % _size * 10 + 5)" cy="@(i / _size * 10 + 5)" r="2" fill="#ffb400" stroke="#fff" stroke-width="1"/>
+                        }
+                    }
+                }
+            </DrawSurface>
+        </div>
+
+        <div class="tools">
+            <div class="palette">
+                @foreach (var colour in _palette)
+                {
+                    <button type="button" class="@(colour == _chosen ? "paint chosen" : "paint")" style="--paint:@ColourOf(colour)" @onclick="() => _chosen = colour"
+                            aria-label="@Colours[colour].Name" aria-pressed="@(colour == _chosen ? "true" : "false")"></button>
+                }
+                <button type="button" class="@(_chosen == Empty ? "paint eraser chosen" : "paint eraser")" @onclick="() => _chosen = Empty" aria-label="Viskelæder">🧽</button>
+            </div>
+            <button type="button" class="check" disabled="@_pixels.All(pixel => pixel == Empty)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+        </div>
+    </div>
+</GameFrame>

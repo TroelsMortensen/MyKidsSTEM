@@ -1,0 +1,14 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.6rem); width: 100%; }
+
+.toys { display: grid; grid-template-columns: repeat(3, auto); gap: clamp(.6rem, 2vh, 1.2rem); }
+.toys:has(> :nth-child(7)) { grid-template-columns: repeat(4, auto); }
+.toy { width: clamp(4.6rem, min(21vh, 9.6vw), 9rem); height: clamp(4.6rem, min(21vh, 9.6vw), 9rem); padding: .9rem; border-radius: 1.6rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); }
+.toy.picked { background: #fff3a8; border-color: #ffb400; }
+.toy.through { animation: through .8s ease-in forwards; }
+
+.gates { display: flex; align-items: center; gap: .6rem; }
+.flow { color: var(--c3); font-size: 2.2rem; line-height: 1; }
+.gate { width: clamp(5rem, min(20vh, 10vw), 8rem); height: clamp(9rem, 40vh, 17rem); padding: 1rem; border-radius: 4rem 4rem .6rem .6rem; background: #fff; border: .9rem solid var(--c2); border-bottom-width: .4rem; }
+.present { font-size: clamp(3.4rem, min(13vh, 7vw), 6rem); line-height: 1; }
+
+@keyframes through { to { translate: 40vw 0; opacity: 0; } }

@@ -1,0 +1,29 @@
+@page "/letters/last-letter"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="column">
+        <button type="button" class="picture" @onclick="SayWordAsync" aria-label="@_word">
+            <span class="pop-in" @key="_word">@_glyph</span>
+        </button>
+        <p class="word" aria-hidden="true">
+            @if (Locked)
+            {
+                <span class="pop-in">@_word[..^1]</span>
+            }
+            else
+            {
+                @_word[..^1]
+            }
+            <span class="@(Locked ? "ending found" : "ending")">@(Locked ? _answer.ToLowerInvariant() : "?")</span>
+        </p>
+    </div>
+
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice @StateClass(option, option == _answer)"
+                    @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>

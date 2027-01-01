@@ -1,0 +1,54 @@
+@page "/coding/if-then"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="factory @StateClass("factory", false)">
+        <div class="bin wanted">
+            @for (var i = 0; i < _wanted.Length; i++)
+            {
+                <span class="@(_left.Contains(_wanted[i]) ? "toy" : "toy wish")"><ToyArt Toy="_wanted[i]"/></span>
+            }
+            @foreach (var toy in _left.Except(_wanted))
+            {
+                <span class="toy mistake"><ToyArt Toy="toy"/></span>
+            }
+        </div>
+
+        <div class="machine">
+            <div class="belt">
+                @foreach (var toy in _toys.Except(_left).Except(_right))
+                {
+                    <span class="toy" @key="toy"><ToyArt Toy="toy"/></span>
+                }
+            </div>
+            <div class="rule">
+                <span class="arrow">⬅️</span>
+                <span class="@(_chosen is null ? "slot empty" : "slot")">
+                    @if (_chosen is null)
+                    {
+                        <span>?</span>
+                    }
+                    else
+                    {
+                        <ToyArt Rule="_chosen"/>
+                    }
+                </span>
+                <span class="arrow">➡️</span>
+            </div>
+        </div>
+
+        <div class="bin rest">
+            @foreach (var toy in _right)
+            {
+                <span class="toy"><ToyArt Toy="toy"/></span>
+            }
+        </div>
+    </div>
+
+    <div class="choices">
+        @foreach (var rule in _options)
+        {
+            <button type="button" class="choice @StateClass(rule.Name, rule == _rule)" disabled="@_running" @onclick="() => TryAsync(rule)" aria-label="@($"Hvis den er {rule.Name}")"><span class="sign"><ToyArt Rule="rule"/></span></button>
+        }
+    </div>
+</GameFrame>

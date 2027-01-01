@@ -1,0 +1,4 @@
+.lanterns { display: flex; gap: .6rem; font-size: clamp(2.2rem, 8vh, 3.4rem); line-height: 1; }
+.lantern { opacity: .28; }
+.lantern.on { opacity: 1; animation: pop-in .3s; }
+.again { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: #fff; border: 5px solid var(--c1); font-size: 2rem; }

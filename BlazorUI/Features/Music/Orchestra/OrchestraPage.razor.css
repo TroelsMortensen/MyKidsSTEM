@@ -1,0 +1,3 @@
+.stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; width: min(92vw, 46rem); }
+.player { display: grid; place-items: center; width: clamp(6.5rem, min(22vh, 16vw), 10rem); height: clamp(6.5rem, min(22vh, 16vw), 10rem); border-radius: 2rem; background: #fff; border: 6px solid var(--c1); box-shadow: 0 .45rem 0 var(--c2); font-size: clamp(3.2rem, 10vh, 5rem); line-height: 1; opacity: .55; }
+.player.on { opacity: 1; background: #fff3a8; border-color: var(--glow); animation: bob 1.2s ease-in-out infinite; }

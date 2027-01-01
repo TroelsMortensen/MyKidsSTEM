@@ -1,0 +1,14 @@
+@page "/coding/stack"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="stack" @key="_play">
+        @for (var i = _stack.Count - 1; i >= 0; i--)
+        {
+            var plate = _stack[i];
+            var top = i == _stack.Count - 1;
+            <button type="button" class="plate @(top ? "top" : "") @StateClass(plate, top)"
+                    @onclick="() => TakeAsync(plate)" aria-label="Tallerken">@plate</button>
+        }
+    </div>
+</GameFrame>

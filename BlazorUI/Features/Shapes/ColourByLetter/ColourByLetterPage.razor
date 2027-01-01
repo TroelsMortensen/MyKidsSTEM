@@ -1,0 +1,31 @@
+@page "/shapes/colour-by-letter"
+@using BlazorUI.Features.Shapes.ColourByLetter.Models
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="studio" @key="_play">
+        <svg class="picture" viewBox="0 0 300 200" role="img" aria-label="@_picture.Name">
+            @for (var i = 0; i < _picture.Regions.Length; i++)
+            {
+                var index = i;
+                var region = _picture.Regions[index];
+                <g class="@(ShowHint && index == NextRegion ? "region next" : "region")" @onclick="() => PaintAsync(index)">
+                    <path d="@region.Path" fill="@(_painted[index] ? Lettering.Paints[region.Paint].Colour : "#fff")"/>
+                    @if (!_painted[index])
+                    {
+                        <foreignObject x="@(region.X - 15)" y="@(region.Y - 15)" width="30" height="30"><div class="letter">@region.Paint</div></foreignObject>
+                    }
+                </g>
+            }
+        </svg>
+
+        <div class="jars">
+            @foreach (var letter in _picture.Letters)
+            {
+                var (name, colour) = Lettering.Paints[letter];
+                <button type="button" class="jar @(letter == _paint ? "chosen" : "") @StateClass(letter.ToString(), !Locked && NextRegion >= 0 && letter == _picture.Regions[NextRegion].Paint)"
+                        style="--paint:@colour" @onclick="() => ChooseAsync(letter)" aria-label="@($"{letter}: {name}")">@letter</button>
+            }
+        </div>
+    </div>
+</GameFrame>

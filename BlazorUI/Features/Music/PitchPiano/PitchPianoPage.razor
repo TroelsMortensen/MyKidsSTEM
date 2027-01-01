@@ -1,0 +1,9 @@
+@page "/music/pitch-piano"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <button type="button" class="bird" @onclick="SingAsync" aria-label="Hør fuglen igen">🐦</button>
+    <Piano Count="8" Lit="_lit" Next="@(ShowHint ? _tune[_heard] : -1)" Names="KeyNames.Letters" OnKey="PlayAsync"
+           KeyClass="key => StateClass(key.ToString(), key == _tune[int.Min(_heard, _tune.Length - 1)])"/>
+</GameFrame>

@@ -1,0 +1,19 @@
+@page "/music/sound-suitcase"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <SoundNeeded/>
+    <div class="cases">
+        @foreach (var item in Items)
+        {
+            <button type="button" class="case @(_heard.Contains(item.Word) ? "open" : "") @(_open == item ? "now" : "")"
+                    @onclick="() => OpenAsync(item)" aria-label="@item.Word">
+                <span>@(_heard.Contains(item.Word) || _open == item ? item.Glyph : "🧳")</span>
+                @if (_heard.Contains(item.Word) && Audio.NeedsCaptions)
+                {
+                    <small>@item.Word</small>
+                }
+            </button>
+        }
+    </div>
+</GameFrame>

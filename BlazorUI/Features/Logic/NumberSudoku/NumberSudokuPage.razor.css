@@ -1,0 +1,9 @@
+.layout { --cell: calc(min(58vh, 46vw) / 4); --choice: clamp(5rem, min(18vh, 12vw), 9rem); display: flex; align-items: center; justify-content: center; gap: clamp(2rem, 7vw, 6rem); }
+
+.grid { display: grid; grid-template-columns: repeat(4, var(--cell)); gap: .4rem; padding: .7rem; border-radius: 1.8rem; background: var(--c2); box-shadow: 0 .7rem 0 var(--c3); }
+.cell { display: grid; place-items: center; width: var(--cell); height: var(--cell); border-radius: 1.1rem; background: #fff; font-size: calc(var(--cell) * .62); font-weight: 700; line-height: 1; }
+.open { background: #dff1ff; border: 5px dashed var(--c2); }
+.solved { background: #d9ffe3; }
+
+.numbers { display: grid; grid-template-columns: repeat(2, auto); gap: clamp(1rem, 3vmin, 1.8rem); }
+.choice.picked { background: #fff3a8; border-color: var(--glow); }

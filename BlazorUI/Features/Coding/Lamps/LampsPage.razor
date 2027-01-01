@@ -1,0 +1,28 @@
+@page "/coding/lamps"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="lamps">
+        @for (var i = 0; i < _on.Length; i++)
+        {
+            <span class="@(_on[i] ? "lamp on" : "lamp")" style="--light:@Lights[i]"><span class="bulb"></span><span class="foot"></span></span>
+        }
+    </div>
+
+    <div class="switches">
+        @for (var i = 0; i < _switches.Length; i++)
+        {
+            var index = i;
+            <button type="button" class="@(_pressed[index] ? "switch down" : "switch") @(!Locked && _presses > Patience && _missing.Contains(index) ? "hint-glow" : "")"
+                    @onclick="() => PressAsync(index)" aria-label="@($"Kontakt {index + 1}")">
+                <span class="wires">
+                    @for (var lamp = 0; lamp < _on.Length; lamp++)
+                    {
+                        <span class="@(_switches[index].Contains(lamp) ? "dot" : "dot off")" style="--light:@Lights[lamp]"></span>
+                    }
+                </span>
+                <span class="knob"></span>
+            </button>
+        }
+    </div>
+</GameFrame>

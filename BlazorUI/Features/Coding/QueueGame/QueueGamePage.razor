@@ -1,0 +1,14 @@
+@page "/coding/queue"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="line" @key="_play">
+        <span class="desk">🧑‍⚕️</span>
+        @for (var i = 0; i < _queue.Count; i++)
+        {
+            var animal = _queue[i];
+            <button type="button" class="animal @(i == 0 ? "front" : "") @StateClass(animal, i == 0)"
+                    @onclick="() => HelpAsync(animal)" aria-label="@animal">@animal</button>
+        }
+    </div>
+</GameFrame>

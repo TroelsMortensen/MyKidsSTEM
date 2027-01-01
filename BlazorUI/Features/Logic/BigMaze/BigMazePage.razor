@@ -1,0 +1,21 @@
+@page "/logic/big-maze"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="board">
+        <DrawSurface @key="_play" Width="@(_maze.Columns * CellSize)" Height="@(_maze.Rows * CellSize)" Class="maze" Label="Stor labyrint" OnDraw="MoveAsync">
+            @foreach (var cell in _hint)
+            {
+                <circle cx="@Middle(cell.Column)" cy="@Middle(cell.Row)" r="2.5" fill="#ff8f3d"/>
+            }
+            <polyline points="@string.Join(' ', _trail.Append(Rabbit).Select(Centre))" fill="none" stroke="#ffd93b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="@_walls" stroke="#2b8135" stroke-width="3" stroke-linecap="round"/>
+            <foreignObject x="@((_maze.Columns - 1) * CellSize)" y="@((_maze.Rows - 1) * CellSize)" width="@CellSize" height="@CellSize">
+                <div class="glyph">@(Locked ? "😋" : "🥕")</div>
+            </foreignObject>
+            <foreignObject x="@(Rabbit.Column * CellSize)" y="@(Rabbit.Row * CellSize)" width="@CellSize" height="@CellSize">
+                <div class="glyph">🐰</div>
+            </foreignObject>
+        </DrawSurface>
+    </div>
+</GameFrame>

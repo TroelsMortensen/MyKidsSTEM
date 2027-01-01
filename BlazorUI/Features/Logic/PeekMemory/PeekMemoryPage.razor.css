@@ -1,0 +1,4 @@
+.look { display: flex; align-items: center; gap: 1.2rem; }
+.ring { width: clamp(4.4rem, 14vh, 6.5rem); height: clamp(4.4rem, 14vh, 6.5rem); }
+.arc { transition: stroke-dashoffset 1s linear; }
+.ready { display: grid; place-items: center; width: clamp(4.6rem, 14vh, 6.5rem); height: clamp(4.6rem, 14vh, 6.5rem); border-radius: 50%; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(2.4rem, 8vh, 3.6rem); line-height: 1; }

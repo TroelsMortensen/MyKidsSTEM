@@ -1,0 +1,20 @@
+.panel { display: grid; justify-items: center; align-content: center; gap: clamp(.7rem, 2.4vh, 1.3rem); width: min(36vw, 27rem); }
+
+.program { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: .4rem; width: 100%; min-height: clamp(4.4rem, 15vh, 7.4rem); padding: .6rem; border-radius: 1.4rem; background: rgb(255 255 255 / .8); }
+.program.loop { border: 6px solid #ffb400; background: #fff6d6; }
+.again { font-size: 2.2rem; line-height: 1; }
+
+.chip { width: clamp(2.5rem, 6.4vh, 3.4rem); height: clamp(2.5rem, 6.4vh, 3.4rem); padding: .35rem; border-radius: .8rem; background: var(--c1); font-size: clamp(1.4rem, 4vh, 2.1rem); line-height: 1; transition: scale .12s; }
+.chip.active { background: var(--good); scale: 1.18; }
+.chip.blank { background: none; border: 4px dashed var(--c2); }
+
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.card { width: clamp(4rem, min(13vh, 8vw), 6rem); height: clamp(4rem, min(13vh, 8vw), 6rem); padding: .8rem; border-radius: 1.3rem; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(2rem, min(7vh, 4.4vw), 3.2rem); line-height: 1; }
+.card:active { transform: translateY(.25rem); box-shadow: 0 .1rem 0 var(--c2); }
+.card:disabled { opacity: .5; cursor: default; }
+
+.run { display: flex; align-items: center; gap: 1.4rem; }
+.go { padding-left: .3rem; }
+.reset { display: grid; place-items: center; width: clamp(3.8rem, 11vh, 5rem); height: clamp(3.8rem, 11vh, 5rem); border-radius: 50%; background: #fff; border: 5px solid var(--c1); box-shadow: 0 .4rem 0 var(--c2); font-size: clamp(1.8rem, 5vh, 2.4rem); line-height: 1; }
+.reset:active { transform: translateY(.25rem); box-shadow: 0 .1rem 0 var(--c2); }
+.reset:disabled { opacity: .4; cursor: default; }

@@ -1,0 +1,6 @@
+.layout { display: flex; align-items: center; justify-content: center; gap: clamp(1.4rem, 6vw, 6rem); width: 100%; }
+
+.compare { display: grid; justify-items: center; gap: 1.4rem; }
+.compare svg { width: min(36vh, 24vw); animation: bob 2s ease-in-out infinite; }
+.swatches { display: flex; width: min(36vh, 24vw); height: clamp(4rem, 13vh, 6.4rem); border-radius: 1.6rem; border: 6px solid #fff; overflow: hidden; box-shadow: 0 .4rem 0 var(--c1); }
+.swatches span { flex: 1; transition: background .5s; }

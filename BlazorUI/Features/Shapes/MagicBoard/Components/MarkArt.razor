@@ -1,0 +1,16 @@
+@foreach (var transform in Mark.Mirrored ? Both : Once)
+{
+    <g transform="@transform" pointer-events="none">
+        @if (Mark.Stamp is not null)
+        {
+            <foreignObject x="@(Mark.At.X - 10)" y="@(Mark.At.Y - 10)" width="20" height="20">
+                <div style="display:grid;place-items:center;width:20px;height:20px;font-size:15px;line-height:1">@Mark.Stamp</div>
+            </foreignObject>
+        }
+        @foreach (var layer in Mark.Layers)
+        {
+            <path d="@layer.Path" fill="none" stroke="@layer.Colour" stroke-width="@layer.Width" stroke-opacity="@layer.Opacity" stroke-dasharray="@layer.Dashes"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        }
+    </g>
+}

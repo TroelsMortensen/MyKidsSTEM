@@ -1,0 +1,21 @@
+<div class="cards" style="--columns:@Columns;--rows:@((Cards.Count + Columns - 1) / Columns)">
+    @for (var i = 0; i < Cards.Count; i++)
+    {
+        var index = i;
+        var card = Cards[index];
+        var up = ShowAll || _open.Contains(index) || _matched.Contains(index);
+        <button type="button" class="card @(up ? "up" : "") @(_matched.Contains(index) ? "matched" : "")"
+                @onclick="() => FlipAsync(index)" aria-label="@(up ? card.Say ?? card.Face : "Kort")">
+            <span class="inner">
+                <span class="back">★</span>
+                <span class="front @card.Class">
+                    <span>@card.Face</span>
+                    @if (card.Say is not null && Audio.NeedsCaptions)
+                    {
+                        <small>@card.Say</small>
+                    }
+                </span>
+            </span>
+        </button>
+    }
+</div>

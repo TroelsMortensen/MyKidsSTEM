@@ -1,0 +1,24 @@
+@page "/logic/nonogram"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="board" style="--size:@_puzzle.Size" @key="_play">
+        <span></span>
+        @for (var c = 0; c < _puzzle.Size; c++)
+        {
+            <span class="clue">@ColumnCount(c)</span>
+        }
+        @for (var r = 0; r < _puzzle.Size; r++)
+        {
+            var row = r;
+            <span class="clue">@RowCount(row)</span>
+            @for (var c = 0; c < _puzzle.Size; c++)
+            {
+                var cell = row * _puzzle.Size + c;
+                <button type="button" class="cell @(_paint[cell] ? "on" : "") @(ShowHint && _paint[cell] != _puzzle.Filled(row, c) ? "hint-glow" : "")"
+                        @onclick="() => ToggleAsync(cell)" aria-label="Felt"></button>
+            }
+        }
+    </div>
+    <button type="button" class="check @StateClass("grid", false)" @onclick="CheckAsync" aria-label="Færdig">✓</button>
+</GameFrame>

@@ -1,0 +1,45 @@
+<div class="board @Class" style="--columns:@World.Columns;--rows:@World.Rows">
+    @for (var row = 0; row < World.Rows; row++)
+    {
+        @for (var column = 0; column < World.Columns; column++)
+        {
+            var cell = (Row: row, Column: column);
+            <button type="button" class="cell @(World.IsWall(row, column) ? "wall" : "") @CellClass?.Invoke(cell)" disabled="@(!OnCell.HasDelegate)"
+                    @onclick="() => OnCell.InvokeAsync(cell)" aria-label="@($"Felt {row + 1}, {column + 1}")">
+                @if (World.IsGoal(row, column))
+                {
+                    <span class="goal">🔋</span>
+                }
+                else if (World.IsKey(row, column) && !Robot.HasKey)
+                {
+                    <span class="goal">🔑</span>
+                }
+                else if (World.IsDoor(row, column))
+                {
+                    <span class="@(Robot.HasKey ? "door open" : "door")">🚪</span>
+                }
+                else if (Trail.Contains(cell))
+                {
+                    <span class="trail"></span>
+                }
+            </button>
+        }
+    }
+    <span class="robot" style="--row:@Robot.Row;--column:@Robot.Column">
+        <svg viewBox="0 0 100 100" style="rotate:@(Robot.Turns * 90)deg" role="img" aria-label="Robot">
+            <rect x="10" y="34" width="16" height="44" rx="7" fill="#3a2a63"/>
+            <rect x="74" y="34" width="16" height="44" rx="7" fill="#3a2a63"/>
+            <path d="M50 2L68 24H32Z" fill="#ffd93b" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="20" y="22" width="60" height="66" rx="20" fill="@(Crashed ? "#ff9a8a" : "#8fa2ff")" stroke="#3a2a63" stroke-width="5"/>
+            <circle cx="38" cy="42" r="10" fill="#fff" stroke="#3a2a63" stroke-width="3"/>
+            <circle cx="62" cy="42" r="10" fill="#fff" stroke="#3a2a63" stroke-width="3"/>
+            <circle cx="38" cy="38" r="4" fill="#3a2a63"/>
+            <circle cx="62" cy="38" r="4" fill="#3a2a63"/>
+            <circle cx="50" cy="70" r="7" fill="#5fe0cf" stroke="#3a2a63" stroke-width="3"/>
+        </svg>
+        @if (Crashed)
+        {
+            <span class="ouch pop-in">💥</span>
+        }
+    </span>
+</div>

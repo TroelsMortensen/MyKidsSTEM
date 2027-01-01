@@ -1,0 +1,23 @@
+@page "/shapes/match-colour"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="compare">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Farven, du skal ramme">
+                <path d="M60 6Q84 2 92 24Q118 32 110 58Q122 84 96 94Q84 120 60 110Q34 120 24 96Q0 84 10 58Q2 30 28 24Q38 2 60 6Z" fill="@PaintMixer.Mix(_target)" stroke="#fff" stroke-width="5"/>
+                <circle cx="45" cy="54" r="7" fill="#fff" stroke="#3a2a63" stroke-width="4"/>
+                <circle cx="75" cy="54" r="7" fill="#fff" stroke="#3a2a63" stroke-width="4"/>
+                <path d="M46 72Q60 86 74 72" fill="none" stroke="#3a2a63" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            @* The two colours touch, which is the easiest way to see whether they are the same. *@
+            <div class="swatches">
+                <span style="background:@PaintMixer.Mix(_target)"></span>
+                <span style="background:@(_drops == "" ? "repeating-linear-gradient(45deg, #fff 0 .6rem, #e9e2f7 .6rem 1.2rem)" : PaintMixer.Mix(_drops))"></span>
+            </div>
+        </div>
+
+        <PaintBench @key="_play" Drops="@_drops" Room="Room" Recipe="@(ShowHint ? _target : "")" Class="@StateClass("pot", false)"
+                    OnPour="PourAsync" OnRemove="RemoveAsync" OnEmpty="EmptyAsync"/>
+    </div>
+</GameFrame>

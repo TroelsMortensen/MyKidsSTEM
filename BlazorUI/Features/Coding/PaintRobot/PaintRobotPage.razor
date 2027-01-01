@@ -1,0 +1,44 @@
+@page "/coding/paint-robot"
+@inherits GamePageBase
+
+<GameFrame Game="this">
+    <div class="layout">
+        <div class="floor @StateClass("board", false)" style="--columns:@_world.Columns" @key="_play">
+            @for (var row = 0; row < _world.Rows; row++)
+            {
+                for (var column = 0; column < _world.Columns; column++)
+                {
+                    var wall = _world.IsWall(row, column);
+                    <span class="tile @(wall ? "wall" : "") @(_lit.Contains((row, column)) ? "lit" : "")">
+                        @if (_robot.Row == row && _robot.Column == column)
+                        {
+                            <span class="bot">🤖</span>
+                        }
+                    </span>
+                }
+            }
+        </div>
+
+        <div class="side">
+            <div class="program">
+                @for (var i = 0; i < _program.Count; i++)
+                {
+                    var place = i;
+                    <button type="button" class="chip @(place == _step ? "active" : "")" disabled="@(_running || Locked)" @onclick="() => RemoveAsync(place)" aria-label="@_program[place].Name">
+                        <CardArt Card="_program[place]"/>
+                    </button>
+                }
+            </div>
+            <div class="cards">
+                @foreach (var card in Cards)
+                {
+                    <button type="button" class="card" disabled="@(_running || Locked)" @onclick="() => AddAsync(card)" aria-label="@card.Name"><CardArt Card="card"/></button>
+                }
+            </div>
+            <div class="run">
+                <button type="button" class="reset" disabled="@(_program.Count == 0)" @onclick="ClearAsync" aria-label="Begynd forfra">🧽</button>
+                <button type="button" class="check go" disabled="@(_running || Locked || _program.Count == 0)" @onclick="RunAsync" aria-label="Kør">▶</button>
+            </div>
+        </div>
+    </div>
+</GameFrame>

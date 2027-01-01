@@ -1,0 +1,16 @@
+@page "/letters/between-where"
+@inherits GamePageBase
+
+<GameFrame Game="this" SideBySide="true">
+    <div class="scene">
+        <span>@_scene.Left</span>
+        <span>@_scene.Middle</span>
+        <span>@_scene.Right</span>
+    </div>
+    <div class="choices">
+        @foreach (var option in _options)
+        {
+            <button type="button" class="choice word @StateClass(option, option == _scene.Answer)" @onclick="() => PickAsync(option)">@option</button>
+        }
+    </div>
+</GameFrame>
