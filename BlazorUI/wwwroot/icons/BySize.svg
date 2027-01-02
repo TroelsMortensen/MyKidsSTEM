@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Lille til stor</title>
+  <circle cx="28" cy="86" r="22" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="12" cy="70" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="44" cy="70" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="20" cy="84" r="3.4" fill="#3a2a63"/>
+  <circle cx="36" cy="84" r="3.4" fill="#3a2a63"/>
+  <path d="M20 94 Q28 102 36 94" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(18 -8) scale(1.25)">  <circle cx="48" cy="72" r="22" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="32" cy="56" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="56" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="40" cy="70" r="3.4" fill="#3a2a63"/>
+  <circle cx="56" cy="70" r="3.4" fill="#3a2a63"/>
+  <path d="M40 80 Q48 88 56 80" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+  <g transform="translate(40 -22) scale(1.55)">  <circle cx="48" cy="64" r="22" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="32" cy="48" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="48" r="8" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="40" cy="62" r="3.4" fill="#3a2a63"/>
+  <circle cx="56" cy="62" r="3.4" fill="#3a2a63"/>
+  <path d="M40 72 Q48 80 56 72" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+
+</svg>

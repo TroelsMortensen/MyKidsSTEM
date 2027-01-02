@@ -44,9 +44,9 @@ flowchart LR
 ## UI shell
 
 - **Layout** (`MainLayout`): a painted sky, a slim top bar, then the page. There is no sidebar.
-- **Top bar**: home (`/`), sticker book (`/stickers`) and sound on or off. The sound button also updates when a game turns sound on. On a game page, `MainLayout` looks up the current address in `GameCatalog` and shows that game's tile emoji and Danish title in the centre. The label is not a link.
-- **Front page** (`Pages/Home.razor`): a greeting and one tile per game, grouped by subject. The tiles come from `GameCatalog`.
-- **Sticker book** (`Pages/Stickers.razor`): one slot per completable game, grouped by subject. The slot shows a question mark until that game has been finished, then the game's tile emoji with the ring for its star count. Tapping a slot opens the game.
+- **Top bar**: home (`/`), sticker book (`/stickers`) and sound on or off. The sound button also updates when a game turns sound on. On a game page, `MainLayout` looks up the current address in `GameCatalog` and shows that game's icon and Danish title in the centre. The label is not a link.
+- **Front page** (`Pages/Home.razor`): a greeting and one tile per game, grouped by subject. The tiles come from `GameCatalog`. Tapping the mascot speaks the greeting.
+- **Sticker book** (`Pages/Stickers.razor`): one slot per completable game, grouped by subject. The slot shows a question mark until that game has been finished, then the game's icon with the ring for its star count. Tapping a slot opens the game.
 - **Game pages**: the same top bar stays visible, with the game's name and icon in the centre. Each game wraps its content in `GameFrame`.
 - **Missing address**: `Pages/NotFound.razor`.
 
@@ -56,7 +56,7 @@ Links in the top bar are relative (`href=""`, `href="stickers"`), because GitHub
 
 Follow [rules.md](rules.md) for the conventions every game shares.
 
-1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The title and the tile emoji live there too. The emoji is drawn by the device; there is no icon file. A completable game gets a sticker automatically. Set `HasSticker: false` only when the child decides the end, so the game has nothing to complete.
+1. Add a line to `GameCatalog`. The id is both the route and the saved-progress key, so do not rename it later. The Danish title lives there too. Add `wwwroot/icons/{PageName}.svg`, named after the game page without `Page` (`CountTheThings.svg` for `CountTheThingsPage`). `GameInfo.IconSrc` finds that file from the route. *Køen* and *Stakken* are the exceptions: their pages are `QueueGame` and `StackGame`. A completable game gets a sticker automatically. Set `HasSticker: false` only when the child decides the end, so the game has nothing to complete.
 2. Create `Features/{Subject}/{Game}/{Game}Page.razor` with `@page "/{id}"` and `@inherits GamePageBase`, and wrap the content in `<GameFrame Game="this">`.
 3. In the code-behind, set `GameId`, override `TotalRounds` if it is not 5, and set up each round and its Danish `Prompt` in `SetupRound()`.
 4. Report answers with `CorrectAsync()` and `WrongAsync(key)`. Use `StateClass(key, isAnswer)` on answer elements to get the wobble, hint and confirmation styling.
@@ -118,6 +118,7 @@ BlazorUI/
     js/drag.js
     js/draw.js
     fonts/                # bundled, with their licences
+    icons/                # one SVG per game, named after the game page
     manifest.webmanifest  # install name, colours, icons
     service-worker.js     # development: no offline cache
     service-worker.published.js
@@ -193,7 +194,8 @@ flowchart TD
 |-------|-------------|
 | `GamePageBase` | Every game. Rounds, spoken prompt, retry, hint, reward. |
 | `GameFrame` | Every game. Speaker, round stars, mascot, caption, confetti, reward, turn-the-tablet cover. |
-| `StickerBadge` | A circular sticker: question mark, or the game emoji with its bronze, silver, gold, glitter or shimmer ring. |
+| `GameIcon` | The game's SVG icon, used on the home tile, the top bar, the sticker and the reward card. |
+| `StickerBadge` | A circular sticker: question mark, or the game icon with its bronze, silver, gold, glitter or shimmer ring. |
 | `AudioService` + `js/audio.js` | Speech and sounds. Effects and instruments are generated; there are no audio files. |
 | `DragArea` + `js/drag.js` | Anything the child drags. A tap, then a tap on the target, always works too. |
 | `DrawSurface` + `js/draw.js` | The child traces or draws on an SVG, as in *Skriv bogstaver*, *Labyrint*, *Prik til prik*, *Tegn selv* and *Trafikprop*. |
@@ -235,7 +237,8 @@ flowchart TD
 - **SVG `<text>` does not work in Razor**, which has its own `<text>` tag. Use HTML inside `foreignObject`.
 - **`OrderBoard` items must be distinct**, so *Byg ordet* cannot use a word with a repeated letter.
 - **A new completable game gets a sticker** from its `GameCatalog` line. Do not add a separate sticker list. Games with nothing to complete set `HasSticker: false`.
-- **Emoji**: stay with Emoji 12 (2019) or older, so older Android tablets can show them. Tile pictures and most game pictures are emoji, drawn by the device, so their look differs between Android, Windows and iPhone.
+- **Game icons**: one SVG per game in `wwwroot/icons/`, named after the page. Tiles, the top bar and stickers use `GameIcon`. A new game needs that file.
+- **Emoji**: stay with Emoji 12 (2019) or older, so older Android tablets can show them. Most pictures inside a game are still emoji, drawn by the device, so their look differs between Android, Windows and iPhone.
 - **Fonts** are bundled in `wwwroot/fonts` with their licences. Nothing is loaded from other sites.
 - **Bootstrap is not used.** The template's Bootstrap files were removed.
 - **Sound can fail quietly.** `AudioService` never throws for a missing voice or a blocked sound. A silent game is better than a crashed one.

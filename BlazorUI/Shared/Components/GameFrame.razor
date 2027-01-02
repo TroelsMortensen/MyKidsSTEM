@@ -45,12 +45,12 @@
                 @if (Game.Reward is not null)
                 {
                     <div class="sticker @(Upgraded ? "upgraded" : "")">
-                        <StickerBadge Glyph="@Game.Reward.Glyph" Level="ShownLevel" Large="true"/>
+                        <StickerBadge Game="@Game.Reward.Game" Level="ShownLevel" Large="true"/>
                     </div>
                 }
                 else
                 {
-                    <div class="cheer" aria-hidden="true">@Game.Info.Glyph</div>
+                    <div class="cheer" aria-hidden="true"><GameIcon Game="Game.Info"/></div>
                 }
                 <div class="actions">
                     <button type="button" class="again" @onclick="Game.Restart" aria-label="Spil igen">🔄</button>

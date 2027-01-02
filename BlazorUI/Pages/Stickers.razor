@@ -16,7 +16,7 @@
                 {
                     var level = Progress.StarsFor(game.Id);
                     <a class="slot" href="@game.Id" aria-label="@game.Title">
-                        <StickerBadge Glyph="@game.Glyph" Level="level"/>
+                        <StickerBadge Game="game" Level="level"/>
                     </a>
                 }
             </div>

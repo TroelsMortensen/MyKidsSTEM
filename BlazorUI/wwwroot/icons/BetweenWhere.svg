@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Imellem</title>
+  <rect x="16" y="48" width="28" height="40" rx="4" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <rect x="84" y="48" width="28" height="40" rx="4" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <ellipse cx="64" cy="78" rx="12" ry="8" fill="#9aa3b5"/>
+  <circle cx="60" cy="76" r="2" fill="#3a2a63"/>
+  <circle cx="68" cy="76" r="2" fill="#3a2a63"/>
+
+</svg>

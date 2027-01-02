@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Træk vejret</title>
+  <circle cx="64" cy="64" r="40" fill="#c9b5ff" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="50" cy="58" r="4" fill="#3a2a63"/>
+  <circle cx="78" cy="58" r="4" fill="#3a2a63"/>
+  <path d="M50 76 Q64 90 78 76" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="92" cy="40" r="8" fill="#ffffff"/>
+
+</svg>

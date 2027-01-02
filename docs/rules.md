@@ -23,8 +23,8 @@ Some games have nothing to get wrong, so the wobble and the hint do not apply: *
 
 ## Stickers
 
-- Every completable game has one sticker. The picture is that game's home-tile emoji. A new completable game must be given a sticker slot by being added to `GameCatalog` with a sticker.
-- The sticker book shows a question mark until that game has been finished once. After that it shows the emoji, with a ring that improves on later finishes of the same game.
+- Every completable game has one sticker. The picture is that game's icon. A new completable game must be given a sticker slot by being added to `GameCatalog` with a sticker, and an icon file named after its page.
+- The sticker book shows a question mark until that game has been finished once. After that it shows the icon, with a ring that improves on later finishes of the same game.
 - The five rings, in order, are slim bronze, silver with a little shine, gold, glitter, and a shimmer in the subject colour. After shimmer, later finishes leave the sticker as shimmer.
 - The home tile shows up to five stars, one for each finish, matching the sticker ring.
 - Tapping a sticker slot, won or still a question mark, opens that game.
@@ -44,4 +44,4 @@ Some games have nothing to get wrong, so the wobble and the hint do not apply: *
 
 ## Shared game bar
 
-Every game uses the shared game bar: 🔊, a star for each finished round, and the mascot. The slim top bar of the app stays visible above it, and on a game page it shows that game's home-tile emoji and Danish title in the centre.
+Every game uses the shared game bar: 🔊, a star for each finished round, and the mascot. The slim top bar of the app stays visible above it, and on a game page it shows that game's icon and Danish title in the centre.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Formdetektiven</title>
+  <rect x="28" y="28" width="72" height="72" rx="12" fill="#dccff5" stroke="#ffffff" stroke-width="4"/>
+  <path d="M44 80 L64 40 L84 80 Z" fill="#8a63f0"/>
+  <circle cx="92" cy="92" r="16" fill="none" stroke="#3a2a63" stroke-width="5"/>
+  <path d="M102 102 L116 116" fill="none" stroke="#3a2a63" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Flyder det?</title>
+  <rect x="12" y="56" width="104" height="52" rx="12" fill="#4aa3f0" stroke="#ffffff" stroke-width="4"/>
+  <path d="M20 62 Q44 40 68 62 Z" fill="#c9843a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="28" width="6" height="28" fill="#8a5a1f"/>
+  <path d="M46 28 L66 44 H46 Z" fill="#ffffff" stroke="#3a2a63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="96" cy="88" r="12" fill="#8a8f9c" stroke="#ffffff" stroke-width="3"/>
+
+</svg>

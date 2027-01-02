@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Find skyggen</title>
+  <path d="M28 96 L48 36 L68 96 Z" fill="#3a2a63"/>
+  <path d="M72 96 L92 44 L112 96 Z" fill="#9aa3b5"/>
+  <circle cx="48" cy="28" r="10" fill="#ffe45c"/>
+
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Lamperne</title>
+  <circle cx="32" cy="40" r="16" fill="#ffe45c" stroke="#ffffff" stroke-width="3"/>
+  <rect x="26" y="56" width="12" height="16" rx="3" fill="#c9843a"/>
+  <circle cx="64" cy="40" r="16" fill="#8a8f9c" stroke="#ffffff" stroke-width="3"/>
+  <rect x="58" y="56" width="12" height="16" rx="3" fill="#c9843a"/>
+  <circle cx="96" cy="40" r="16" fill="#ffe45c" stroke="#ffffff" stroke-width="3"/>
+  <rect x="90" y="56" width="12" height="16" rx="3" fill="#c9843a"/>
+  <rect x="20" y="84" width="40" height="24" rx="8" fill="#ffffff" stroke="#22b3a2" stroke-width="3"/>
+  <circle cx="40" cy="96" r="7" fill="#22b3a2"/>
+  <rect x="68" y="84" width="40" height="24" rx="8" fill="#ffffff" stroke="#22b3a2" stroke-width="3"/>
+  <circle cx="88" cy="96" r="7" fill="#8a8f9c"/>
+
+</svg>

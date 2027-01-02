@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Kænguruhop</title>
+  <rect x="10" y="100" width="108" height="10" rx="5" fill="#ff8f3d"/>
+  <circle cx="22" cy="105" r="7" fill="#ffffff" stroke="#c8601a" stroke-width="2"/>
+  <circle cx="50" cy="105" r="7" fill="#ffffff" stroke="#c8601a" stroke-width="2"/>
+  <circle cx="78" cy="105" r="7" fill="#ffc24d" stroke="#c8601a" stroke-width="2"/>
+  <circle cx="106" cy="105" r="7" fill="#ffffff" stroke="#c8601a" stroke-width="2"/>
+  <circle cx="64" cy="52" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <path d="M44 44 L46 24 L58 36 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 44 L82 24 L70 36 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="56" cy="50" r="3.4" fill="#3a2a63"/>
+  <circle cx="72" cy="50" r="3.4" fill="#3a2a63"/>
+  <path d="M56 60 Q64 68 72 60" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 64 Q108 72 96 88" fill="none" stroke="#d9a066" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 74 L44 92 M74 74 L82 92" fill="none" stroke="#d9a066" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 36 Q48 20 60 36" fill="none" stroke="#ffd93b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

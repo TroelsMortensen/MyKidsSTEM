@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Rim</title>
+  <circle cx="40" cy="58" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <path d="M20 50 L22 30 L34 42 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 50 L58 30 L46 42 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="56" r="3.4" fill="#3a2a63"/>
+  <circle cx="48" cy="56" r="3.4" fill="#3a2a63"/>
+  <path d="M32 66 Q40 74 48 66" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M78 40 h28 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-28 z" fill="#ffffff" stroke="#f2609f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="64" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">hat</text>
+  <path d="M58 96 Q64 86 70 96" fill="none" stroke="#b9346f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Sidste bogstav</title>
+  <rect x="16" y="49" width="64" height="40" rx="10" fill="#f2609f"/>
+  <rect x="16" y="44" width="64" height="40" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <text x="48" y="65" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#3a2a63">SOL</text>
+  <rect x="88" y="49" width="28" height="40" rx="10" fill="#f2609f"/>
+  <rect x="88" y="44" width="28" height="40" rx="10" fill="#ff9ac6" stroke="#ffffff" stroke-width="4"/>
+  <text x="102" y="65" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="22" font-weight="700" fill="#ffffff">L</text>
+  <path d="M70 96 H108" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 88 L112 96 L100 104" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

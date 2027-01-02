@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Dyrekoret</title>
+  <circle cx="32" cy="80" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <path d="M12 72 L14 52 L26 64 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 72 L50 52 L38 64 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="78" r="3.4" fill="#3a2a63"/>
+  <circle cx="40" cy="78" r="3.4" fill="#3a2a63"/>
+  <path d="M24 88 Q32 96 40 88" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="48" cy="48" r="8" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="80" cy="48" r="8" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="56" cy="62" r="3.4" fill="#3a2a63"/>
+  <circle cx="72" cy="62" r="3.4" fill="#3a2a63"/>
+  <path d="M56 72 Q64 80 72 72" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="96" cy="80" r="22" fill="#c9843a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M76 72 L78 52 L90 64 Z" fill="#c9843a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M116 72 L114 52 L102 64 Z" fill="#c9843a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="88" cy="78" r="3.4" fill="#3a2a63"/>
+  <circle cx="104" cy="78" r="3.4" fill="#3a2a63"/>
+  <path d="M88 88 Q96 96 104 88" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M48 36 Q56 28 64 36" fill="none" stroke="#2b8135" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 28 Q72 20 80 28" fill="none" stroke="#2b8135" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

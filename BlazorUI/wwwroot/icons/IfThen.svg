@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvis så</title>
+  <g transform="translate(16 56) scale(1.2)">
+    <rect x="8" y="18" width="36" height="30" rx="10" fill="#6b5cff"/>
+    <rect x="14" y="24" width="10" height="10" rx="5" fill="#ffffff"/>
+    <rect x="28" y="24" width="10" height="10" rx="5" fill="#ffffff"/>
+    <circle cx="19" cy="29" r="3.2" fill="#3a2a63"/>
+    <circle cx="33" cy="29" r="3.2" fill="#3a2a63"/>
+    <polygon points="44,30 54,34 44,38" fill="#ffe45c"/>
+    <rect x="16" y="48" width="8" height="8" rx="2" fill="#4b3fd1"/>
+    <rect x="28" y="48" width="8" height="8" rx="2" fill="#4b3fd1"/>
+  </g>
+  <circle cx="88" cy="36" r="14" fill="#e8434f" stroke="#ffffff" stroke-width="3"/>
+  <path d="M56 72 H76" fill="none" stroke="#22b3a2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70 64 L80 72 L70 80" fill="#22b3a2"/>
+  <circle cx="100" cy="96" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M80 88 L82 68 L94 80 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 88 L118 68 L106 80 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="92" cy="94" r="3.4" fill="#3a2a63"/>
+  <circle cx="108" cy="94" r="3.4" fill="#3a2a63"/>
+  <path d="M92 104 Q100 112 108 104" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

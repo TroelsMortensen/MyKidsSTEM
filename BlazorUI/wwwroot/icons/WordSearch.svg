@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Find ordet</title>
+  <rect x="20" y="20" width="88" height="88" rx="10" fill="#ffffff" stroke="#f2609f" stroke-width="4"/>
+  <text x="64" y="42" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">S O L</text>
+  <text x="64" y="64" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">A K T</text>
+  <text x="64" y="86" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">M U S</text>
+  <rect x="28" y="32" width="72" height="20" rx="8" fill="none" stroke="#ffd93b" stroke-width="4"/>
+
+</svg>

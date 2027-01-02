@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Puslespil</title>
+  <path d="M24 28 H60 V52 Q72 52 72 64 Q72 76 60 76 V104 H24 Z" fill="#6fc8ff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M68 28 H104 V104 H68 V76 Q56 76 56 64 Q56 52 68 52 Z" fill="#f0c94a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

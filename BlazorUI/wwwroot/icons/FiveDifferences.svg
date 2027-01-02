@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Fem forskelle</title>
+  <rect x="12" y="32" width="48" height="64" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="3"/>
+  <rect x="68" y="32" width="48" height="64" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="3"/>
+  <path d="M24 80 L36 48 L48 80 Z" fill="#45b94f"/>
+  <path d="M80 80 L92 48 L104 80 Z" fill="#45b94f"/>
+  <circle cx="36" cy="56" r="4" fill="#ffe45c"/>
+  <circle cx="96" cy="52" r="4" fill="#e8434f"/>
+  <text x="64" y="112" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#1b68ab">5</text>
+
+</svg>

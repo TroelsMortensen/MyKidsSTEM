@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hop i takt</title>
+  <rect x="10" y="53" width="24" height="28" rx="6" fill="#ff8f3d"/>
+  <rect x="10" y="48" width="24" height="28" rx="6" fill="#fff6d6" stroke="#ffffff" stroke-width="3"/>
+  <text x="22" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">2</text>
+  <rect x="38" y="53" width="24" height="28" rx="6" fill="#ff8f3d"/>
+  <rect x="38" y="48" width="24" height="28" rx="6" fill="#fff6d6" stroke="#ffffff" stroke-width="3"/>
+  <text x="50" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">4</text>
+  <rect x="66" y="53" width="24" height="28" rx="6" fill="#ffd93b"/>
+  <rect x="66" y="48" width="24" height="28" rx="6" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <text x="78" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#c8601a">?</text>
+  <rect x="94" y="53" width="24" height="28" rx="6" fill="#ff8f3d"/>
+  <rect x="94" y="48" width="24" height="28" rx="6" fill="#fff6d6" stroke="#ffffff" stroke-width="3"/>
+  <text x="106" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">8</text>
+
+</svg>

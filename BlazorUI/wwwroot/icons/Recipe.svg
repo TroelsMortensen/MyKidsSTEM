@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Opskriften</title>
+  <rect x="28" y="18" width="72" height="92" rx="8" fill="#ffffff" stroke="#22b3a2" stroke-width="4"/>
+  <circle cx="44" cy="42" r="8" fill="#35c46a"/>
+  <text x="44" y="43" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <rect x="58" y="38" width="30" height="8" rx="3" fill="#6fe0d0"/>
+  <circle cx="44" cy="66" r="8" fill="#22b3a2"/>
+  <text x="44" y="67" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <rect x="58" y="62" width="26" height="8" rx="3" fill="#6fe0d0"/>
+  <circle cx="44" cy="90" r="8" fill="#22b3a2"/>
+  <text x="44" y="91" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <rect x="58" y="86" width="22" height="8" rx="3" fill="#6fe0d0"/>
+
+</svg>

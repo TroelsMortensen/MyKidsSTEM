@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Flag</title>
+  <path d="M28 20 V108" fill="none" stroke="#8a5a1f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="32" y="24" width="76" height="52" rx="4" fill="#c8102e" stroke="#ffffff" stroke-width="3"/>
+  <rect x="56" y="24" width="12" height="52" fill="#ffffff"/>
+  <rect x="32" y="44" width="76" height="12" fill="#ffffff"/>
+
+</svg>

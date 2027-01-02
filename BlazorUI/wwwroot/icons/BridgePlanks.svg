@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Broen</title>
+  <rect x="8" y="88" width="36" height="20" rx="4" fill="#8ee07a"/>
+  <rect x="84" y="88" width="36" height="20" rx="4" fill="#8ee07a"/>
+  <rect x="40" y="70" width="16" height="10" rx="2" fill="#c9843a" stroke="#ffffff" stroke-width="2"/>
+  <rect x="56" y="70" width="16" height="10" rx="2" fill="#c9843a" stroke="#ffffff" stroke-width="2"/>
+  <rect x="72" y="70" width="16" height="10" rx="2" fill="#c9843a" stroke="#ffffff" stroke-width="2"/>
+  <path d="M20 88 Q64 108 108 88" fill="none" stroke="#2f98ea" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

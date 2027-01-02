@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvad mangler?</title>
+  <rect x="18" y="96" width="22" height="10" rx="2" fill="#ef4444" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="22" y="93" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="31" y="93" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="18" y="85" width="22" height="10" rx="2" fill="#ef4444" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="22" y="82" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="31" y="82" width="5" height="3" rx="1" fill="#ef4444"/>
+  <text x="50" y="78" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="24" font-weight="700" fill="#3a2a63">+</text>
+  <rect x="62" y="48" width="24" height="52" rx="4" fill="none" stroke="#ffd93b" stroke-width="4"/>
+  <text x="74" y="76" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="26" font-weight="700" fill="#c8601a">?</text>
+  <rect x="96" y="63" width="24" height="28" rx="8" fill="#ff8f3d"/>
+  <rect x="96" y="58" width="24" height="28" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <text x="108" y="73" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">5</text>
+
+</svg>

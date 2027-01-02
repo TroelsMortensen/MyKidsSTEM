@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Vejret</title>
+  <ellipse cx="52" cy="70" rx="28" ry="16" fill="#ffffff"/>
+  <ellipse cx="72" cy="64" rx="22" ry="16" fill="#ffffff"/>
+  <circle cx="88" cy="36" r="14" fill="#ffe45c"/>
+  <path d="M40 92 L36 108 M56 92 L52 108 M72 92 L68 108" fill="none" stroke="#2f86ea" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

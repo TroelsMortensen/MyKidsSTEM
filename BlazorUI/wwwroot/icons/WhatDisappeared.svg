@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvad er væk?</title>
+  <rect x="16" y="78" width="96" height="12" rx="3" fill="#c9843a"/>
+  <circle cx="36" cy="58" r="14" fill="#ef4444" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="58" r="14" fill="none" stroke="#ffd93b" stroke-width="4"/>
+  <circle cx="92" cy="58" r="14" fill="#2f86ea" stroke="#ffffff" stroke-width="3"/>
+  <rect x="16" y="24" width="96" height="20" rx="6" fill="#8a63f0"/>
+
+</svg>

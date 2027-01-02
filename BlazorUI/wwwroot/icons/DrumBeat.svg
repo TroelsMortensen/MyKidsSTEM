@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Slå takten</title>
+  <ellipse cx="64" cy="78" rx="36" ry="16" fill="#c9843a"/>
+  <rect x="28" y="48" width="72" height="32" rx="6" fill="#e8434f" stroke="#ffffff" stroke-width="3"/>
+  <ellipse cx="64" cy="48" rx="36" ry="14" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M28 96 L20 112 M100 96 L108 112" fill="none" stroke="#8a5a1f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M96 28 L80 44" fill="none" stroke="#c9843a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="98" cy="24" r="7" fill="#f4c16e"/>
+
+</svg>

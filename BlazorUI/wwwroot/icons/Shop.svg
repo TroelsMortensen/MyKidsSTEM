@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Butikken</title>
+  <circle cx="32" cy="72" r="24" fill="#d0d5de" stroke="#ffffff" stroke-width="4"/>
+  <text x="32" y="73" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#3a2a63">1</text>
+  <circle cx="64" cy="52" r="26" fill="#f0c94a" stroke="#ffffff" stroke-width="4"/>
+  <text x="64" y="53" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="22" font-weight="700" fill="#3a2a63">2</text>
+  <circle cx="96" cy="76" r="24" fill="#c5ced8" stroke="#ffffff" stroke-width="4"/>
+  <text x="96" y="77" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#3a2a63">5</text>
+
+</svg>

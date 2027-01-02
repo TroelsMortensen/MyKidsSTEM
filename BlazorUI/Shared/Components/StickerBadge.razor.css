@@ -11,6 +11,12 @@
     box-shadow: 0 .3rem .6rem rgb(58 42 99 / .2);
 }
 
+.badge .icon {
+    display: block;
+    width: 68%;
+    height: 68%;
+}
+
 .badge.large { font-size: 5.4rem; }
 
 .badge.unknown {

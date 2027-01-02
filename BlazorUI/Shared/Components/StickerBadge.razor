@@ -1,3 +1,10 @@
 <span class="badge @StickerBook.LevelClass(Level) @(Level == 0 ? "unknown" : "") @(Large ? "large" : "")" aria-hidden="true">
-    @(Level == 0 ? "?" : Glyph)
+    @if (Level == 0)
+    {
+        <text>?</text>
+    }
+    else
+    {
+        <span class="icon"><GameIcon Game="Game"/></span>
+    }
 </span>

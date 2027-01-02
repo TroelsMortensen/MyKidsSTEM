@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Del pizzaen</title>
+  <circle cx="64" cy="68" r="40" fill="#f0c36a" stroke="#ffffff" stroke-width="4"/>
+  <path d="M64 28 V108" fill="none" stroke="#e8b86d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 68 H100" fill="none" stroke="#e8b86d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="50" cy="54" r="5" fill="#e8434f"/>
+  <circle cx="78" cy="54" r="5" fill="#e8434f"/>
+  <circle cx="50" cy="82" r="5" fill="#e8434f"/>
+  <circle cx="80" cy="84" r="5" fill="#35c46a"/>
+
+</svg>

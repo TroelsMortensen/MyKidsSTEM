@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Kig først</title>
+  <rect x="18" y="45" width="40" height="48" rx="10" fill="#2f98ea"/>
+  <rect x="18" y="40" width="40" height="48" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="38" cy="66" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M18 58 L20 38 L32 50 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 58 L56 38 L44 50 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="30" cy="64" r="3.4" fill="#3a2a63"/>
+  <circle cx="46" cy="64" r="3.4" fill="#3a2a63"/>
+  <path d="M30 74 Q38 82 46 74" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="70" y="45" width="40" height="48" rx="10" fill="#2f98ea"/>
+  <rect x="70" y="40" width="40" height="48" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="90" cy="64" r="10" fill="#e8434f"/>
+  <circle cx="64" cy="28" r="14" fill="#ffffff" stroke="#2f98ea" stroke-width="4"/>
+  <path d="M64 28 V20" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

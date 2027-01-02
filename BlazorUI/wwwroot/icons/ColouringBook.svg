@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Malebogen</title>
+  <rect x="26" y="18" width="76" height="92" rx="8" fill="#ffffff" stroke="#8a63f0" stroke-width="4"/>
+  <path d="M40 78 L64 36 L88 78 Z" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="64" cy="70" r="8" fill="#f0c94a"/>
+  <rect x="86" y="28" width="10" height="36" rx="3" fill="#e8434f"/>
+
+</svg>

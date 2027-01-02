@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Form i hul</title>
+  <circle cx="40" cy="48" r="18" fill="#2f86ea" stroke="#ffffff" stroke-width="3"/>
+  <rect x="70" y="32" width="32" height="32" rx="4" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M40 78 L58 110 H22 Z" fill="#e8434f" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="88" cy="92" r="16" fill="none" stroke="#8a63f0" stroke-width="4"/>
+
+</svg>

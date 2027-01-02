@@ -72,8 +72,7 @@
 .cheer {
     border-radius: 50%;
     background: radial-gradient(circle, #fff 45%, var(--glow));
-    font-size: 6rem;
-    line-height: 1;
+    padding: 1.6rem;
 }
 
 .actions { display: flex; gap: 1.6rem; }

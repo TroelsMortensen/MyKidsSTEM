@@ -42,7 +42,7 @@ public sealed class ProgressStore(IJSRuntime js)
         var to = int.Min(from + 1, MaxStars);
         _data.Stars[gameId] = to;
         await SaveAsync();
-        return new StickerReward(GameCatalog.Get(gameId).Glyph, from, to);
+        return new StickerReward(GameCatalog.Get(gameId), from, to);
     }
 
     public async Task SetMutedAsync(bool muted)

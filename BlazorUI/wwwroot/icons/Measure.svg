@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvor lang er den?</title>
+  <path d="M16 86 Q40 70 64 86 Q88 102 112 82" fill="none" stroke="#45b94f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="112" cy="82" r="10" fill="#45b94f" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="116" cy="80" r="2.4" fill="#3a2a63"/>
+  <rect x="16" y="40" width="22" height="22" rx="4" fill="#ffc24d" stroke="#ffffff" stroke-width="3"/>
+  <rect x="42" y="40" width="22" height="22" rx="4" fill="#ffc24d" stroke="#ffffff" stroke-width="3"/>
+  <rect x="68" y="40" width="22" height="22" rx="4" fill="#ffc24d" stroke="#ffffff" stroke-width="3"/>
+  <rect x="94" y="40" width="22" height="22" rx="4" fill="#ffc24d" stroke="#ffffff" stroke-width="3"/>
+
+</svg>

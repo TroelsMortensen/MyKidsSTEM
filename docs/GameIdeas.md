@@ -1,6 +1,6 @@
 # MyKidsSTEM — Games
 
-What each of the 167 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles and tile emoji are in `BlazorUI/Shared/Services/GameCatalog.cs`. Follow [architecture.md](architecture.md) when adding a game. The conventions every game follows, including landscape-only play, are in [rules.md](rules.md).
+What each of the 167 built games does, then the collected ideas, grouped by whether a game already plays that way. Home-page titles are in `BlazorUI/Shared/Services/GameCatalog.cs`. Each game's icon is `BlazorUI/wwwroot/icons/{PageName}.svg`. Follow [architecture.md](architecture.md) when adding a game. The conventions every game follows, including landscape-only play, are in [rules.md](rules.md).
 
 Built games follow [rules.md](rules.md): a Danish instruction, short rounds that mostly get harder, a wobble on a wrong answer, a hint after two misses, and, when the game can be completed, a star and that game's sticker at the end. Games are played with the tablet on its side. A few games have nothing to get wrong; those exceptions are listed there too. *Tegn selv*, *Klisterbilledet*, *Lav en sang*, *Tryllebrættet*, *Mange instrumenter* and *Orkestret* have nothing to complete, so they earn no star and no sticker.
 

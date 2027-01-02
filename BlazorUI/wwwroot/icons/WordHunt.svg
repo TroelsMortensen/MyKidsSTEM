@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Find ordene</title>
+  <rect x="20" y="20" width="88" height="88" rx="10" fill="#ffffff" stroke="#f2609f" stroke-width="4"/>
+  <text x="64" y="44" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">K A T</text>
+  <text x="64" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">S O L</text>
+  <text x="64" y="88" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">I S X</text>
+  <path d="M36 44 H92" fill="none" stroke="#ffd93b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 66 H92" fill="none" stroke="#8ee07a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

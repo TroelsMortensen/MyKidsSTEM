@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">En eller et?</title>
+  <rect x="16" y="36" width="42" height="56" rx="8" fill="#2f86ea" stroke="#ffffff" stroke-width="4"/>
+  <text x="37" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#ffffff">en</text>
+  <rect x="70" y="36" width="42" height="56" rx="8" fill="#e8434f" stroke="#ffffff" stroke-width="4"/>
+  <text x="91" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#ffffff">et</text>
+
+</svg>

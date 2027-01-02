@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Ret vejen</title>
+  <circle cx="32" cy="88" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <path d="M12 80 L14 60 L26 72 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 80 L50 60 L38 72 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="86" r="3.4" fill="#3a2a63"/>
+  <circle cx="40" cy="86" r="3.4" fill="#3a2a63"/>
+  <path d="M24 96 Q32 104 40 96" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="64" y="33" width="28" height="28" rx="8" fill="#2f98ea"/>
+  <rect x="64" y="28" width="28" height="28" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <path d="M72 42 H84 M80 36 L88 42 L80 48" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="64" y="73" width="28" height="28" rx="8" fill="#2f98ea"/>
+  <rect x="64" y="68" width="28" height="28" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <path d="M78 76 V88 M72 82 L78 90 L84 82" fill="none" stroke="#e8434f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="108" cy="40" r="8" fill="#c9843a"/>
+
+</svg>

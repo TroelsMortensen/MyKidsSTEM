@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Find forskellen</title>
+  <rect x="12" y="32" width="48" height="64" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="3"/>
+  <rect x="68" y="32" width="48" height="64" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="3"/>
+  <circle cx="36" cy="56" r="10" fill="#ef4444"/>
+  <circle cx="92" cy="56" r="10" fill="#2f86ea"/>
+  <circle cx="36" cy="78" r="8" fill="#ffe45c"/>
+  <circle cx="92" cy="78" r="8" fill="#ffe45c"/>
+
+</svg>

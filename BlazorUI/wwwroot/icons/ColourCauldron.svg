@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Farvegryden</title>
+  <path d="M32 56 H96 V78 Q96 108 64 108 Q32 108 32 78 Z" fill="#8a63f0" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="64" cy="56" rx="32" ry="10" fill="#c9b5ff"/>
+  <circle cx="50" cy="40" r="7" fill="#ef4444"/>
+  <circle cx="64" cy="30" r="7" fill="#f0c94a"/>
+  <circle cx="78" cy="40" r="7" fill="#2f86ea"/>
+
+</svg>

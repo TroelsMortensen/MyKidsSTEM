@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvem er størst?</title>
+  <rect x="22" y="96" width="22" height="10" rx="2" fill="#ef4444" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="26" y="93" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="35" y="93" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="22" y="85" width="22" height="10" rx="2" fill="#ef4444" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="26" y="82" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="35" y="82" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="22" y="74" width="22" height="10" rx="2" fill="#ef4444" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="26" y="71" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="35" y="71" width="5" height="3" rx="1" fill="#ef4444"/>
+  <rect x="78" y="96" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="93" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="93" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="78" y="85" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="82" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="82" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="78" y="74" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="71" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="71" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="78" y="63" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="60" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="60" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="78" y="52" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="49" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="49" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="78" y="41" width="22" height="10" rx="2" fill="#2f86ea" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+  <rect x="82" y="38" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <rect x="91" y="38" width="5" height="3" rx="1" fill="#2f86ea"/>
+  <path d="M52 70 L64 58 L76 70" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

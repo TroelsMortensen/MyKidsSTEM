@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Drej brikkerne</title>
+  <rect x="22" y="27" width="38" height="38" rx="8" fill="#8a63f0"/>
+  <rect x="22" y="22" width="38" height="38" rx="8" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <rect x="68" y="27" width="38" height="38" rx="8" fill="#8a63f0"/>
+  <rect x="68" y="22" width="38" height="38" rx="8" fill="#6fc8ff" stroke="#ffffff" stroke-width="3"/>
+  <rect x="22" y="73" width="38" height="38" rx="8" fill="#8a63f0"/>
+  <rect x="22" y="68" width="38" height="38" rx="8" fill="#6fc8ff" stroke="#ffffff" stroke-width="3"/>
+  <rect x="68" y="73" width="38" height="38" rx="8" fill="#8a63f0"/>
+  <rect x="68" y="68" width="38" height="38" rx="8" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M86 36 A12 12 0 1 1 74 28" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

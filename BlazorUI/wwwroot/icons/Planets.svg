@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Planeterne</title>
+  <circle cx="28" cy="64" r="16" fill="#2f86ea" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="64" r="14" fill="#e8434f" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="96" cy="64" r="12" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <ellipse cx="64" cy="64" rx="40" ry="8" fill="none"/>
+  <path d="M28 64 H96" fill="none" stroke="#45b94f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Tæl med</title>
+  <rect x="18" y="33" width="28" height="28" rx="8" fill="#ff8f3d"/>
+  <rect x="18" y="28" width="28" height="28" rx="8" fill="#fff3b8" stroke="#ffffff" stroke-width="3"/>
+  <text x="32" y="43" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="18" font-weight="700" fill="#3a2a63">1</text>
+  <rect x="50" y="33" width="28" height="28" rx="8" fill="#ff8f3d"/>
+  <rect x="50" y="28" width="28" height="28" rx="8" fill="#dff5d8" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="43" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="18" font-weight="700" fill="#3a2a63">2</text>
+  <rect x="82" y="33" width="28" height="28" rx="8" fill="#ff8f3d"/>
+  <rect x="82" y="28" width="28" height="28" rx="8" fill="#d9efff" stroke="#ffffff" stroke-width="3"/>
+  <text x="96" y="43" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="18" font-weight="700" fill="#3a2a63">3</text>
+  <circle cx="40" cy="86" r="14" fill="#f0604f" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="92" r="16" fill="#f0604f" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="90" cy="86" r="14" fill="#f0604f" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="36" cy="82" r="2.4" fill="#3a2a63"/>
+  <circle cx="44" cy="82" r="2.4" fill="#3a2a63"/>
+  <circle cx="60" cy="88" r="2.6" fill="#3a2a63"/>
+  <circle cx="68" cy="88" r="2.6" fill="#3a2a63"/>
+  <circle cx="86" cy="82" r="2.4" fill="#3a2a63"/>
+  <circle cx="94" cy="82" r="2.4" fill="#3a2a63"/>
+
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Skriv bogstaver</title>
+  <rect x="22" y="18" width="84" height="96" rx="10" fill="#ffffff" stroke="#ff9ac6" stroke-width="5"/>
+  <path d="M46 96 V36 H70 Q86 36 86 52 Q86 66 70 66 H46" fill="none" stroke="#f2609f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46" cy="96" r="8" fill="#ffe45c" stroke="#b9346f" stroke-width="3"/>
+
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvor bor dyret?</title>
+  <path d="M64 28 L108 64 V108 H20 V64 Z" fill="#c9843a" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="50" y="76" width="28" height="32" fill="#8a5a1f"/>
+  <circle cx="64" cy="58" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <path d="M44 50 L46 30 L58 42 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 50 L82 30 L70 42 Z" fill="#d9a066" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="56" cy="56" r="3.4" fill="#3a2a63"/>
+  <circle cx="72" cy="56" r="3.4" fill="#3a2a63"/>
+  <path d="M56 66 Q64 74 72 66" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

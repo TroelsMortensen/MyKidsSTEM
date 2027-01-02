@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Vandrøret</title>
+  <path d="M24 40 H56 V72 H104" fill="none" stroke="#6d7890" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 40 H56 V72 H104" fill="none" stroke="#2f98ea" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="40" r="10" fill="#6d7890"/>
+  <path d="M96 88 Q104 72 112 88 Q104 100 96 88" fill="#45b94f"/>
+
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Spejlbillede</title>
+  <path d="M64 24 V108" fill="none" stroke="#8a63f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 64 Q28 28 20 64 Q28 100 60 64" fill="#f4a6c8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M68 64 Q100 28 108 64 Q100 100 68 64" fill="#f4a6c8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="64" cy="64" rx="6" ry="16" fill="#3a2a63"/>
+
+</svg>

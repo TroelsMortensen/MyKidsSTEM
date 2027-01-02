@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Vippen</title>
+  <path d="M20 78 L108 62" fill="none" stroke="#c9843a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 70 L64 100 L48 112 H80 Z" fill="#8a63f0"/>
+  <rect x="22" y="52" width="18" height="18" rx="4" fill="#ef4444"/>
+  <circle cx="96" cy="48" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="80" cy="32" r="8" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="112" cy="32" r="8" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="88" cy="46" r="3.4" fill="#3a2a63"/>
+  <circle cx="104" cy="46" r="3.4" fill="#3a2a63"/>
+  <path d="M88 56 Q96 64 104 56" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

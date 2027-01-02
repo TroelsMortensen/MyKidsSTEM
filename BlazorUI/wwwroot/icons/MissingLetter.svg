@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvilket bogstav?</title>
+  <rect x="14" y="49" width="28" height="36" rx="8" fill="#f2609f"/>
+  <rect x="14" y="44" width="28" height="36" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <text x="28" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="18" font-weight="700" fill="#3a2a63">K</text>
+  <rect x="50" y="49" width="28" height="36" rx="8" fill="#ffd93b"/>
+  <rect x="50" y="44" width="28" height="36" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#b9346f">?</text>
+  <rect x="86" y="49" width="28" height="36" rx="8" fill="#f2609f"/>
+  <rect x="86" y="44" width="28" height="36" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+  <text x="100" y="63" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="18" font-weight="700" fill="#3a2a63">T</text>
+
+</svg>

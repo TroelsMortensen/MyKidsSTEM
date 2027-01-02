@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Lav en sang</title>
+  <rect x="20" y="88" width="88" height="12" rx="3" fill="#c9843a"/>
+  <circle cx="36" cy="56" r="10" fill="#e8434f"/>
+  <path d="M46 56 V36" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="64" cy="48" r="10" fill="#2f86ea"/>
+  <path d="M74 48 V28" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="92" cy="60" r="10" fill="#35c46a"/>
+  <path d="M102 60 V40" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

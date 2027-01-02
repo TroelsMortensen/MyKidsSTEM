@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Skøre sætninger</title>
+  <circle cx="40" cy="78" r="22" fill="#f4a6c8" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="24" cy="62" r="8" fill="#f4a6c8" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="56" cy="62" r="8" fill="#f4a6c8" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="32" cy="76" r="3.4" fill="#3a2a63"/>
+  <circle cx="48" cy="76" r="3.4" fill="#3a2a63"/>
+  <path d="M32 86 Q40 94 48 86" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="88" cy="40" r="16" fill="#ffe45c" stroke="#ffffff" stroke-width="3"/>
+  <ellipse cx="92" cy="78" rx="18" ry="10" fill="#fff3b8"/>
+  <path d="M80 74 Q92 62 104 74" fill="#fff3b8"/>
+
+</svg>

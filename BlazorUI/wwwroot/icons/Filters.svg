@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Portene</title>
+  <circle cx="24" cy="64" r="12" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M40 64 H52" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="54" y="36" width="16" height="56" rx="4" fill="#22b3a2" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="62" cy="52" r="6" fill="#f0c94a"/>
+  <path d="M74 64 H86" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="88" y="36" width="16" height="56" rx="4" fill="#14766b" stroke="#ffffff" stroke-width="3"/>
+  <path d="M96 48 L102 60 L90 60 Z" fill="#ffffff"/>
+  <path d="M108 64 H116" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

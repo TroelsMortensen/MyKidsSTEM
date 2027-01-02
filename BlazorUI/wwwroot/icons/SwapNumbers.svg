@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Byt tallene</title>
+  <rect x="14" y="45" width="40" height="48" rx="12" fill="#ff8f3d"/>
+  <rect x="14" y="40" width="40" height="48" rx="12" fill="#ffc24d" stroke="#ffffff" stroke-width="4"/>
+  <text x="34" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="28" font-weight="700" fill="#ffffff">3</text>
+  <rect x="74" y="45" width="40" height="48" rx="12" fill="#ff8f3d"/>
+  <rect x="74" y="40" width="40" height="48" rx="12" fill="#ffc24d" stroke="#ffffff" stroke-width="4"/>
+  <text x="94" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="28" font-weight="700" fill="#ffffff">1</text>
+  <path d="M58 52 H70" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 46 L74 52 L66 58" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70 76 H58" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 70 L54 76 L62 82" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

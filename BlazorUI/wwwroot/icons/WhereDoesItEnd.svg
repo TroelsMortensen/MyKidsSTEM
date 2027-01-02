@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvor ender den?</title>
+  <rect x="14" y="14" width="30" height="30" rx="6" fill="#d9efff" stroke="#22b3a2" stroke-width="3"/>
+  <rect x="50" y="14" width="30" height="30" rx="6" fill="#d9efff" stroke="#22b3a2" stroke-width="3"/>
+  <rect x="86" y="14" width="30" height="30" rx="6" fill="#ffe45c" stroke="#ffd93b" stroke-width="4"/>
+  <rect x="14" y="50" width="30" height="30" rx="6" fill="#d9efff" stroke="#22b3a2" stroke-width="3"/>
+  <rect x="50" y="50" width="30" height="30" rx="6" fill="#d9efff" stroke="#22b3a2" stroke-width="3"/>
+  <rect x="86" y="50" width="30" height="30" rx="6" fill="#d9efff" stroke="#22b3a2" stroke-width="3"/>
+  <g transform="translate(8 82) scale(1.15)">
+    <rect x="8" y="18" width="36" height="30" rx="10" fill="#6b5cff"/>
+    <rect x="14" y="24" width="10" height="10" rx="5" fill="#ffffff"/>
+    <rect x="28" y="24" width="10" height="10" rx="5" fill="#ffffff"/>
+    <circle cx="19" cy="29" r="3.2" fill="#3a2a63"/>
+    <circle cx="33" cy="29" r="3.2" fill="#3a2a63"/>
+    <polygon points="44,30 54,34 44,38" fill="#ffe45c"/>
+    <rect x="16" y="48" width="8" height="8" rx="2" fill="#4b3fd1"/>
+    <rect x="28" y="48" width="8" height="8" rx="2" fill="#4b3fd1"/>
+  </g>
+  <circle cx="102" cy="100" r="12" fill="none" stroke="#ffd93b" stroke-width="5"/>
+
+</svg>

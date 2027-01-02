@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Magneten</title>
+  <path d="M40 36 V80 A24 24 0 0 0 88 80 V36" fill="none" stroke="#e8434f" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="32" y="24" width="20" height="16" rx="2" fill="#2f86ea"/>
+  <rect x="76" y="24" width="20" height="16" rx="2" fill="#8a8f9c"/>
+  <circle cx="52" cy="100" r="5" fill="#8a8f9c"/>
+  <circle cx="76" cy="104" r="4" fill="#8a8f9c"/>
+
+</svg>

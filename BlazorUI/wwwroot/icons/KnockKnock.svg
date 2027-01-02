@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Bank, bank!</title>
+  <rect x="36" y="24" width="56" height="80" rx="8" fill="#c9843a" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="64" cy="64" r="6" fill="#ffe45c"/>
+  <path d="M20 48 L32 56 L20 64" fill="none" stroke="#f0604f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M108 48 L96 56 L108 64" fill="none" stroke="#f0604f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

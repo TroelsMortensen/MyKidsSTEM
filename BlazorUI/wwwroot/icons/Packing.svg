@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Pak kufferten</title>
+  <rect x="20" y="44" width="88" height="64" rx="12" fill="#2f98ea" stroke="#ffffff" stroke-width="4"/>
+  <rect x="48" y="26" width="32" height="20" rx="6" fill="#1b68ab" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="44" cy="78" r="12" fill="#ffe45c" stroke="#ffffff" stroke-width="2"/>
+  <ellipse cx="84" cy="80" rx="16" ry="10" fill="#f0c94a" stroke="#ffffff" stroke-width="2"/>
+  <path d="M64 70 Q76 56 88 70" fill="#fff3b8" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

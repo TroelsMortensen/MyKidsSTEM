@@ -4,8 +4,8 @@
 
 <div class="home">
     <header class="hello">
-        <div class="buddy"><Mascot/></div>
-        <h1 class="bubble">Hej! Hvad vil du lege?</h1>
+        <button type="button" class="buddy" @onclick="SayHelloAsync" aria-label="@Greeting"><Mascot/></button>
+        <h1 class="bubble">@Greeting</h1>
     </header>
 
     @foreach (var subject in GameCatalog.Subjects)

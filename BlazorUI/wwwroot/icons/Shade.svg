@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Solens skygge</title>
+  <circle cx="24" cy="28" r="16" fill="#ffe45c" stroke="#f0c94a" stroke-width="3"/>
+  <path d="M56 100 V58" fill="none" stroke="#9a6636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="56" cy="42" r="20" fill="#3fa650" stroke="#ffffff" stroke-width="3"/>
+  <path d="M56 96 L96 112" fill="none" stroke="#2f7a3a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="96" cy="108" rx="22" ry="8" fill="#2f7a3a"/>
+  <circle cx="100" cy="84" r="22" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="84" cy="68" r="8" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="116" cy="68" r="8" fill="#d9a066" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="92" cy="82" r="3.4" fill="#3a2a63"/>
+  <circle cx="108" cy="82" r="3.4" fill="#3a2a63"/>
+  <path d="M92 92 Q100 100 108 92" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

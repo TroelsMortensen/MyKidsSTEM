@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hurtig eller langsom?</title>
+  <ellipse cx="40" cy="78" rx="28" ry="20" fill="#8ee07a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M24 78 H56 M40 62 V94" fill="none" stroke="#2b8135" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="70" r="11" fill="#8ee07a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="14" cy="68" r="2.4" fill="#3a2a63"/>
+  <circle cx="92" cy="46" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M72 38 L74 18 L86 30 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 38 L110 18 L98 30 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="84" cy="44" r="3.4" fill="#3a2a63"/>
+  <circle cx="100" cy="44" r="3.4" fill="#3a2a63"/>
+  <path d="M84 54 Q92 62 100 54" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 88 H116 M104 80 L120 88 L104 96" fill="none" stroke="#f0604f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

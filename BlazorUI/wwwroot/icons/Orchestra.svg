@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Orkestret</title>
+  <rect x="16" y="56" width="20" height="40" rx="5" fill="#e8434f"/>
+  <rect x="40" y="48" width="20" height="48" rx="5" fill="#f0c94a"/>
+  <rect x="64" y="56" width="20" height="40" rx="5" fill="#2f86ea"/>
+  <circle cx="100" cy="36" r="8" fill="#3a2a63"/>
+  <path d="M108 36 V72" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="76" r="10" fill="#3a2a63"/>
+
+</svg>

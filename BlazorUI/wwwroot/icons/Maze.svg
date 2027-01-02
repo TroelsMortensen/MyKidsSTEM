@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Labyrint</title>
+  <rect x="18" y="18" width="92" height="92" rx="10" fill="#cdf2b0" stroke="#ffffff" stroke-width="4"/>
+  <path d="M34 34 H78 V62 H50 V94" fill="none" stroke="#3a2a63" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="40" cy="40" rx="8" ry="6" fill="#9aa3b5"/>
+  <circle cx="90" cy="90" r="8" fill="#f0c94a"/>
+
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Bogstavjagt</title>
+  <rect x="16" y="29" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="16" y="24" width="28" height="28" rx="8" fill="#fff3b8" stroke="#ffffff" stroke-width="3"/>
+  <text x="30" y="39" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">B</text>
+  <rect x="50" y="29" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="50" y="24" width="28" height="28" rx="8" fill="#dff5d8" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="39" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">A</text>
+  <rect x="84" y="29" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="84" y="24" width="28" height="28" rx="8" fill="#ffdcec" stroke="#ffffff" stroke-width="3"/>
+  <text x="98" y="39" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">B</text>
+  <rect x="16" y="65" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="16" y="60" width="28" height="28" rx="8" fill="#d9efff" stroke="#ffffff" stroke-width="3"/>
+  <text x="30" y="75" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">C</text>
+  <rect x="50" y="65" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="50" y="60" width="28" height="28" rx="8" fill="#e9dfff" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="75" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">B</text>
+  <rect x="84" y="65" width="28" height="28" rx="8" fill="#f2609f"/>
+  <rect x="84" y="60" width="28" height="28" rx="8" fill="#ffe5d0" stroke="#ffffff" stroke-width="3"/>
+  <text x="98" y="75" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">D</text>
+  <circle cx="64" cy="108" r="8" fill="none" stroke="#ffd93b" stroke-width="4"/>
+
+</svg>

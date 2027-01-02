@@ -18,7 +18,7 @@ public static class StickerBook
 }
 
 /// <summary>What the reward card needs to show a sticker upgrade.</summary>
-/// <param name="Glyph">The game's tile emoji.</param>
+/// <param name="Game">The game whose icon is on the sticker.</param>
 /// <param name="FromLevel">Level before this finish, 0 when the sticker was still a question mark.</param>
 /// <param name="ToLevel">Level after this finish, at most <see cref="StickerBook.MaxLevel"/>.</param>
-public sealed record StickerReward(string Glyph, int FromLevel, int ToLevel);
+public sealed record StickerReward(GameInfo Game, int FromLevel, int ToLevel);

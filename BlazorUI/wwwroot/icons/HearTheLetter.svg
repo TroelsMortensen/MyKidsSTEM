@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Lyt efter bogstavet</title>
+  <circle cx="40" cy="64" r="28" fill="#ff9ac6" stroke="#ffffff" stroke-width="4"/>
+  <path d="M34 50 Q28 64 34 78" fill="none" stroke="#3a2a63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 46 Q32 64 42 82" fill="none" stroke="#b9346f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="72" y="45" width="40" height="48" rx="12" fill="#f2609f"/>
+  <rect x="72" y="40" width="40" height="48" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <text x="92" y="66" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="30" font-weight="700" fill="#3a2a63">M</text>
+
+</svg>

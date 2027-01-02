@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Frugtsudoku</title>
+  <rect x="22" y="22" width="84" height="84" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="4"/>
+  <path d="M50 22 V106 M78 22 V106 M22 50 H106 M22 78 H106" fill="none" stroke="#6fc8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36" cy="36" r="8" fill="#e8434f"/>
+  <circle cx="64" cy="36" r="8" fill="#f0c94a"/>
+  <circle cx="92" cy="64" r="8" fill="#8a63f0"/>
+  <circle cx="36" cy="92" r="8" fill="#35c46a"/>
+
+</svg>

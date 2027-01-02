@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Fold papiret</title>
+  <path d="M28 28 H100 V100 H28 Z" fill="#ffffff" stroke="#8a63f0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 28 L100 100" fill="none" stroke="#b69bff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 28 L100 64 L64 64 Z" fill="#dccff5" stroke="#8a63f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

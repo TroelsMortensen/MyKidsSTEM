@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Tryllebrættet</title>
+  <rect x="16" y="28" width="96" height="72" rx="10" fill="#1b1530" stroke="#b98a5a" stroke-width="8"/>
+  <path d="M32 76 Q48 40 64 60 Q80 80 96 44" fill="none" stroke="#6fe0d0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="40.0,40.0 42.0,45.3 47.6,45.5 43.2,49.0 44.7,54.5 40.0,51.4 35.3,54.5 36.8,49.0 32.4,45.5 38.0,45.3" fill="#ffe45c" stroke="#f0c94a" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="88" cy="72" r="6" fill="#ff7eb6"/>
+
+</svg>

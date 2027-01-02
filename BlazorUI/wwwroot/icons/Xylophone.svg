@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Xylofon</title>
+  <rect x="22" y="48" width="14" height="56" rx="6" fill="#e8434f" stroke="#ffffff" stroke-width="2"/>
+  <rect x="40" y="40" width="14" height="64" rx="6" fill="#f0c94a" stroke="#ffffff" stroke-width="2"/>
+  <rect x="58" y="32" width="14" height="72" rx="6" fill="#35c46a" stroke="#ffffff" stroke-width="2"/>
+  <rect x="76" y="40" width="14" height="64" rx="6" fill="#2f86ea" stroke="#ffffff" stroke-width="2"/>
+  <rect x="94" y="48" width="14" height="56" rx="6" fill="#8a63f0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="100" cy="28" r="8" fill="#f4c16e"/>
+  <path d="M100 28 L88 44" fill="none" stroke="#c9843a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

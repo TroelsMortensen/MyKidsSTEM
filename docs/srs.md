@@ -34,7 +34,7 @@ Inspiration: short, playful learning sessions in the spirit of apps like [Albert
 
 ## Library
 
-The home page lists games from one place, `GameCatalog`. A tile shows an **emoji**, the Danish title, and, for a completable game, up to five stars.
+The home page lists games from one place, `GameCatalog`. A tile shows the game's **icon**, the Danish title, and, for a completable game, up to five stars.
 
 | Subject | Danish title | Games |
 |---------|--------------|------:|
@@ -57,19 +57,19 @@ More ideas are in [GameIdeas.md](GameIdeas.md), grouped into those still open, t
 | Host | GitHub Pages (static files, no backend). Published at <https://troelsmortensen.github.io/MyKidsSTEM/>. See `.github/workflows/deploy-pages.yml`. The published app is an installable PWA and can run offline after the first online visit. |
 | Main device | Android tablet (Chrome), touch first, held on its side |
 | Speech | The device's own Danish voice |
-| Pictures | Emoji drawn by the device, plus a few drawn shapes and the mascot. Game pictures are not icon files. The home-screen and browser icons come from `app-icon.png`. |
+| Pictures | Each game has an SVG icon in `BlazorUI/wwwroot/icons/`, named after the game page without `Page` (`CountTheThings.svg` for *Tæl med*). Home tiles, the game name in the top bar, and stickers use that icon. Inside a game, pictures are still mostly emoji drawn by the device, plus a few drawn shapes and the mascot. The home-screen and browser icons come from `app-icon.png`. |
 | Docs | The [README](../README.md), and `docs/` (this SRS, architecture, game ideas, todo, rules) |
 
 ## Screens
 
 | Screen | Route | What it is |
 |--------|-------|------------|
-| Home | `/` | Greeting, mascot, and the seven subjects with their game tiles |
+| Home | `/` | Greeting, mascot that speaks the greeting when tapped, and the seven subjects with their game tiles |
 | Sticker book | `/stickers` | One slot per completable game, grouped by subject. Unearned stickers are question marks. Tapping a slot opens that game. |
 | A game | `/{subject}/{game}` | The game, with the shared game bar |
 | Missing page | any other address | A short "not found" page with a way home |
 
-Every screen keeps the same slim top bar: home, the sticker book, and sound on or off. On a game page the centre of that bar also shows the game's home-tile emoji and Danish title, so a grown-up can see which game is open when the browser tab is hidden.
+Every screen keeps the same slim top bar: home, the sticker book, and sound on or off. On a game page the centre of that bar also shows the game's icon and Danish title, so a grown-up can see which game is open when the browser tab is hidden.
 
 ## Playing a game
 
@@ -77,8 +77,8 @@ Every game follows the conventions in [rules.md](rules.md): a shown and spoken D
 
 ## UX principles
 
-- Slim **top bar** with home, the sticker book and sound on or off. On a game page the centre shows the same emoji and Danish title as the home tile. Tapping that name does nothing.
-- Front page is a **tile layout**, grouped by subject. A tile opens that game. A completable game shows how many times it has been finished, up to five stars.
+- Slim **top bar** with home, the sticker book and sound on or off. On a game page the centre shows the same icon and Danish title as the home tile. Tapping that name does nothing.
+- Front page is a **tile layout**, grouped by subject. A tile opens that game. A completable game shows how many times it has been finished, up to five stars. Tapping the mascot speaks *Hej! Hvad vil du lege?*
 - The home page and the sticker book work with the tablet held upright or on its side. Games are played on its side; see [rules.md](rules.md).
 - Large tap targets suitable for a young child.
 - Prefer symbols and glyphs over sentences.
@@ -297,6 +297,19 @@ Build the ideas at the bottom of [GameIdeas.md](GameIdeas.md), add a coding subj
 - [x] Coding subject with robot programming, driving, loops, if-then, filters, recipes, lamps, binary cards, secret codes, sorting, painting, stars, queues, stacks and traffic lights
 - [x] Living docs updated
 - [ ] Try the new games on the real Android tablet, with sound
+
+### Task 17 — Game icons
+
+The home tiles, the game name in the top bar, and the stickers used emoji, which did not always match the game.
+
+**Expected result:** each game has an SVG named after its page in `BlazorUI/wwwroot/icons/`. Home tiles, the centre of the top bar while a game is open, and stickers show that icon. Unearned stickers stay question marks. Pictures inside a game stay as they are. A new game brings its icon file with it.
+
+- [x] Name each icon after the game page, without the `Page` suffix
+- [x] Show the icon on the home tile, in the top bar, and on the sticker and reward card
+- [x] Keep subject heading emoji, top-bar home / stickers / sound emoji, and in-game pictures
+- [x] Cache the SVG files in the published service worker, so offline play still shows the icons
+- [x] Living docs updated
+- [ ] Check the icons on the real Android tablet, including the sticker book and a game's top bar
 
 ## Later / parked
 

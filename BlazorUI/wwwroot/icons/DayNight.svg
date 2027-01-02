@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Dag eller nat?</title>
+  <path d="M18 64 A46 46 0 0 1 110 64" fill="#8bd6ff"/>
+  <path d="M18 64 A46 46 0 0 0 110 64" fill="#1a2158"/>
+  <circle cx="42" cy="48" r="12" fill="#ffe45c"/>
+  <path d="M84 78 A10 10 0 1 0 94 90 A12 12 0 1 1 84 78" fill="#ffffff"/>
+
+</svg>

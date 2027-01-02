@@ -27,7 +27,7 @@
     pointer-events: none;
 }
 
-.game-name span { font-size: 1.7rem; line-height: 1; }
+.game-name .game-icon { display: block; flex: none; width: 1.9rem; height: 1.9rem; }
 
 .bar-button {
     display: grid;

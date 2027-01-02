@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Høj eller lav?</title>
+  <circle cx="40" cy="78" r="22" fill="#9aa3b5" stroke="#ffffff" stroke-width="3"/>
+  <path d="M20 70 L22 50 L34 62 Z" fill="#9aa3b5" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 70 L58 50 L46 62 Z" fill="#9aa3b5" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="76" r="3.4" fill="#3a2a63"/>
+  <circle cx="48" cy="76" r="3.4" fill="#3a2a63"/>
+  <path d="M32 86 Q40 94 48 86" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M72 40 L96 28 V88 L72 76 Z" fill="#f0c94a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 44 Q116 64 104 84" fill="none" stroke="#f0604f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 36 L36 20" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

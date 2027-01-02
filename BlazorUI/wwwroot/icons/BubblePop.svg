@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Boblerne</title>
+  <circle cx="40" cy="48" r="18" fill="#9ad8ff" stroke="#ffffff" stroke-width="3"/>
+  <text x="40" y="49" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="14" font-weight="700" fill="#3a2a63">S</text>
+  <circle cx="84" cy="44" r="16" fill="#9ad8ff" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="64" cy="84" r="20" fill="#2f86ea" stroke="#ffffff" stroke-width="3"/>
+  <text x="64" y="85" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#ffffff">S</text>
+  <circle cx="36" cy="40" r="4" fill="#ffffff"/>
+
+</svg>

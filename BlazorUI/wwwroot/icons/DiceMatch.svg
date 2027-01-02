@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Terninger</title>
+  <rect x="28" y="33" width="72" height="72" rx="16" fill="#ff8f3d"/>
+  <rect x="28" y="28" width="72" height="72" rx="16" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="50" cy="50" r="6" fill="#3a2a63"/>
+  <circle cx="78" cy="50" r="6" fill="#3a2a63"/>
+  <circle cx="64" cy="64" r="6" fill="#3a2a63"/>
+  <circle cx="50" cy="78" r="6" fill="#3a2a63"/>
+  <circle cx="78" cy="78" r="6" fill="#3a2a63"/>
+
+</svg>

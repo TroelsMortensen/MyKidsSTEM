@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Over vejen</title>
+  <rect x="8" y="48" width="112" height="40" rx="4" fill="#5c6570"/>
+  <rect x="20" y="56" width="10" height="24" rx="2" fill="#ffffff"/>
+  <rect x="40" y="56" width="10" height="24" rx="2" fill="#ffffff"/>
+  <rect x="60" y="56" width="10" height="24" rx="2" fill="#ffffff"/>
+  <rect x="80" y="56" width="10" height="24" rx="2" fill="#ffffff"/>
+  <rect x="100" y="56" width="10" height="24" rx="2" fill="#ffffff"/>
+  <circle cx="36" cy="28" r="12" fill="#f7cf9a" stroke="#ffffff" stroke-width="3"/>
+  <rect x="28" y="40" width="16" height="20" rx="6" fill="#f2609f"/>
+  <rect x="100" y="20" width="16" height="36" rx="6" fill="#2f2a3a"/>
+  <circle cx="108" cy="30" r="5" fill="#8a8f9c"/>
+  <circle cx="108" cy="46" r="5" fill="#35c46a"/>
+
+</svg>

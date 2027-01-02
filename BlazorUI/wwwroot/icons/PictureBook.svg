@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Billedbogen</title>
+  <path d="M20 28 H62 V104 H20 Z" fill="#ffffff" stroke="#f2609f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 28 H108 V104 H66 Z" fill="#fffaf0" stroke="#f2609f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="58" r="12" fill="#ffe45c"/>
+  <text x="86" y="70" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#b9346f">___</text>
+
+</svg>

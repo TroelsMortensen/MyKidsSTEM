@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvilken brik passer?</title>
+  <rect x="14" y="28" width="64" height="72" rx="10" fill="#dccff5" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="78" cy="64" r="14" fill="#dccff5"/>
+  <circle cx="78" cy="64" r="14" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <rect x="86" y="40" width="28" height="48" rx="6" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="86" cy="64" r="12" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+
+</svg>

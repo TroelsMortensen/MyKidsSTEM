@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Klap ordet</title>
+  <path d="M28 96 Q24 64 40 48 Q52 64 48 96 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 96 Q104 64 88 48 Q76 64 80 96 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M36 40 L28 24 M92 40 L100 24" fill="none" stroke="#f2609f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="112" r="7" fill="#f2609f"/>
+  <circle cx="64" cy="112" r="7" fill="#f2609f"/>
+  <circle cx="96" cy="112" r="7" fill="#ffd93b" stroke="#b9346f" stroke-width="3"/>
+
+</svg>

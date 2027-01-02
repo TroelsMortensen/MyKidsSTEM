@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hvad er klokken?</title>
+  <circle cx="64" cy="66" r="40" fill="#fffaf0" stroke="#ff8f3d" stroke-width="7"/>
+  <text x="64" y="38" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="12" font-weight="700" fill="#3a2a63">12</text>
+  <text x="92" y="67" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="12" font-weight="700" fill="#3a2a63">3</text>
+  <text x="64" y="94" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="12" font-weight="700" fill="#3a2a63">6</text>
+  <text x="36" y="67" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="12" font-weight="700" fill="#3a2a63">9</text>
+  <path d="M64 66 V44" fill="none" stroke="#e8434f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 66 H86" fill="none" stroke="#b9b2cc" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="64" cy="66" r="4" fill="#3a2a63"/>
+
+</svg>

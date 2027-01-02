@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Mange instrumenter</title>
+  <rect x="12" y="56" width="64" height="48" rx="6" fill="#ffffff" stroke="#3a2a63" stroke-width="4"/>
+  <rect x="22" y="56" width="8" height="26" fill="#3a2a63"/>
+  <rect x="36" y="56" width="8" height="26" fill="#3a2a63"/>
+  <rect x="50" y="56" width="8" height="26" fill="#3a2a63"/>
+  <rect x="84" y="40" width="12" height="60" rx="5" fill="#e8434f" stroke="#ffffff" stroke-width="2"/>
+  <rect x="100" y="52" width="12" height="48" rx="5" fill="#f0c94a" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="90" cy="24" r="8" fill="#f4c16e"/>
+
+</svg>

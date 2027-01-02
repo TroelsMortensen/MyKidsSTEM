@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Hør og find</title>
+  <rect x="12" y="41" width="48" height="56" rx="12" fill="#f2609f"/>
+  <rect x="12" y="36" width="48" height="56" rx="12" fill="#ff9ac6" stroke="#ffffff" stroke-width="4"/>
+  <path d="M28 52 Q22 64 28 76" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="41" width="48" height="56" rx="12" fill="#f2609f"/>
+  <rect x="68" y="36" width="48" height="56" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="92" cy="66" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M72 58 L74 38 L86 50 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 58 L110 38 L98 50 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="84" cy="64" r="3.4" fill="#3a2a63"/>
+  <circle cx="100" cy="64" r="3.4" fill="#3a2a63"/>
+  <path d="M84 74 Q92 82 100 74" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

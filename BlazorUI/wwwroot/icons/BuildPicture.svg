@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Byg et billede</title>
+  <rect x="34" y="62" width="60" height="42" rx="4" fill="#f0c94a" stroke="#ffffff" stroke-width="3"/>
+  <path d="M28 64 L64 28 L100 64 Z" fill="#e8434f" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="56" y="78" width="16" height="26" rx="2" fill="#8a63f0"/>
+
+</svg>

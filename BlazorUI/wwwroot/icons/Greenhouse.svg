@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Drivhuset</title>
+  <path d="M20 100 V52 L64 24 L108 52 V100 Z" fill="#b7e8ff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 24 V100 M20 52 H108" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44 88 V64" fill="none" stroke="#45b94f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="44" cy="58" rx="10" ry="6" fill="#35c46a"/>
+  <path d="M80 88 V70" fill="none" stroke="#45b94f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="80" cy="64" rx="10" ry="6" fill="#f0c94a"/>
+
+</svg>

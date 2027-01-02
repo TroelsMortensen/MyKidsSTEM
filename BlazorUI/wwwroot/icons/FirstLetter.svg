@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Første bogstav</title>
+  <circle cx="46" cy="70" r="22" fill="#f4c16e" stroke="#ffffff" stroke-width="3"/>
+  <path d="M26 62 L28 42 L40 54 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 62 L64 42 L52 54 Z" fill="#f4c16e" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="38" cy="68" r="3.4" fill="#3a2a63"/>
+  <circle cx="54" cy="68" r="3.4" fill="#3a2a63"/>
+  <path d="M38 78 Q46 86 54 78" fill="none" stroke="#3a2a63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="78" y="39" width="36" height="40" rx="10" fill="#f2609f"/>
+  <rect x="78" y="34" width="36" height="40" rx="10" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+  <text x="96" y="55" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="26" font-weight="700" fill="#3a2a63">K</text>
+
+</svg>

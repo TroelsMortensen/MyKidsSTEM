@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Talsudoku</title>
+  <rect x="22" y="22" width="84" height="84" rx="8" fill="#ffffff" stroke="#2f98ea" stroke-width="4"/>
+  <path d="M64 22 V106 M22 64 H106" fill="none" stroke="#2f98ea" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="43" y="44" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">1</text>
+  <text x="85" y="44" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">2</text>
+  <text x="43" y="86" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">3</text>
+  <text x="85" y="86" text-anchor="middle" dominant-baseline="central" font-family="Fredoka, Trebuchet MS, sans-serif" font-size="16" font-weight="700" fill="#3a2a63">4</text>
+
+</svg>
